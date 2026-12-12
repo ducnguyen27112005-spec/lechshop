@@ -13,43 +13,76 @@ export function ZeninHeader() {
     const pathname = usePathname();
     const isHome = pathname === "/";
     const { totalItems } = useCart();
-    const { openCart, openLookup, introStage } = useZenin();
+    const {
+        openCart,
+        openLookup,
+        introStage,
+        currency,
+        setCurrency,
+        language,
+        setLanguage,
+        showToast,
+    } = useZenin();
     const [menuOpen, setMenuOpen] = useState(false);
 
     const anchor = (hash: string) => (isHome ? hash : `/${hash}`);
     const navVisible = !isHome || introStage === "fly" || introStage === "done";
     const logoVisible = !isHome || introStage === "done";
+    const isEn = language === "EN";
+
+    const toggleCurrency = () => {
+        const next = currency === "VND" ? "USD" : "VND";
+        setCurrency(next);
+        showToast(
+            next === "USD"
+                ? isEn
+                    ? "Switched display currency to USD ($)"
+                    : "Đã chuyển hiển thị giá sang USD ($)"
+                : isEn
+                  ? "Switched display currency to VND (₫)"
+                  : "Đã chuyển hiển thị giá sang VND (₫)"
+        );
+    };
+
+    const toggleLanguage = () => {
+        const next = language === "VI" ? "EN" : "VI";
+        setLanguage(next);
+        showToast(next === "EN" ? "Language switched to English" : "Đã chuyển ngôn ngữ sang Tiếng Việt");
+    };
 
     return (
         <header
             className={`relative z-40 w-full text-white ${
-                isHome ? "bg-transparent" : "bg-[#05070A] border-b border-white/[0.08]"
+                isHome ? "bg-transparent" : "bg-[#05070A]/95 backdrop-blur-md border-b border-white/[0.12]"
             }`}
         >
-            <div className="max-w-7xl mx-auto px-5 sm:px-8 h-20 sm:h-24 flex items-center justify-between">
-                {/* Left nav */}
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between gap-2 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+                {/* Left nav (Desktop) */}
                 <nav
-                    className={`hidden md:flex items-center gap-8 text-[13px] font-medium text-slate-300 transition-all duration-[800ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    className={`hidden lg:flex items-center justify-self-start gap-6 xl:gap-7 text-[13px] font-medium text-slate-300 whitespace-nowrap transition-all duration-[800ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
                         navVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2 pointer-events-none"
                     }`}
                 >
-                    <Link href={anchor("#cua-hang")} className="hover:text-white transition">
-                        Cửa hàng
+                    <button
+                        onClick={() => openLookup()}
+                        className="hover:text-cyan-300 transition whitespace-nowrap cursor-pointer"
+                    >
+                        {isEn ? "Track Order" : "Tra cứu đơn"}
+                    </button>
+                    <Link href={anchor("#cua-hang")} className="hover:text-white transition whitespace-nowrap">
+                        {isEn ? "Store" : "Cửa hàng"}
                     </Link>
-                    <Link href={anchor("#cua-hang")} className="hover:text-white transition">
-                        Sản phẩm
+                    <Link href={anchor("#cua-hang")} className="hover:text-white transition whitespace-nowrap">
+                        {isEn ? "Products" : "Sản phẩm"}
                     </Link>
-                    <a href="#lien-he" className="hover:text-white transition">
-                        Liên hệ
-                    </a>
                 </nav>
 
-                {/* Mobile hamburger */}
+                {/* Mobile & Tablet hamburger */}
                 <button
                     onClick={() => setMenuOpen((v) => !v)}
-                    aria-label="Mở menu"
+                    aria-label={isEn ? "Open menu" : "Mở menu"}
                     aria-expanded={menuOpen}
-                    className={`md:hidden w-10 h-10 rounded-full bg-white/[0.08] border border-white/15 flex items-center justify-center text-white transition-opacity duration-500 ${
+                    className={`lg:hidden shrink-0 w-10 h-10 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/12 flex items-center justify-center text-white transition-opacity duration-500 ${
                         navVisible ? "opacity-100" : "opacity-0 pointer-events-none"
                     }`}
                 >
@@ -65,34 +98,61 @@ export function ZeninHeader() {
                 {/* Center brand (2/3 3D Mascot Logo + LECHSHOP) */}
                 <Link
                     href="/"
-                    className={`flex items-center gap-2.5 group transition-opacity duration-300 ${
+                    className={`shrink-0 justify-self-center flex items-center gap-2.5 group whitespace-nowrap transition-opacity duration-300 ${
                         logoVisible ? "opacity-100" : "opacity-0"
                     }`}
                 >
-                    <LechLogoMascot size={38} className="transition-transform duration-300 group-hover:scale-105" />
+                    <LechLogoMascot size={38} className="shrink-0 transition-transform duration-300 group-hover:scale-105" />
                     <span className="font-sans font-bold text-base sm:text-lg tracking-[0.14em] text-white">LECHSHOP</span>
                 </Link>
 
-                {/* Right nav + cart */}
+                {/* Right pill cluster: Currency + Language + Login + Cart */}
                 <div
-                    className={`flex items-center gap-5 sm:gap-7 text-[13px] font-medium text-slate-300 transition-all duration-[800ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    className={`justify-self-end flex items-center gap-2 sm:gap-2.5 whitespace-nowrap transition-all duration-[800ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
                         navVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2 pointer-events-none"
                     }`}
                 >
-                    <Link href={anchor("#dac-quyen")} className="hidden md:inline hover:text-white transition">
-                        Danh mục
-                    </Link>
-                    <Link href="/huong-dan" className="hidden md:inline hover:text-white transition">
-                        Hướng dẫn
-                    </Link>
-                    <button onClick={() => openLookup()} className="hidden sm:inline hover:text-cyan-300 transition">
-                        Tra cứu đơn
+                    {/* Currency Pill */}
+                    <button
+                        type="button"
+                        onClick={toggleCurrency}
+                        title={isEn ? "Switch currency" : "Đổi đơn vị tiền tệ"}
+                        className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/12 text-[12px] font-medium text-slate-200 whitespace-nowrap transition cursor-pointer"
+                    >
+                        <span className="text-[13px] leading-none">{currency === "VND" ? "🇻🇳" : "🇺🇸"}</span>
+                        <span className="font-mono tracking-tight">
+                            {currency === "VND" ? "VND (₫)" : "USD ($)"}
+                        </span>
                     </button>
+
+                    {/* Language Pill */}
+                    <button
+                        type="button"
+                        onClick={toggleLanguage}
+                        title={isEn ? "Switch language" : "Đổi ngôn ngữ"}
+                        className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/12 text-[12px] font-medium text-slate-200 whitespace-nowrap transition cursor-pointer"
+                    >
+                        <span className="text-[13px] leading-none">{language === "VI" ? "🇻🇳" : "🇬🇧"}</span>
+                        <span className="font-mono tracking-tight">{language}</span>
+                    </button>
+
+                    {/* Login Pill */}
+                    <Link
+                        href="/gioi-thieu-ban-be"
+                        className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-[#05070A] hover:bg-cyan-200 border border-white/20 text-[12px] font-semibold whitespace-nowrap transition shadow-[0_0_20px_rgba(255,255,255,0.12)]"
+                    >
+                        <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.25a7.5 7.5 0 0115 0" />
+                        </svg>
+                        <span>{isEn ? "Sign in" : "Đăng nhập"}</span>
+                    </Link>
+
+                    {/* Cart Pill */}
                     <button
                         onClick={openCart}
-                        className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.08] hover:bg-white/[0.15] border border-white/15 text-xs font-semibold text-white transition"
+                        className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-white/[0.08] hover:bg-white/[0.15] border border-white/12 text-[12px] font-semibold text-white whitespace-nowrap transition cursor-pointer"
                     >
-                        <span>Giỏ hàng</span>
+                        <span>{isEn ? "Cart" : "Giỏ hàng"}</span>
                         <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-cyan-300 text-void-950 font-mono text-[11px] font-bold">
                             {totalItems}
                         </span>
@@ -100,21 +160,46 @@ export function ZeninHeader() {
                 </div>
             </div>
 
-            {/* Mobile menu panel */}
+            {/* Mobile & Tablet menu panel */}
             {menuOpen && (
-                <div className="md:hidden absolute left-4 right-4 top-[72px] zenin-glass rounded-2xl p-3 z-50">
+                <div className="lg:hidden absolute left-4 right-4 top-[76px] zenin-glass border border-white/12 rounded-2xl p-3 z-50 shadow-2xl">
+                    <div className="flex flex-wrap items-center gap-2 px-2 pb-3 mb-2 border-b border-white/10">
+                        <button
+                            type="button"
+                            onClick={toggleCurrency}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.08] border border-white/12 text-xs font-medium text-slate-200"
+                        >
+                            <span>{currency === "VND" ? "🇻🇳" : "🇺🇸"}</span>
+                            <span className="font-mono">{currency === "VND" ? "VND (₫)" : "USD ($)"}</span>
+                        </button>
+                        <button
+                            type="button"
+                            onClick={toggleLanguage}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.08] border border-white/12 text-xs font-medium text-slate-200"
+                        >
+                            <span>{language === "VI" ? "🇻🇳" : "🇬🇧"}</span>
+                            <span className="font-mono">{language}</span>
+                        </button>
+                        <Link
+                            href="/gioi-thieu-ban-be"
+                            onClick={() => setMenuOpen(false)}
+                            className="ml-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-[#05070A] text-xs font-semibold"
+                        >
+                            {isEn ? "Sign in" : "Đăng nhập"}
+                        </Link>
+                    </div>
                     {[
-                        { label: "Trang chủ", href: "/" },
-                        { label: "Danh mục", href: anchor("#dac-quyen") },
-                        { label: "Cửa hàng & Sản phẩm", href: anchor("#cua-hang") },
-                        { label: "Cam kết", href: anchor("#cam-ket") },
-                        { label: "Liên hệ", href: "#lien-he" },
+                        { label: isEn ? "Home" : "Trang chủ", href: "/" },
+                        { label: isEn ? "Categories" : "Danh mục", href: anchor("#dac-quyen") },
+                        { label: isEn ? "Store & Products" : "Cửa hàng & Sản phẩm", href: anchor("#cua-hang") },
+                        { label: isEn ? "Guarantee" : "Cam kết", href: anchor("#cam-ket") },
+                        { label: isEn ? "Contact" : "Liên hệ", href: "#lien-he" },
                     ].map((l) => (
                         <Link
                             key={l.label}
                             href={l.href}
                             onClick={() => setMenuOpen(false)}
-                            className="block px-4 py-3 rounded-xl text-sm text-slate-200 hover:bg-white/10"
+                            className="block px-4 py-2.5 rounded-xl text-sm text-slate-200 hover:bg-white/10"
                         >
                             {l.label}
                         </Link>
@@ -122,18 +207,18 @@ export function ZeninHeader() {
                     <Link
                         href="/huong-dan"
                         onClick={() => setMenuOpen(false)}
-                        className="block px-4 py-3 rounded-xl text-sm text-slate-200 hover:bg-white/10"
+                        className="block px-4 py-2.5 rounded-xl text-sm text-slate-200 hover:bg-white/10"
                     >
-                        Hướng dẫn mua hàng
+                        {isEn ? "Buying Guide" : "Hướng dẫn mua hàng"}
                     </Link>
                     <button
                         onClick={() => {
                             setMenuOpen(false);
                             openLookup();
                         }}
-                        className="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-cyan-300 hover:bg-white/10"
+                        className="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-cyan-300 hover:bg-white/10"
                     >
-                        Tra cứu đơn hàng
+                        {isEn ? "Track Order" : "Tra cứu đơn hàng"}
                     </button>
                 </div>
             )}

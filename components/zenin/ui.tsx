@@ -1,9 +1,13 @@
 "use client";
 
-import { createContext, useCallback, useContext, useRef, useState, ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, ReactNode } from "react";
 import { CartItem } from "@/types/cart";
 
 export type IntroStage = "logo" | "word" | "fly" | "done";
+export type ZeninCurrency = "VND" | "USD";
+export type ZeninLanguage = "VI" | "EN";
+
+const USD_RATE = 25400;
 
 interface CheckoutState {
     items: CartItem[];
@@ -38,6 +42,12 @@ interface ZeninUI {
     // applied coupon (shared between cart drawer & checkout)
     coupon: AppliedCoupon | null;
     setCoupon: (c: AppliedCoupon | null) => void;
+    // currency & language preferences
+    currency: ZeninCurrency;
+    setCurrency: (c: ZeninCurrency) => void;
+    language: ZeninLanguage;
+    setLanguage: (l: ZeninLanguage) => void;
+    formatPrice: (vndAmount: number) => string;
 }
 
 export interface AppliedCoupon {
@@ -58,7 +68,48 @@ export function ZeninProvider({ children }: { children: ReactNode }) {
     const [lookupCode, setLookupCode] = useState("");
     const [toast, setToast] = useState<string | null>(null);
     const [coupon, setCoupon] = useState<AppliedCoupon | null>(null);
+    const [currency, setCurrencyState] = useState<ZeninCurrency>("VND");
+    const [language, setLanguageState] = useState<ZeninLanguage>("VI");
     const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+    useEffect(() => {
+        try {
+            const savedCur = localStorage.getItem("lechshop_currency");
+            if (savedCur === "VND" || savedCur === "USD") setCurrencyState(savedCur);
+            const savedLang = localStorage.getItem("lechshop_language");
+            if (savedLang === "VI" || savedLang === "EN") setLanguageState(savedLang);
+        } catch {
+            // ignore storage errors
+        }
+    }, []);
+
+    const setCurrency = useCallback((c: ZeninCurrency) => {
+        setCurrencyState(c);
+        try {
+            localStorage.setItem("lechshop_currency", c);
+        } catch {
+            // ignore
+        }
+    }, []);
+
+    const setLanguage = useCallback((l: ZeninLanguage) => {
+        setLanguageState(l);
+        try {
+            localStorage.setItem("lechshop_language", l);
+        } catch {
+            // ignore
+        }
+    }, []);
+
+    const formatPrice = useCallback(
+        (vndAmount: number) => {
+            if (currency === "USD") {
+                return "$" + (vndAmount / USD_RATE).toFixed(2);
+            }
+            return Math.round(vndAmount).toLocaleString("vi-VN") + "đ";
+        },
+        [currency]
+    );
 
     const showToast = useCallback((msg: string) => {
         setToast(msg);
@@ -97,6 +148,11 @@ export function ZeninProvider({ children }: { children: ReactNode }) {
         showToast,
         coupon,
         setCoupon,
+        currency,
+        setCurrency,
+        language,
+        setLanguage,
+        formatPrice,
     };
 
     return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

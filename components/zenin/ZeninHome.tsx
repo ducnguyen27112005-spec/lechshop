@@ -53,7 +53,7 @@ const pillarFeatures = [
 
 export default function ZeninHome() {
     const router = useRouter();
-    const { openProduct, introStage, setIntroStage } = useZenin();
+    const { openProduct, introStage, setIntroStage, formatPrice } = useZenin();
     const { products, loading } = useCatalog();
     const siteConfig = useSiteConfig();
     const mascot = siteConfig.mascot || defaultMascotConfig;
@@ -345,7 +345,7 @@ export default function ZeninHome() {
 
                             {/* Beat 6: Hotspot + Self-drawing Dashed Line + Count-up Rotating Glass Callout */}
                             {(() => {
-                                const priceLabel = formatVND(animatedPrice);
+                                const priceLabel = formatPrice(animatedPrice);
                                 const titleLabel = currentCallout
                                     ? currentCallout.name.replace(/^Tài khoản\s+/i, "")
                                     : "ChatGPT Plus";
@@ -724,7 +724,11 @@ export default function ZeninHome() {
                                             </div>
                                             <div className="pt-3.5 border-t border-white/[0.08]">
                                                 <div className="flex items-baseline gap-2 mb-3.5">
-                                                    <span className="font-mono text-lg font-bold text-white">{p.kind === "premium" && p.price > 0 ? `Từ ${p.priceText}` : p.priceText}</span>
+                                                    <span className="font-mono text-lg font-bold text-white">
+                                                        {p.price > 0
+                                                            ? `${p.kind === "premium" ? "Từ " : ""}${formatPrice(p.price)}`
+                                                            : p.priceText}
+                                                    </span>
                                                     {p.originalPriceText && <span className="font-mono text-xs text-slate-500 line-through">{p.originalPriceText}</span>}
                                                 </div>
                                                 <button
