@@ -8,7 +8,6 @@ import { Phone, ShoppingCart, ChevronDown, Menu, X } from "lucide-react";
 import Typewriter from "../shared/Typewriter";
 import SearchBar from "./SearchBar";
 import { useCart } from "@/contexts/CartContext";
-import MegaMenu from "./MegaMenu";
 import MobileSubMenu from "./MobileSubMenu";
 import { useSiteConfig } from "@/hooks/use-site-config";
 
@@ -120,88 +119,6 @@ export default function Header() {
                                         className="px-5 py-4 border-b border-gray-50 hover:text-red-600 hover:bg-gray-50 flex items-center justify-between"
                                     >
                                         Trang chủ
-                                    </Link>
-
-                                    <MobileSubMenu
-                                        title={<span className="flex items-center gap-2">Danh mục sản phẩm <span className="text-[10px] bg-red-600 text-white px-1.5 py-0.5 rounded font-bold normal-case">HOT</span></span>}
-                                        onClose={() => setIsMobileMenuOpen(false)}
-                                    >
-                                        <div className="bg-gray-100/50 py-1">
-                                            {/* Level 2: Tài khoản Premium */}
-                                            <div className="pl-4 border-l-2 border-transparent">
-                                                <MobileSubMenu
-                                                    title={<span className="text-sm font-bold text-gray-700 tracking-wide">TÀI KHOẢN PREMIUM</span>}
-                                                    onClose={() => setIsMobileMenuOpen(false)}
-                                                    href="/#premium"
-                                                >
-                                                    <div className="bg-white py-1">
-                                                        {/* Tài khoản AI */}
-                                                        <div className="px-5 py-3 border-b border-gray-50 last:border-0">
-                                                            <Link href="/danh-muc/cong-cu-ai" onClick={() => setIsMobileMenuOpen(false)} className="block text-[10px] font-extrabold text-gray-400 mb-3 uppercase tracking-[0.1em]">Tài khoản AI</Link>
-                                                            <div className="space-y-4">
-                                                                <Link href="/san-pham/chatgpt-plus" onClick={() => setIsMobileMenuOpen(false)} className="block pl-3 text-sm font-semibold text-gray-700 border-l-2 border-gray-100 hover:border-red-500 hover:text-red-600 transition-colors tracking-wide">CHATGPT PLUS</Link>
-                                                                <Link href="/san-pham/gemini-pro" onClick={() => setIsMobileMenuOpen(false)} className="block pl-3 text-sm font-semibold text-gray-700 border-l-2 border-gray-100 hover:border-red-500 hover:text-red-600 transition-colors tracking-wide">GEMINI PRO</Link>
-                                                            </div>
-                                                        </div>
-
-                                                        {/* Giải trí */}
-                                                        <div className="px-5 py-3 border-b border-gray-50 last:border-0">
-                                                            <Link href="/danh-muc/giai-tri" onClick={() => setIsMobileMenuOpen(false)} className="block text-[10px] font-extrabold text-gray-400 mb-3 uppercase tracking-[0.1em] flex items-center justify-between">
-                                                                GIẢI TRÍ
-                                                                <span className="text-[9px] bg-green-500 text-white px-1.5 py-0.5 rounded font-bold">PHỔ BIẾN</span>
-                                                            </Link>
-                                                            <div className="space-y-4">
-                                                                <Link href="/san-pham/youtube-premium" onClick={() => setIsMobileMenuOpen(false)} className="block pl-3 text-sm font-semibold text-gray-700 border-l-2 border-gray-100 hover:border-red-500 hover:text-red-600 transition-colors tracking-wide">YOUTUBE PREMIUM</Link>
-                                                                <Link href="/san-pham/netflix-premium" onClick={() => setIsMobileMenuOpen(false)} className="block pl-3 text-sm font-semibold text-gray-700 border-l-2 border-gray-100 hover:border-red-500 hover:text-red-600 transition-colors tracking-wide">NETFLIX PREMIUM</Link>
-                                                            </div>
-                                                        </div>
-
-                                                        {/* Thiết kế */}
-                                                        <div className="px-5 py-3 border-b border-gray-50 last:border-0">
-                                                            <Link href="/danh-muc/sang-tao-noi-dung" onClick={() => setIsMobileMenuOpen(false)} className="block text-[10px] font-extrabold text-gray-400 mb-3 uppercase tracking-[0.1em]">THIẾT KẾ & ĐỒ HỌA</Link>
-                                                            <div className="space-y-4">
-                                                                <Link href="/san-pham/canva-pro" onClick={() => setIsMobileMenuOpen(false)} className="block pl-3 text-sm font-semibold text-gray-700 border-l-2 border-gray-100 hover:border-red-500 hover:text-red-600 transition-colors tracking-wide">CANVA PRO</Link>
-                                                                <Link href="/san-pham/capcut-pro" onClick={() => setIsMobileMenuOpen(false)} className="block pl-3 text-sm font-semibold text-gray-700 border-l-2 border-gray-100 hover:border-red-500 hover:text-red-600 transition-colors tracking-wide">CAPCUT PRO</Link>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </MobileSubMenu>
-                                            </div>
-
-                                            {/* Level 2: Dịch vụ MXH */}
-                                            <div className="pl-4 border-l-2 border-transparent">
-                                                <MobileSubMenu
-                                                    title={<span className="text-sm font-bold text-gray-700 tracking-wide flex items-center gap-2">DỊCH VỤ MXH <span className="text-[9px] bg-orange-600 text-white px-1.5 py-0.5 rounded font-bold">MỚI</span></span>}
-                                                    onClose={() => setIsMobileMenuOpen(false)}
-                                                    href="/danh-muc/mxh"
-                                                >
-                                                    <div className="bg-white py-1">
-                                                        <div className="px-5 py-3">
-                                                            <div className="space-y-4">
-                                                                <Link href="/san-pham/tiktok" onClick={() => setIsMobileMenuOpen(false)} className="block pl-3 text-sm font-semibold text-gray-700 border-l-2 border-gray-100 hover:border-red-500 hover:text-red-600 transition-colors tracking-wide">TIKTOK</Link>
-                                                                <Link href="/san-pham/facebook" onClick={() => setIsMobileMenuOpen(false)} className="block pl-3 text-sm font-semibold text-gray-700 border-l-2 border-gray-100 hover:border-red-500 hover:text-red-600 transition-colors tracking-wide">FACEBOOK</Link>
-                                                                <Link href="/san-pham/instagram" onClick={() => setIsMobileMenuOpen(false)} className="block pl-3 text-sm font-semibold text-gray-700 border-l-2 border-gray-100 hover:border-red-500 hover:text-red-600 transition-colors tracking-wide">INSTAGRAM</Link>
-                                                                <Link href="/san-pham/youtube" onClick={() => setIsMobileMenuOpen(false)} className="block pl-3 text-sm font-semibold text-gray-700 border-l-2 border-gray-100 hover:border-red-500 hover:text-red-600 transition-colors tracking-wide">YOUTUBE</Link>
-                                                                <Link href="/san-pham/threads" onClick={() => setIsMobileMenuOpen(false)} className="block pl-3 text-sm font-semibold text-gray-700 border-l-2 border-gray-100 hover:border-red-500 hover:text-red-600 transition-colors tracking-wide">THREADS</Link>
-                                                                <Link href="/san-pham/twitter" onClick={() => setIsMobileMenuOpen(false)} className="block pl-3 text-sm font-semibold text-gray-700 border-l-2 border-gray-100 hover:border-red-500 hover:text-red-600 transition-colors tracking-wide">TWITTER (X)</Link>
-                                                                <Link href="/san-pham/shopee" onClick={() => setIsMobileMenuOpen(false)} className="block pl-3 text-sm font-semibold text-gray-700 border-l-2 border-gray-100 hover:border-red-500 hover:text-red-600 transition-colors tracking-wide">SHOPEE</Link>
-                                                                <Link href="/san-pham/spotify" onClick={() => setIsMobileMenuOpen(false)} className="block pl-3 text-sm font-semibold text-gray-700 border-l-2 border-gray-100 hover:border-red-500 hover:text-red-600 transition-colors tracking-wide">SPOTIFY</Link>
-                                                                <Link href="/san-pham/website-traffic" onClick={() => setIsMobileMenuOpen(false)} className="block pl-3 text-sm font-semibold text-gray-700 border-l-2 border-gray-100 hover:border-red-500 hover:text-red-600 transition-colors tracking-wide">WEBSITE TRAFFIC</Link>
-                                                                <Link href="/san-pham/google-maps" onClick={() => setIsMobileMenuOpen(false)} className="block pl-3 text-sm font-semibold text-gray-700 border-l-2 border-gray-100 hover:border-red-500 hover:text-red-600 transition-colors tracking-wide">GOOGLE MAPS</Link>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </MobileSubMenu>
-                                            </div>
-                                        </div>
-                                    </MobileSubMenu>
-
-                                    <Link
-                                        href="/huong-dan"
-                                        onClick={() => setIsMobileMenuOpen(false)}
-                                        className="px-5 py-4 border-b border-gray-50 hover:text-red-600 hover:bg-gray-50"
-                                    >
-                                        Hướng dẫn mua hàng
                                     </Link>
 
                                     <Link
@@ -332,10 +249,6 @@ export default function Header() {
                         </Link>
                         <Link href="/gioi-thieu" className="hover:text-red-100 transition-colors whitespace-nowrap">
                             Giới Thiệu
-                        </Link>
-                        <MegaMenu />
-                        <Link href="/huong-dan" className="hover:text-gray-200 transition-colors whitespace-nowrap">
-                            Hướng dẫn mua hàng
                         </Link>
                         <Link href={routes.news} className="hover:text-gray-200 transition-colors whitespace-nowrap">
                             Blog
