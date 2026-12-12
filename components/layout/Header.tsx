@@ -8,7 +8,6 @@ import { Phone, ShoppingCart, ChevronDown, Menu, X } from "lucide-react";
 import Typewriter from "../shared/Typewriter";
 import SearchBar from "./SearchBar";
 import { useCart } from "@/contexts/CartContext";
-import MegaMenu from "./MegaMenu";
 import MobileSubMenu from "./MobileSubMenu";
 import { useSiteConfig } from "@/hooks/use-site-config";
 import { useNavigationProducts } from "./useNavigationProducts";
@@ -122,66 +121,6 @@ export default function Header() {
                                         className="px-5 py-4 border-b border-gray-50 hover:text-red-600 hover:bg-gray-50 flex items-center justify-between"
                                     >
                                         Trang chủ
-                                    </Link>
-
-                                    <MobileSubMenu
-                                        title={<span className="flex items-center gap-2">Danh mục sản phẩm <span className="text-[10px] bg-red-600 text-white px-1.5 py-0.5 rounded font-bold normal-case">HOT</span></span>}
-                                        onClose={() => setIsMobileMenuOpen(false)}
-                                    >
-                                        <div className="bg-gray-100/50 py-1">
-                                            {/* Level 2: Tài khoản Premium */}
-                                            <div className="pl-4 border-l-2 border-transparent">
-                                                <MobileSubMenu
-                                                    title={<span className="text-sm font-bold text-gray-700 tracking-wide">TÀI KHOẢN PREMIUM</span>}
-                                                    onClose={() => setIsMobileMenuOpen(false)}
-                                                    href="/#premium"
-                                                >
-                                                    <div className="bg-white py-1">
-                                                        {Object.entries(categoryMap).filter(([slug]) => slug !== "mxh" && slug !== "dich-vu-ban-chay").map(([slug, data]) => {
-                                                            const products = categorizedProducts[slug] || [];
-                                                            if (products.length === 0) return null;
-                                                            return (
-                                                                <div key={slug} className="px-5 py-3 border-b border-gray-50 last:border-0">
-                                                                    <Link href={`/danh-muc/${slug}`} onClick={() => setIsMobileMenuOpen(false)} className="block text-[10px] font-extrabold text-gray-400 mb-3 uppercase tracking-[0.1em]">{data.title}</Link>
-                                                                    <div className="space-y-4">
-                                                                        {products.map(p => (
-                                                                            <Link key={p.slug} href={`/san-pham/${p.slug}`} onClick={() => setIsMobileMenuOpen(false)} className="block pl-3 text-sm font-semibold text-gray-700 border-l-2 border-gray-100 hover:border-red-500 hover:text-red-600 transition-colors tracking-wide uppercase">{p.name}</Link>
-                                                                        ))}
-                                                                    </div>
-                                                                </div>
-                                                            );
-                                                        })}
-                                                    </div>
-                                                </MobileSubMenu>
-                                            </div>
-
-                                            {/* Level 2: Dịch vụ MXH */}
-                                            <div className="pl-4 border-l-2 border-transparent">
-                                                <MobileSubMenu
-                                                    title={<span className="text-sm font-bold text-gray-700 tracking-wide flex items-center gap-2">DỊCH VỤ MXH <span className="text-[9px] bg-orange-600 text-white px-1.5 py-0.5 rounded font-bold">MỚI</span></span>}
-                                                    onClose={() => setIsMobileMenuOpen(false)}
-                                                    href="/danh-muc/mxh"
-                                                >
-                                                    <div className="bg-white py-1">
-                                                        <div className="px-5 py-3">
-                                                            <div className="space-y-4">
-                                                                {(categorizedProducts["mxh"] || []).map(p => (
-                                                                    <Link key={p.slug} href={`/san-pham/${p.slug}`} onClick={() => setIsMobileMenuOpen(false)} className="block pl-3 text-sm font-semibold text-gray-700 border-l-2 border-gray-100 hover:border-red-500 hover:text-red-600 transition-colors tracking-wide uppercase">{p.name}</Link>
-                                                                ))}
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </MobileSubMenu>
-                                            </div>
-                                        </div>
-                                    </MobileSubMenu>
-
-                                    <Link
-                                        href="/huong-dan"
-                                        onClick={() => setIsMobileMenuOpen(false)}
-                                        className="px-5 py-4 border-b border-gray-50 hover:text-red-600 hover:bg-gray-50"
-                                    >
-                                        Hướng dẫn mua hàng
                                     </Link>
 
                                     <Link
@@ -312,10 +251,6 @@ export default function Header() {
                         </Link>
                         <Link href="/gioi-thieu" className="hover:text-red-100 transition-colors whitespace-nowrap">
                             Giới Thiệu
-                        </Link>
-                        <MegaMenu />
-                        <Link href="/huong-dan" className="hover:text-gray-200 transition-colors whitespace-nowrap">
-                            Hướng dẫn mua hàng
                         </Link>
                         <Link href="/tra-cuu-don-hang" className="hover:text-gray-200 transition-colors whitespace-nowrap">
                             Tra cứu đơn hàng

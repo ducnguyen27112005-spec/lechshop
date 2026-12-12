@@ -693,15 +693,17 @@ export default function LechMascot({
             }
 
             const spring = (o: typeof look, st: number, dm: number) => {
-                o.vx = (o.vx + (o.tx - o.x) * st * dt) * Math.pow(dm, dt * 60);
-                o.vy = (o.vy + (o.ty - o.y) * st * dt) * Math.pow(dm, dt * 60);
+                const frameScale = dt * 60;
+                o.vx = (o.vx + (o.tx - o.x) * st * dt) * Math.pow(dm, frameScale);
+                o.vy = (o.vy + (o.ty - o.y) * st * dt) * Math.pow(dm, frameScale);
                 o.x += o.vx * dt;
                 o.y += o.vy * dt;
             };
-            spring(look, 65, 0.8);
-            spring(squash, 180, 0.78);
+            // Weighted, smooth tracking (lower stiffness & ~0.06 normalized lerp)
+            spring(look, 38, 0.85);
+            spring(squash, 130, 0.82);
 
-            const k = 1 - Math.exp(-9 * dt);
+            const k = 1 - Math.pow(1 - 0.06, dt * 60);
             Object.keys(cur).forEach((key) => {
                 cur[key] += (target[key] - cur[key]) * k;
             });
@@ -735,8 +737,8 @@ export default function LechMascot({
             ctx.clearRect(0, 0, W, H);
 
             const R = Math.min(W, H) * 0.265;
-            const levitateY = Math.sin(t * 2.2) * (activeExpr === "sleepy" ? 2.5 : 5.5);
-            const happyHop = activeExpr === "happy" || activeExpr === "excited" ? Math.abs(Math.sin(t * 5.2)) * -6 : 0;
+            const levitateY = Math.sin(t * 1.6) * (activeExpr === "sleepy" ? 2.2 : 4.8);
+            const happyHop = activeExpr === "happy" || activeExpr === "excited" ? Math.abs(Math.sin(t * 3.8)) * -5 : 0;
             const cx = W / 2;
             const cy = H * 0.54 + levitateY + happyHop;
 

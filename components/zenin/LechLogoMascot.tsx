@@ -87,20 +87,22 @@ export default function LechLogoMascot({
                 }
                 if (blink > 0) blink = Math.max(0, blink - dt * 7.2);
 
-                const targetLookX = mood === "wake" ? 0 : mood === "smile" ? 0.08 : Math.sin(t * 0.9) * 0.35;
-                const targetLookY = mood === "wake" ? -0.05 : mood === "smile" ? 0 : Math.cos(t * 0.65) * 0.18;
-                lookX += (targetLookX - lookX) * (1 - Math.exp(-5 * dt));
-                lookY += (targetLookY - lookY) * (1 - Math.exp(-5 * dt));
+                const targetLookX = mood === "wake" ? 0 : mood === "smile" ? 0.08 : Math.sin(t * 0.72) * 0.32;
+                const targetLookY = mood === "wake" ? -0.05 : mood === "smile" ? 0 : Math.cos(t * 0.52) * 0.16;
+                // Smooth weighted ~0.06 per-frame lerp normalized across 60/120/144Hz
+                const smoothLerp = 1 - Math.pow(1 - 0.06, dt * 60);
+                lookX += (targetLookX - lookX) * smoothLerp;
+                lookY += (targetLookY - lookY) * smoothLerp;
 
-                const k = 1 - Math.exp(-6.5 * dt);
+                const k = 1 - Math.pow(1 - 0.065, dt * 60);
                 happyAmt += ((wantSmile ? 1 : 0) - happyAmt) * k;
-                blushAmt += ((wantSmile ? 0.95 : mood === "wake" ? 0.25 : 0.4) - blushAmt) * (1 - Math.exp(-4 * dt));
+                blushAmt += ((wantSmile ? 0.95 : mood === "wake" ? 0.25 : 0.4) - blushAmt) * (1 - Math.pow(1 - 0.05, dt * 60));
                 tiltAmt += ((mood === "smile" ? 0.07 : hoveredRef.current ? 0.05 : 0) - tiltAmt) * k;
 
-                // Spring squash & stretch
-                const damp = Math.pow(0.8, dt * 60);
-                squash.vx = (squash.vx + (1 - squash.x) * 160 * dt) * damp;
-                squash.vy = (squash.vy + (1 - squash.y) * 160 * dt) * damp;
+                // Weighted spring squash & stretch
+                const damp = Math.pow(0.84, dt * 60);
+                squash.vx = (squash.vx + (1 - squash.x) * 120 * dt) * damp;
+                squash.vy = (squash.vy + (1 - squash.y) * 120 * dt) * damp;
                 squash.x += squash.vx * dt;
                 squash.y += squash.vy * dt;
             } else {
@@ -112,7 +114,7 @@ export default function LechLogoMascot({
             ctx.clearRect(0, 0, w, h);
 
             const R = w * 0.42;
-            const breath = reducedMotion ? 0 : Math.sin(t * 2.3) * (h * 0.032);
+            const breath = reducedMotion ? 0 : Math.sin(t * 1.65) * (h * 0.028);
             const hoverLift = hoveredRef.current ? -h * 0.045 : 0;
             const cx = w / 2;
             const cy = h * 0.74 + breath + hoverLift;
