@@ -609,6 +609,11 @@ export default function LechMascot({
         };
 
         const step = (now: number) => {
+            if (document.hidden) {
+                lastFrame = now;
+                rafId = requestAnimationFrame(step);
+                return;
+            }
             const dt = Math.min(0.05, (now - lastFrame) / 1000);
             lastFrame = now;
             t += dt;

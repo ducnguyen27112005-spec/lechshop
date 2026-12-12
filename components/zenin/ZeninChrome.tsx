@@ -7,41 +7,18 @@ import { useCart } from "@/contexts/CartContext";
 import { useSiteConfig } from "@/hooks/use-site-config";
 import { ALL_CATEGORY, useCatalog } from "./data";
 import { useZenin } from "./ui";
-
-export function WingMark({ className, id }: { className?: string; id: string }) {
-    return (
-        <svg className={className} viewBox="0 0 48 48" fill="none">
-            <path
-                d="M8 14C8 11.7909 9.79086 10 12 10H31C36.5228 10 41 14.4772 41 20C41 23.866 38.8053 27.2202 35.5882 28.8824L27.5 28.8824C24.4624 28.8824 22 31.3448 22 34.3824V38H15C11.134 38 8 34.866 8 31V14Z"
-                fill={`url(#${id}1)`}
-            />
-            <path
-                d="M16 19H33C35.2091 19 37 20.7909 37 23C37 25.2091 35.2091 27 33 27H22C18.6863 27 16 24.3137 16 21V19Z"
-                fill={`url(#${id}2)`}
-            />
-            <defs>
-                <linearGradient id={`${id}1`} x1="8" y1="10" x2="41" y2="38" gradientUnits="userSpaceOnUse">
-                    <stop stopColor="#FFFFFF" />
-                    <stop offset="0.6" stopColor="#CBD5E1" />
-                    <stop offset="1" stopColor="#64748B" />
-                </linearGradient>
-                <linearGradient id={`${id}2`} x1="16" y1="19" x2="37" y2="27" gradientUnits="userSpaceOnUse">
-                    <stop stopColor="#94A3B8" />
-                    <stop offset="1" stopColor="#334155" />
-                </linearGradient>
-            </defs>
-        </svg>
-    );
-}
+import LechLogoMascot from "./LechLogoMascot";
 
 export function ZeninHeader() {
     const pathname = usePathname();
     const isHome = pathname === "/";
     const { totalItems } = useCart();
-    const { openCart, openLookup } = useZenin();
+    const { openCart, openLookup, introStage } = useZenin();
     const [menuOpen, setMenuOpen] = useState(false);
 
     const anchor = (hash: string) => (isHome ? hash : `/${hash}`);
+    const navVisible = !isHome || introStage === "fly" || introStage === "done";
+    const logoVisible = !isHome || introStage === "done";
 
     return (
         <header
@@ -51,7 +28,11 @@ export function ZeninHeader() {
         >
             <div className="max-w-7xl mx-auto px-5 sm:px-8 h-20 sm:h-24 flex items-center justify-between">
                 {/* Left nav */}
-                <nav className="hidden md:flex items-center gap-8 text-[13px] font-medium text-slate-300">
+                <nav
+                    className={`hidden md:flex items-center gap-8 text-[13px] font-medium text-slate-300 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                        navVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2 pointer-events-none"
+                    }`}
+                >
                     <Link href={anchor("#dac-quyen")} className="hover:text-white transition">
                         Danh mục
                     </Link>
@@ -68,7 +49,9 @@ export function ZeninHeader() {
                     onClick={() => setMenuOpen((v) => !v)}
                     aria-label="Mở menu"
                     aria-expanded={menuOpen}
-                    className="md:hidden w-10 h-10 rounded-full bg-white/[0.08] border border-white/15 flex items-center justify-center text-white"
+                    className={`md:hidden w-10 h-10 rounded-full bg-white/[0.08] border border-white/15 flex items-center justify-center text-white transition-opacity duration-500 ${
+                        navVisible ? "opacity-100" : "opacity-0 pointer-events-none"
+                    }`}
                 >
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                         {menuOpen ? (
@@ -79,14 +62,23 @@ export function ZeninHeader() {
                     </svg>
                 </button>
 
-                {/* Center brand */}
-                <Link href="/" className="flex items-center gap-2.5 group">
-                    <WingMark id="nv" className="w-7 h-7 transition-transform duration-300 group-hover:scale-105" />
-                    <span className="font-sans font-bold text-base sm:text-lg tracking-[0.12em] text-white">LECHSHOP</span>
+                {/* Center brand (2/3 3D Mascot Logo + LECHSHOP) */}
+                <Link
+                    href="/"
+                    className={`flex items-center gap-2.5 group transition-opacity duration-300 ${
+                        logoVisible ? "opacity-100" : "opacity-0"
+                    }`}
+                >
+                    <LechLogoMascot size={38} className="transition-transform duration-300 group-hover:scale-105" />
+                    <span className="font-sans font-bold text-base sm:text-lg tracking-[0.14em] text-white">LECHSHOP</span>
                 </Link>
 
                 {/* Right nav + cart */}
-                <div className="flex items-center gap-5 sm:gap-7 text-[13px] font-medium text-slate-300">
+                <div
+                    className={`flex items-center gap-5 sm:gap-7 text-[13px] font-medium text-slate-300 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                        navVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2 pointer-events-none"
+                    }`}
+                >
                     <Link href={anchor("#cua-hang")} className="hidden md:inline hover:text-white transition">
                         Cửa hàng
                     </Link>

@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ALL_CATEGORY, SOCIAL_CATEGORY, useCatalog, ZProduct } from "./data";
+import { ALL_CATEGORY, formatVND, SOCIAL_CATEGORY, useCatalog, ZProduct } from "./data";
 import { useZenin } from "./ui";
-import { WingMark } from "./ZeninChrome";
+import LechLogoMascot from "./LechLogoMascot";
+import HeroLiquidWaves from "./HeroLiquidWaves";
 import LechMascot, { defaultMascotConfig } from "./LechMascot";
 import { useSiteConfig } from "@/hooks/use-site-config";
 
@@ -52,25 +53,84 @@ const pillarFeatures = [
 
 export default function ZeninHome() {
     const router = useRouter();
-    const { openProduct } = useZenin();
+    const { openProduct, introStage, setIntroStage } = useZenin();
     const { products, loading } = useCatalog();
     const siteConfig = useSiteConfig();
     const mascot = siteConfig.mascot || defaultMascotConfig;
 
-    const [preloaderDone, setPreloaderDone] = useState(false);
+    const [waveAndMascot, setWaveAndMascot] = useState(true);
+    const [titleRevealed, setTitleRevealed] = useState(true);
+    const [detailsRevealed, setDetailsRevealed] = useState(true);
     const [advIdx, setAdvIdx] = useState(0);
     const [reviewIdx, setReviewIdx] = useState(0);
     const [pillarIdx, setPillarIdx] = useState(0);
     const [activeCategory, setActiveCategory] = useState(ALL_CATEGORY);
     const [query, setQuery] = useState("");
     const [calloutIdx, setCalloutIdx] = useState(0);
+    const [animatedPrice, setAnimatedPrice] = useState(148500);
     const rootRef = useRef<HTMLDivElement>(null);
+    const introTimers = useRef<Array<ReturnType<typeof setTimeout>>>([]);
 
-    /* preloader */
-    useEffect(() => {
-        const t = setTimeout(() => setPreloaderDone(true), 1600);
-        return () => clearTimeout(t);
+    const clearIntroTimers = useCallback(() => {
+        introTimers.current.forEach(clearTimeout);
+        introTimers.current = [];
     }, []);
+
+    const finishIntroNow = useCallback(() => {
+        clearIntroTimers();
+        try {
+            sessionStorage.setItem("lech_zenin_intro_v1", "1");
+        } catch {
+            /* ignore */
+        }
+        setIntroStage("done");
+        setWaveAndMascot(true);
+        setTitleRevealed(true);
+        setDetailsRevealed(true);
+    }, [clearIntroTimers, setIntroStage]);
+
+    const startIntroChoreography = useCallback(() => {
+        clearIntroTimers();
+        const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+        if (reducedMotion) {
+            finishIntroNow();
+            return;
+        }
+        setIntroStage("logo");
+        setWaveAndMascot(false);
+        setTitleRevealed(false);
+        setDetailsRevealed(false);
+
+        introTimers.current.push(
+            setTimeout(() => setIntroStage("word"), 600),
+            setTimeout(() => setIntroStage("fly"), 1200),
+            setTimeout(() => setWaveAndMascot(true), 1700),
+            setTimeout(() => {
+                setIntroStage("done");
+                try {
+                    sessionStorage.setItem("lech_zenin_intro_v1", "1");
+                } catch {
+                    /* ignore */
+                }
+            }, 1900),
+            setTimeout(() => setTitleRevealed(true), 2100),
+            setTimeout(() => setDetailsRevealed(true), 2700)
+        );
+    }, [clearIntroTimers, finishIntroNow, setIntroStage]);
+
+    /* Run 6-beat intro on first visit in session */
+    useEffect(() => {
+        let seen = false;
+        try {
+            seen = sessionStorage.getItem("lech_zenin_intro_v1") === "1";
+        } catch {
+            seen = false;
+        }
+        if (!seen) {
+            startIntroChoreography();
+        }
+        return () => clearIntroTimers();
+    }, [startIntroChoreography, clearIntroTimers]);
 
     /* scroll reveal */
     useEffect(() => {
@@ -118,6 +178,28 @@ export default function ZeninHome() {
     }, [calloutItems.length]);
 
     const currentCallout = calloutItems.length > 0 ? calloutItems[calloutIdx % calloutItems.length] : undefined;
+    const targetCalloutPrice = currentCallout ? currentCallout.price : 148500;
+
+    /* Smooth 700ms count-up animation for callout price */
+    useEffect(() => {
+        if (!detailsRevealed) return;
+        const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+        if (reduced) {
+            setAnimatedPrice(targetCalloutPrice);
+            return;
+        }
+        const duration = 700;
+        const start = performance.now();
+        let raf = 0;
+        const tick = (now: number) => {
+            const p = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - p, 3);
+            setAnimatedPrice(Math.round(targetCalloutPrice * eased));
+            if (p < 1) raf = requestAnimationFrame(tick);
+        };
+        raf = requestAnimationFrame(tick);
+        return () => cancelAnimationFrame(raf);
+    }, [targetCalloutPrice, detailsRevealed]);
 
     const premiumTotal = products.length;
 
@@ -137,30 +219,104 @@ export default function ZeninHome() {
 
     return (
         <div ref={rootRef} className="antialiased">
-            {/* ==================== 0. PRELOADER ==================== */}
-            <div className={`zenin-preloader ${preloaderDone ? "done" : ""}`} aria-label="Đang tải LECHSHOP">
-                <div className="flex items-center gap-3.5">
-                    <WingMark id="pl" className="w-12 h-12 zenin-preloader-mark drop-shadow-[0_0_24px_rgba(103,232,249,0.5)]" />
-                    <span className="zenin-preloader-word font-sans font-bold text-2xl sm:text-3xl tracking-[0.14em] text-white">LECHSHOP</span>
+            {/* ==================== 0. 6-BEAT CINEMATIC INTRO PRELOADER ==================== */}
+            <div
+                className={`zenin-preloader ${introStage === "done" ? "done" : ""}`}
+                style={{
+                    background:
+                        introStage === "fly"
+                            ? "rgba(5, 7, 10, 0)"
+                            : undefined,
+                }}
+                aria-label="Đang tải LECHSHOP"
+            >
+                <div
+                    className="flex items-center transition-transform duration-[680ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform"
+                    style={{
+                        transform:
+                            introStage === "fly"
+                                ? "translate3d(0, calc(-50vh + 44px), 0) scale(0.56)"
+                                : introStage === "logo"
+                                  ? "translate3d(0, 0, 0) scale(1)"
+                                  : "translate3d(0, 0, 0) scale(1)",
+                    }}
+                >
+                    <div
+                        className="transition-all duration-[580ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
+                        style={{
+                            transform:
+                                introStage === "logo"
+                                    ? "translate3d(0, 0, 0) scale(1)"
+                                    : "translate3d(-4px, 0, 0) scale(1)",
+                        }}
+                    >
+                        <LechLogoMascot size={66} />
+                    </div>
+                    <span
+                        className="font-sans font-bold text-2xl sm:text-3xl tracking-[0.14em] text-white overflow-hidden whitespace-nowrap transition-all duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
+                        style={{
+                            maxWidth: introStage === "logo" ? "0px" : "240px",
+                            opacity: introStage === "logo" ? 0 : 1,
+                            marginLeft: introStage === "logo" ? "0px" : "12px",
+                            transform: introStage === "logo" ? "translate3d(-12px, 0, 0)" : "translate3d(0, 0, 0)",
+                        }}
+                    >
+                        LECHSHOP
+                    </span>
                 </div>
-                <button onClick={() => setPreloaderDone(true)} className="mt-8 text-[11px] font-mono uppercase tracking-[0.2em] text-slate-500 hover:text-cyan-300 transition">
+                <button
+                    onClick={finishIntroNow}
+                    className={`mt-10 text-[11px] font-mono uppercase tracking-[0.2em] text-slate-500 hover:text-cyan-300 transition-opacity duration-300 ${
+                        introStage === "fly" || introStage === "done" ? "opacity-0 pointer-events-none" : "opacity-100"
+                    }`}
+                >
                     Bỏ qua intro →
                 </button>
             </div>
 
             {/* ==================== 1. HERO ==================== */}
-            <section id="trang-chu" className="relative -mt-20 sm:-mt-24 pt-20 sm:pt-24 min-h-screen flex flex-col justify-between hero-top-aurora overflow-hidden">
+            <section id="trang-chu" className="relative -mt-20 sm:-mt-24 pt-20 sm:pt-24 min-h-screen flex flex-col justify-between overflow-hidden">
+                {/* Breathing Top Aurora */}
+                <div className="hero-top-aurora hero-aurora-breathe absolute inset-0 pointer-events-none" />
+
                 <div className="relative flex-1 flex flex-col items-center justify-center max-w-7xl w-full mx-auto px-4 sm:px-8 pt-4 pb-12">
-                    <div className="relative z-20 mb-2 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[11px] font-medium tracking-wider uppercase text-cyan-200">
+                    <div
+                        className={`relative z-20 mb-2 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[11px] font-medium tracking-wider uppercase text-cyan-200 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                            titleRevealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
+                        }`}
+                    >
                         <span className="w-1.5 h-1.5 rounded-full bg-cyan-300 animate-pulse" />
                         Kho Tài Khoản AI &amp; Dịch Vụ Số Chính Hãng
                     </div>
 
-                    <h1 className="relative z-10 serif-giant-title text-[19vw] sm:text-[148px] lg:text-[215px] leading-[0.88] font-normal text-center select-none pointer-events-none">
-                        Amplified
+                    {/* Beat 5: Staggered Character-by-Character "Amplified" */}
+                    <h1
+                        aria-label="Amplified"
+                        className="relative z-10 text-[19vw] sm:text-[148px] lg:text-[215px] leading-[0.88] font-normal text-center tracking-[-0.03em] select-none pointer-events-none whitespace-nowrap"
+                    >
+                        {"Amplified".split("").map((ch, idx) => (
+                            <span
+                                key={idx}
+                                className="serif-giant-char"
+                                style={{
+                                    transitionDelay: titleRevealed ? `${idx * 45}ms` : "0ms",
+                                    opacity: titleRevealed ? 1 : 0,
+                                    transform: titleRevealed ? "translate3d(0, 0, 0)" : "translate3d(0, 28px, 0)",
+                                }}
+                            >
+                                {ch}
+                            </span>
+                        ))}
                     </h1>
 
-                    <div className="relative z-20 -mt-20 sm:-mt-32 lg:-mt-40 flex flex-col items-center">
+                    {/* Beat 4: Mascot rises smoothly from behind the liquid waves */}
+                    <div
+                        className="relative z-20 -mt-20 sm:-mt-32 lg:-mt-40 flex flex-col items-center transition-all duration-[850ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform"
+                        style={{
+                            opacity: waveAndMascot ? 1 : 0,
+                            transform: waveAndMascot ? "translate3d(0, 0, 0) scale(1)" : "translate3d(0, 72px, 0) scale(0.92)",
+                        }}
+                    >
                         <div className="relative w-[260px] h-[260px] sm:w-[360px] sm:h-[360px] lg:w-[400px] lg:h-[400px] flex items-center justify-center">
                             <div className="absolute inset-8 rounded-full bg-cyan-400/15 blur-3xl pointer-events-none" />
                             <LechMascot
@@ -173,14 +329,18 @@ export default function ZeninHome() {
                                 onOrbitProductClick={(orb) => openItem(findProduct(orb.match))}
                             />
 
-                            {/* Hotspot + Dashed Connector + Rotating Glass Callout (Every 3s) */}
+                            {/* Beat 6: Hotspot + Self-drawing Dashed Line + Count-up Rotating Glass Callout */}
                             {(() => {
-                                const priceLabel = currentCallout ? currentCallout.priceText : "148.500đ";
+                                const priceLabel = formatVND(animatedPrice);
                                 const titleLabel = currentCallout
                                     ? currentCallout.name.replace(/^Tài khoản\s+/i, "")
                                     : "ChatGPT Plus";
                                 return (
-                                    <div className="hidden md:flex items-center absolute bottom-1 lg:bottom-2 left-[51%] z-30">
+                                    <div
+                                        className={`hidden md:flex items-center absolute bottom-1 lg:bottom-2 left-[51%] z-30 transition-opacity duration-500 ${
+                                            detailsRevealed ? "opacity-100" : "opacity-0 pointer-events-none"
+                                        }`}
+                                    >
                                         <button
                                             onClick={() => openItem(currentCallout)}
                                             aria-label={`Xem gói ${titleLabel}`}
@@ -189,12 +349,19 @@ export default function ZeninHome() {
                                             <span className="w-2 h-2 rounded-full bg-white group-hover:bg-cyan-300 transition" />
                                         </button>
                                         <svg className="w-12 h-10 -ml-1 text-white/55 shrink-0" viewBox="0 0 48 40" fill="none">
-                                            <path d="M2 18 H14 V34 H46" stroke="currentColor" strokeWidth="1.2" strokeDasharray="3 3" />
+                                            <path
+                                                d="M2 18 H14 V34 H46"
+                                                stroke="currentColor"
+                                                strokeWidth="1.2"
+                                                className={detailsRevealed ? "callout-dash-animate" : "callout-dash-path"}
+                                            />
                                         </svg>
                                         <div
                                             key={currentCallout?.id || "default"}
                                             onClick={() => openItem(currentCallout)}
-                                            className="zenin-glass rounded-2xl px-3.5 py-2.5 w-64 flex items-center gap-3 cursor-pointer hover:border-cyan-300/60 transition-all duration-300 group"
+                                            className={`zenin-glass rounded-2xl px-3.5 py-2.5 w-64 flex items-center gap-3 cursor-pointer hover:border-cyan-300/60 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group ${
+                                                detailsRevealed ? "translate-x-0 opacity-100" : "translate-x-5 opacity-0"
+                                            }`}
                                         >
                                             <div className="w-10 h-10 rounded-xl bg-black/90 border border-emerald-400/40 overflow-hidden flex items-center justify-center shrink-0">
                                                 {currentCallout?.image ? (
@@ -223,52 +390,81 @@ export default function ZeninHome() {
                             })()}
                         </div>
 
-                        <p className="relative z-30 mt-2 text-[11px] sm:text-xs text-slate-400/90 text-center px-3">
+                        <p
+                            className={`relative z-30 mt-2 text-[11px] sm:text-xs text-slate-400/90 text-center px-3 transition-opacity duration-700 ${
+                                detailsRevealed ? "opacity-100" : "opacity-0"
+                            }`}
+                        >
                             Rê chuột để mắt xoay 3D • Bấm vào{" "}
                             <span className="text-cyan-300 font-medium">thẻ sản phẩm đang quay</span> hoặc{" "}
                             <span className="text-cyan-300 font-medium">Mascot</span> để tương tác
                         </p>
                     </div>
 
-                    {/* Social proof */}
-                    <div className="relative z-30 w-full flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mt-8 sm:mt-4">
+                    {/* Beat 6: Social proof (Staggered Avatars -> 5 Gold Stars -> Count) */}
+                    <div
+                        className={`relative z-30 w-full flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mt-8 sm:mt-4 transition-opacity duration-500 ${
+                            detailsRevealed ? "opacity-100" : "opacity-0"
+                        }`}
+                    >
                         <div className="flex items-center gap-3.5">
                             <div className="flex -space-x-2.5">
-                                <div className="w-9 h-9 rounded-full border-2 border-void-950 bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center text-[11px] font-bold text-white">HN</div>
-                                <div className="w-9 h-9 rounded-full border-2 border-void-950 bg-gradient-to-br from-emerald-400 to-teal-700 flex items-center justify-center text-[11px] font-bold text-white">MQ</div>
-                                <div className="w-9 h-9 rounded-full border-2 border-void-950 bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-[11px] font-bold text-white">TV</div>
+                                {[
+                                    { label: "HN", cls: "from-cyan-400 to-blue-600", delay: "0ms" },
+                                    { label: "MQ", cls: "from-emerald-400 to-teal-700", delay: "80ms" },
+                                    { label: "TV", cls: "from-amber-400 to-orange-600", delay: "160ms" },
+                                ].map((av) => (
+                                    <div
+                                        key={av.label}
+                                        style={{ animationDelay: av.delay }}
+                                        className={`${
+                                            detailsRevealed ? "proof-avatar-pop" : "opacity-0"
+                                        } w-9 h-9 rounded-full border-2 border-void-950 bg-gradient-to-br ${av.cls} flex items-center justify-center text-[11px] font-bold text-white`}
+                                    >
+                                        {av.label}
+                                    </div>
+                                ))}
                             </div>
                             <div>
-                                <div className="text-amber-400 text-xs tracking-wider">★★★★★</div>
-                                <div className="text-xs text-slate-300 font-medium mt-0.5">Hàng nghìn khách hàng tin dùng</div>
+                                <div className="text-amber-400 text-xs tracking-wider flex items-center gap-0.5">
+                                    {[0, 1, 2, 3, 4].map((i) => (
+                                        <span
+                                            key={i}
+                                            style={{ animationDelay: `${240 + i * 70}ms` }}
+                                            className={detailsRevealed ? "proof-star-pop" : "opacity-0"}
+                                        >
+                                            ★
+                                        </span>
+                                    ))}
+                                </div>
+                                <div className="text-xs text-slate-300 font-medium mt-0.5">18,521+ khách hàng tin dùng</div>
                             </div>
                         </div>
-                        <a href="#cua-hang" className="text-xs font-mono uppercase tracking-widest text-slate-400 hover:text-cyan-300 transition">
-                            Khám phá {premiumTotal > 0 ? `${premiumTotal}+` : "nhiều"} dịch vụ ↓
-                        </a>
+                        <div className="flex items-center gap-4">
+                            <button
+                                onClick={startIntroChoreography}
+                                className="text-[11px] font-mono text-slate-500 hover:text-cyan-300 transition"
+                                title="Xem lại hiệu ứng mở màn"
+                            >
+                                ↺ Xem intro
+                            </button>
+                            <a href="#cua-hang" className="text-xs font-mono uppercase tracking-widest text-slate-400 hover:text-cyan-300 transition">
+                                Khám phá {premiumTotal > 0 ? `${premiumTotal}+` : "nhiều"} dịch vụ ↓
+                            </a>
+                        </div>
                     </div>
                 </div>
 
-                {/* Waves */}
-                <svg className="absolute bottom-0 inset-x-0 w-full h-36 sm:h-48 pointer-events-none z-10" viewBox="0 0 1440 220" preserveAspectRatio="none" fill="none">
-                    <defs>
-                        <linearGradient id="waveRidge1" x1="0" y1="0" x2="1440" y2="220" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stopColor="#05070A" />
-                            <stop offset="35%" stopColor="#111927" />
-                            <stop offset="50%" stopColor="#1E293B" />
-                            <stop offset="68%" stopColor="#0D131F" />
-                            <stop offset="100%" stopColor="#05070A" />
-                        </linearGradient>
-                        <linearGradient id="waveEdgeGlow" x1="200" y1="90" x2="1240" y2="120" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stopColor="#67E8F9" stopOpacity="0" />
-                            <stop offset="50%" stopColor="#67E8F9" stopOpacity="0.35" />
-                            <stop offset="100%" stopColor="#67E8F9" stopOpacity="0" />
-                        </linearGradient>
-                    </defs>
-                    <path d="M0 155C180 115 310 175 490 120C640 74 790 82 950 125C1130 172 1280 105 1440 135V220H0V155Z" fill="url(#waveRidge1)" />
-                    <path d="M0 155C180 115 310 175 490 120C640 74 790 82 950 125C1130 172 1280 105 1440 135" stroke="url(#waveEdgeGlow)" strokeWidth="1.5" />
-                    <path d="M0 185C240 145 430 205 690 162C940 122 1190 188 1440 158V220H0V185Z" fill="#05070A" fillOpacity="0.92" />
-                </svg>
+                {/* Beat 4: 60fps Animated Dark Liquid Terrain Waves */}
+                <div
+                    className="absolute bottom-0 inset-x-0 w-full h-36 sm:h-48 pointer-events-none z-10 transition-all duration-[800ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
+                    style={{
+                        opacity: waveAndMascot ? 1 : 0,
+                        transform: waveAndMascot ? "translate3d(0, 0, 0)" : "translate3d(0, 64px, 0)",
+                    }}
+                >
+                    <HeroLiquidWaves />
+                </div>
             </section>
 
             {/* ==================== 2. ĐẶC QUYỀN ==================== */}

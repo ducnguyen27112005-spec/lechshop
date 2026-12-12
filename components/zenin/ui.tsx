@@ -3,12 +3,17 @@
 import { createContext, useCallback, useContext, useRef, useState, ReactNode } from "react";
 import { CartItem } from "@/types/cart";
 
+export type IntroStage = "logo" | "word" | "fly" | "done";
+
 interface CheckoutState {
     items: CartItem[];
     isBuyNow: boolean;
 }
 
 interface ZeninUI {
+    // intro choreography
+    introStage: IntroStage;
+    setIntroStage: (s: IntroStage) => void;
     // product modal
     productSlug: string | null;
     productHint: { name?: string; image?: string } | null;
@@ -44,6 +49,7 @@ export interface AppliedCoupon {
 const Ctx = createContext<ZeninUI | null>(null);
 
 export function ZeninProvider({ children }: { children: ReactNode }) {
+    const [introStage, setIntroStage] = useState<IntroStage>("done");
     const [productSlug, setProductSlug] = useState<string | null>(null);
     const [productHint, setProductHint] = useState<{ name?: string; image?: string } | null>(null);
     const [cartOpen, setCartOpen] = useState(false);
@@ -61,6 +67,8 @@ export function ZeninProvider({ children }: { children: ReactNode }) {
     }, []);
 
     const value: ZeninUI = {
+        introStage,
+        setIntroStage,
         productSlug,
         productHint,
         openProduct: (slug, hint) => {
