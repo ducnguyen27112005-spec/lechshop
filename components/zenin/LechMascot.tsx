@@ -637,41 +637,33 @@ export default function LechMascot({
         const drawOrbitRingHalf = (
             cx: number,
             orbitCy: number,
-            rx: number,
-            ry: number,
-            tiltRad: number,
-            isFront: boolean,
-            pal: (typeof THEMES)[MascotTheme]
+            rings: Array<{ rx: number; ry: number; rot: number; widthFront: number; widthBack: number; color: string; dotted?: boolean }>,
+            isFront: boolean
         ) => {
-            ctx.save();
-            ctx.translate(cx, orbitCy);
-            ctx.rotate(tiltRad);
-            // Primary cyan ring
-            ctx.beginPath();
-            ctx.ellipse(0, 0, rx, ry, 0, isFront ? 0 : Math.PI, isFront ? Math.PI : Math.PI * 2);
-            ctx.strokeStyle = activeExpr === "pouty" ? "#FB7185" : pal.haloColor;
-            ctx.lineWidth = isFront ? 2.0 : 1.3;
-            ctx.globalAlpha = isFront ? 0.58 : 0.22;
-            ctx.shadowColor = pal.haloColor;
-            ctx.shadowBlur = isFront ? 14 : 6;
-            ctx.stroke();
+            rings.forEach((ring) => {
+                ctx.save();
+                ctx.translate(cx, orbitCy);
+                ctx.rotate(ring.rot);
+                ctx.beginPath();
+                ctx.ellipse(0, 0, ring.rx, ring.ry, 0, isFront ? 0 : Math.PI, isFront ? Math.PI : Math.PI * 2);
+                ctx.strokeStyle = activeExpr === "pouty" ? "#FB7185" : ring.color;
+                ctx.lineWidth = isFront ? ring.widthFront : ring.widthBack;
+                ctx.globalAlpha = isFront ? 0.65 : 0.24;
+                ctx.shadowColor = ring.color;
+                ctx.shadowBlur = isFront ? 14 : 6;
+                ctx.stroke();
 
-            // Second outer thin cyan ring
-            ctx.beginPath();
-            ctx.ellipse(0, 0, rx * 1.06, ry * 1.12, 0, isFront ? 0 : Math.PI, isFront ? Math.PI : Math.PI * 2);
-            ctx.lineWidth = 1;
-            ctx.globalAlpha = isFront ? 0.3 : 0.14;
-            ctx.stroke();
-
-            // Subtle dotted outer cyan track
-            ctx.setLineDash([2, 7]);
-            ctx.beginPath();
-            ctx.ellipse(0, 0, rx * 1.12, ry * 1.18, 0, isFront ? 0 : Math.PI, isFront ? Math.PI : Math.PI * 2);
-            ctx.lineWidth = 1;
-            ctx.globalAlpha = isFront ? 0.34 : 0.16;
-            ctx.stroke();
-            ctx.setLineDash([]);
-            ctx.restore();
+                if (ring.dotted) {
+                    ctx.setLineDash([2, 7]);
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, ring.rx * 1.05, ring.ry * 1.08, 0, isFront ? 0 : Math.PI, isFront ? Math.PI : Math.PI * 2);
+                    ctx.lineWidth = 1;
+                    ctx.globalAlpha = isFront ? 0.36 : 0.16;
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                }
+                ctx.restore();
+            });
         };
 
         const drawEars = (R: number, pal: (typeof THEMES)[MascotTheme]) => {
@@ -875,21 +867,30 @@ export default function LechMascot({
             const orbitRx = Math.min(W * 0.43, R * 2.75);
             const orbitRy = R * 0.62;
             const tiltRad = (tDeg * Math.PI) / 180 + look.x * 0.05;
-            const cosT = Math.cos(tiltRad);
-            const sinT = Math.sin(tiltRad);
             const baseCardSize = R * 0.50;
+
+            const rings = [
+                { rx: orbitRx * 0.98, ry: orbitRy * 0.96, rot: tiltRad - 0.22, widthFront: 2.1, widthBack: 1.2, color: "#67E8F9", phaseOffset: 0.25 },
+                { rx: orbitRx * 0.94, ry: orbitRy * 1.04, rot: tiltRad + 0.24, widthFront: 1.8, widthBack: 1.1, color: "#22D3EE", phaseOffset: 1.35 },
+                { rx: orbitRx * 1.10, ry: orbitRy * 0.86, rot: tiltRad + 0.03, widthFront: 1.5, widthBack: 0.9, color: pal.haloColor, phaseOffset: 2.35, dotted: true },
+            ];
 
             iconHitboxes = [];
             const allItems = orbitOn && cardsOn
                 ? ORBIT_PRODUCTS.map((prod, idx) => {
-                      const a = orbitAngle + (idx * Math.PI * 2) / ORBIT_PRODUCTS.length;
-                      const ox = Math.cos(a) * orbitRx;
+                      const ringIdx = idx % 3;
+                      const pairIdx = Math.floor(idx / 3);
+                      const ring = rings[ringIdx];
+                      const a = orbitAngle + ring.phaseOffset + pairIdx * Math.PI;
+                      const ox = Math.cos(a) * ring.rx;
                       const oz = Math.sin(a);
-                      const oy = oz * orbitRy;
+                      const oy = oz * ring.ry;
+                      const cosR = Math.cos(ring.rot);
+                      const sinR = Math.sin(ring.rot);
                       return {
                           prod,
-                          x: cx + ox * cosT - oy * sinT,
-                          y: orbitCy + ox * sinT + oy * cosT,
+                          x: cx + ox * cosR - oy * sinR,
+                          y: orbitCy + ox * sinR + oy * cosR,
                           z: oz,
                           size: baseCardSize * (0.76 + ((oz + 1) / 2) * 0.30),
                       };
@@ -912,9 +913,9 @@ export default function LechMascot({
             ctx.fill();
             ctx.restore();
 
-            // 2. Back Orbit Ring & Icons (z < 0)
+            // 2. Back Orbit Rings & Icons (z < 0)
             if (orbitOn) {
-                drawOrbitRingHalf(cx, orbitCy, orbitRx, orbitRy, tiltRad, false, pal);
+                drawOrbitRingHalf(cx, orbitCy, rings, false);
                 if (cardsOn) {
                     for (const it of backItems) {
                         drawProductIconCard(ctx, it.prod, it.x, it.y, it.size, it.z, hoveredProdId === it.prod.id);
@@ -1194,22 +1195,24 @@ export default function LechMascot({
 
             ctx.restore();
 
-            // 4. Front Orbit Ring, Twinkling Sparkles & Icons (z >= 0)
+            // 4. Front Orbit Rings, Twinkling Sparkles & Icons (z >= 0)
             if (orbitOn) {
-                drawOrbitRingHalf(cx, orbitCy, orbitRx, orbitRy, tiltRad, true, pal);
-                // 16 tiny twinkling cyan sparkle dots along the orbit ellipses
+                drawOrbitRingHalf(cx, orbitCy, rings, true);
+                // 16 tiny twinkling cyan sparkle dots distributed across the 3 interlocking rings
                 for (let i = 0; i < 16; i++) {
-                    const ringMult = i % 2 === 0 ? 1.0 : 1.07;
+                    const ring = rings[i % 3];
                     const a = orbitAngle * 0.45 + (i * Math.PI * 2) / 16;
-                    const ox = Math.cos(a) * orbitRx * ringMult;
-                    const oy = Math.sin(a) * orbitRy * ringMult;
-                    const sx = cx + ox * cosT - oy * sinT;
-                    const sy = orbitCy + ox * sinT + oy * cosT;
+                    const ox = Math.cos(a) * ring.rx;
+                    const oy = Math.sin(a) * ring.ry;
+                    const cosR = Math.cos(ring.rot);
+                    const sinR = Math.sin(ring.rot);
+                    const sx = cx + ox * cosR - oy * sinR;
+                    const sy = orbitCy + ox * sinR + oy * cosR;
                     const twinkle = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * 2.8 + i * 1.4));
                     ctx.save();
                     ctx.globalAlpha = twinkle;
-                    ctx.fillStyle = pal.haloColor;
-                    ctx.shadowColor = pal.haloColor;
+                    ctx.fillStyle = ring.color;
+                    ctx.shadowColor = ring.color;
                     ctx.shadowBlur = 6;
                     ctx.beginPath();
                     ctx.arc(sx, sy, i % 3 === 0 ? 2.1 : 1.3, 0, Math.PI * 2);
