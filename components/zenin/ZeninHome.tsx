@@ -68,8 +68,10 @@ export default function ZeninHome() {
     const [activeCategory, setActiveCategory] = useState(ALL_CATEGORY);
     const [query, setQuery] = useState("");
     const [calloutIdx, setCalloutIdx] = useState(0);
-    const [animatedPrice, setAnimatedPrice] = useState(148500);
+    const [calloutPaused, setCalloutPaused] = useState(false);
+    const [animatedPrice, setAnimatedPrice] = useState(148000);
     const rootRef = useRef<HTMLDivElement>(null);
+    const cursorGlowRef = useRef<HTMLDivElement>(null);
     const introTimers = useRef<Array<ReturnType<typeof setTimeout>>>([]);
 
     const clearIntroTimers = useCallback(() => {
@@ -176,12 +178,43 @@ export default function ZeninHome() {
     );
 
     useEffect(() => {
-        if (calloutItems.length <= 1) return;
+        if (calloutItems.length <= 1 || calloutPaused) return;
         const timer = setInterval(() => {
             setCalloutIdx((i) => (i + 1) % calloutItems.length);
-        }, 3000);
+        }, 3500);
         return () => clearInterval(timer);
-    }, [calloutItems.length]);
+    }, [calloutItems.length, calloutPaused]);
+
+    /* Smooth 60fps cursor glow spotlight (desktop only) */
+    useEffect(() => {
+        const el = cursorGlowRef.current;
+        if (!el) return;
+        const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+        if (reduced) return;
+
+        let tx = window.innerWidth * 0.5;
+        let ty = window.innerHeight * 0.38;
+        let cx = tx;
+        let cy = ty;
+        let raf = 0;
+
+        const onMove = (e: MouseEvent) => {
+            tx = e.clientX;
+            ty = e.clientY;
+        };
+        const tick = () => {
+            cx += (tx - cx) * 0.12;
+            cy += (ty - cy) * 0.12;
+            el.style.transform = `translate3d(${cx - 260}px, ${cy - 260}px, 0)`;
+            raf = requestAnimationFrame(tick);
+        };
+        window.addEventListener("mousemove", onMove, { passive: true });
+        raf = requestAnimationFrame(tick);
+        return () => {
+            cancelAnimationFrame(raf);
+            window.removeEventListener("mousemove", onMove);
+        };
+    }, []);
 
     const currentCallout = calloutItems.length > 0 ? calloutItems[calloutIdx % calloutItems.length] : undefined;
     const targetCalloutPrice = currentCallout ? currentCallout.price : 148500;
@@ -224,7 +257,17 @@ export default function ZeninHome() {
     const pillar = pillarFeatures[pillarIdx];
 
     return (
-        <div ref={rootRef} className="antialiased">
+        <div ref={rootRef} className="antialiased relative">
+            {/* Soft Cursor Glow Spotlight (Desktop only) */}
+            <div
+                ref={cursorGlowRef}
+                aria-hidden="true"
+                className="hidden md:block pointer-events-none fixed top-0 left-0 w-[520px] h-[520px] rounded-full z-10 will-change-transform"
+                style={{
+                    background:
+                        "radial-gradient(circle, rgba(103, 232, 249, 0.14) 0%, rgba(20, 184, 166, 0.06) 40%, rgba(5, 7, 10, 0) 72%)",
+                }}
+            />
             {/* ==================== 0. 6-BEAT CINEMATIC INTRO PRELOADER ==================== */}
             <div
                 className={`zenin-preloader ${introStage === "done" ? "done" : ""}`}
@@ -343,7 +386,7 @@ export default function ZeninHome() {
                                 onOrbitProductClick={(orb) => openItem(findProduct(orb.match))}
                             />
 
-                            {/* Beat 6: Hotspot + Self-drawing Dashed Line + Count-up Rotating Glass Callout */}
+                            {/* Beat 6: Floating Product Callout Card right below Mascot */}
                             {(() => {
                                 const priceLabel = formatPrice(animatedPrice);
                                 const titleLabel = currentCallout
@@ -351,77 +394,84 @@ export default function ZeninHome() {
                                     : "ChatGPT Plus";
                                 return (
                                     <div
-                                        className={`hidden md:flex items-center absolute bottom-1 lg:bottom-2 left-[51%] z-30 transition-opacity duration-500 ${
-                                            detailsRevealed ? "opacity-100" : "opacity-0 pointer-events-none"
+                                        onMouseEnter={() => setCalloutPaused(true)}
+                                        onMouseLeave={() => setCalloutPaused(false)}
+                                        className={`relative z-30 -mt-3 sm:-mt-5 transition-all duration-500 ${
+                                            detailsRevealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"
                                         }`}
                                     >
-                                        <button
-                                            onClick={() => openItem(currentCallout)}
-                                            aria-label={`Xem gói ${titleLabel}`}
-                                            className="hotspot-ring relative w-7 h-7 rounded-full bg-[#09111E]/85 border border-cyan-300/80 shadow-[0_0_16px_rgba(103,232,249,0.55)] flex items-center justify-center shrink-0 cursor-pointer group"
-                                        >
-                                            <span className="w-2 h-2 rounded-full bg-white group-hover:bg-cyan-300 transition" />
-                                        </button>
-                                        <svg className="w-12 h-10 -ml-1 text-white/55 shrink-0" viewBox="0 0 48 40" fill="none">
-                                            <path
-                                                d="M2 18 H14 V34 H46"
-                                                stroke="currentColor"
-                                                strokeWidth="1.2"
-                                                className={detailsRevealed ? "callout-dash-animate" : "callout-dash-path"}
-                                            />
-                                        </svg>
                                         <div
                                             key={currentCallout?.id || "default"}
                                             onClick={() => openItem(currentCallout)}
-                                            className={`zenin-glass rounded-2xl px-3.5 py-2.5 w-64 flex items-center gap-3 cursor-pointer hover:border-cyan-300/60 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group ${
-                                                detailsRevealed ? "translate-x-0 opacity-100" : "translate-x-5 opacity-0"
-                                            }`}
+                                            className="relative zenin-glass rounded-2xl px-4 py-2.5 sm:px-5 sm:py-3 flex items-center gap-3.5 sm:gap-4 cursor-pointer hover:border-cyan-300/50 transition-all duration-300 group shadow-[0_18px_45px_rgba(0,0,0,0.7)]"
                                         >
-                                            <div className="w-10 h-10 rounded-xl bg-black/90 border border-emerald-400/40 overflow-hidden flex items-center justify-center shrink-0">
-                                                {currentCallout?.image ? (
-                                                    // eslint-disable-next-line @next/next/no-img-element
-                                                    <img
-                                                        src={currentCallout.image}
-                                                        alt={titleLabel}
-                                                        className="w-full h-full object-cover"
-                                                    />
-                                                ) : (
-                                                    <span className="font-mono text-xs font-bold text-emerald-300">AI</span>
-                                                )}
-                                            </div>
-                                            <div className="min-w-0 flex-1">
-                                                <div className="flex items-center justify-between gap-2">
-                                                    <span className="font-mono text-base font-bold text-white">{priceLabel}</span>
-                                                    <span className="text-xs text-cyan-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition">↗</span>
+                                            <span className="absolute -top-2.5 right-3 px-2 py-0.5 rounded-full bg-[#0A101B] border border-amber-400/40 font-mono text-[10px] font-bold text-amber-300 shadow">
+                                                4.9★
+                                            </span>
+                                            <div className="min-w-0">
+                                                <div className="flex items-baseline gap-1.5 text-sm sm:text-base font-semibold text-white whitespace-nowrap">
+                                                    <span className="truncate max-w-[140px] sm:max-w-[180px]">{titleLabel}</span>
+                                                    <span className="text-slate-500">—</span>
+                                                    <span className="font-mono font-bold text-cyan-300">{priceLabel}</span>
                                                 </div>
-                                                <p className="text-[11px] text-slate-300 truncate mt-0.5">
-                                                    {titleLabel} · 1 Đổi 1
-                                                </p>
+                                                <div className="text-[11px] text-slate-400 mt-0.5 whitespace-nowrap">
+                                                    • 1 Đổi 1 • Kích hoạt tức thì
+                                                </div>
                                             </div>
+                                            <button
+                                                type="button"
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    openItem(currentCallout);
+                                                }}
+                                                className="shrink-0 inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-cyan-300 hover:bg-cyan-200 text-[#05070A] text-xs font-bold transition shadow-[0_0_20px_rgba(103,232,249,0.35)] cursor-pointer"
+                                            >
+                                                <span>Mua ngay</span>
+                                                <span className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition">↗</span>
+                                            </button>
                                         </div>
                                     </div>
                                 );
                             })()}
                         </div>
 
-                        <p
-                            className={`relative z-30 mt-2 text-[11px] sm:text-xs text-slate-400/90 text-center px-3 transition-opacity duration-700 ${
-                                detailsRevealed ? "opacity-100" : "opacity-0"
+                        {/* 2 CTA buttons centered over the silk waves + guide text */}
+                        <div
+                            className={`relative z-30 mt-6 sm:mt-7 flex flex-col items-center gap-3 transition-all duration-700 ${
+                                detailsRevealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"
                             }`}
                         >
-                            Rê chuột để mắt xoay 3D • Bấm vào{" "}
-                            <span className="text-cyan-300 font-medium">thẻ sản phẩm đang quay</span> hoặc{" "}
-                            <span className="text-cyan-300 font-medium">Mascot</span> để tương tác
-                        </p>
+                            <div className="flex flex-wrap items-center justify-center gap-3">
+                                <a
+                                    href="#cua-hang"
+                                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-cyan-300 hover:bg-cyan-200 text-[#05070A] text-xs sm:text-sm font-bold transition shadow-[0_0_28px_rgba(103,232,249,0.4)]"
+                                >
+                                    <span>Khám phá sản phẩm</span>
+                                    <span>↗</span>
+                                </a>
+                                <a
+                                    href="#cua-hang"
+                                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 backdrop-blur-xl text-white text-xs sm:text-sm font-semibold transition"
+                                >
+                                    <span>Bảng giá dịch vụ</span>
+                                    <span className="text-slate-400">⌄</span>
+                                </a>
+                            </div>
+                            <p className="text-[11px] sm:text-xs text-slate-400/90 text-center px-3">
+                                Rê chuột để mắt xoay 3D • Bấm vào{" "}
+                                <span className="text-cyan-300 font-medium">thẻ sản phẩm</span> hoặc{" "}
+                                <span className="text-cyan-300 font-medium">Mascot</span> để tương tác
+                            </p>
+                        </div>
                     </div>
 
-                    {/* Beat 6: Social proof (Staggered Avatars -> 5 Gold Stars -> Count) */}
+                    {/* Beat 6: Bottom-Left Social Proof Glass Card & Bottom-Right Badges */}
                     <div
-                        className={`relative z-30 w-full flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mt-8 sm:mt-4 transition-opacity duration-500 ${
+                        className={`relative z-30 w-full flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mt-8 sm:mt-6 transition-opacity duration-500 ${
                             detailsRevealed ? "opacity-100" : "opacity-0"
                         }`}
                     >
-                        <div className="flex items-center gap-3.5">
+                        <div className="zenin-glass rounded-2xl px-4 py-2.5 flex items-center gap-3.5 border-white/10">
                             <div className="flex -space-x-2.5">
                                 {[
                                     { label: "HN", cls: "from-cyan-400 to-blue-600", delay: "0ms" },
@@ -433,38 +483,38 @@ export default function ZeninHome() {
                                         style={{ animationDelay: av.delay }}
                                         className={`${
                                             detailsRevealed ? "proof-avatar-pop" : "opacity-0"
-                                        } w-9 h-9 rounded-full border-2 border-void-950 bg-gradient-to-br ${av.cls} flex items-center justify-center text-[11px] font-bold text-white`}
+                                        } w-8 h-8 rounded-full border-2 border-[#05070A] bg-gradient-to-br ${av.cls} flex items-center justify-center text-[10px] font-bold text-white`}
                                     >
                                         {av.label}
                                     </div>
                                 ))}
                             </div>
                             <div>
-                                <div className="text-amber-400 text-xs tracking-wider flex items-center gap-0.5">
-                                    {[0, 1, 2, 3, 4].map((i) => (
-                                        <span
-                                            key={i}
-                                            style={{ animationDelay: `${420 + i * 90}ms` }}
-                                            className={detailsRevealed ? "proof-star-pop" : "opacity-0"}
-                                        >
-                                            ★
-                                        </span>
-                                    ))}
+                                <div className="text-xs text-white font-semibold flex items-center gap-1.5">
+                                    <span className="text-amber-400">★</span>
+                                    <span>18.521+ thành viên tin dùng</span>
                                 </div>
-                                <div className="text-xs text-slate-300 font-medium mt-0.5">18,521+ khách hàng tin dùng</div>
+                                <div className="text-[11px] text-slate-400 mt-0.5">4.9/5 (3.2k đánh giá)</div>
                             </div>
                         </div>
-                        <div className="flex items-center gap-4">
-                            <button
-                                onClick={startIntroChoreography}
-                                className="text-[11px] font-mono text-slate-500 hover:text-cyan-300 transition"
-                                title="Xem lại hiệu ứng mở màn"
-                            >
-                                ↺ Xem intro
-                            </button>
-                            <a href="#cua-hang" className="text-xs font-mono uppercase tracking-widest text-slate-400 hover:text-cyan-300 transition">
-                                Khám phá {premiumTotal > 0 ? `${premiumTotal}+` : "nhiều"} dịch vụ ↓
-                            </a>
+
+                        <div className="flex flex-col sm:items-end gap-2">
+                            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/12 backdrop-blur-xl text-[11px] font-medium text-slate-200">
+                                <span className="text-amber-300">⚡</span>
+                                <span>Kích hoạt tự động 24/7 • Hỗ trợ 1:1</span>
+                            </div>
+                            <div className="flex items-center gap-4">
+                                <button
+                                    onClick={startIntroChoreography}
+                                    className="text-[11px] font-mono text-slate-500 hover:text-cyan-300 transition cursor-pointer"
+                                    title="Xem lại hiệu ứng mở màn"
+                                >
+                                    ↺ Xem intro
+                                </button>
+                                <a href="#cua-hang" className="text-[11px] font-mono uppercase tracking-[0.2em] text-slate-400 hover:text-cyan-300 transition">
+                                    CUỘN ĐỂ KHÁM PHÁ ↓
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>

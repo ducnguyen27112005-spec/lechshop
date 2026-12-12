@@ -987,10 +987,10 @@ export default function ZeninModals() {
             <CheckoutModal />
             <LookupModal />
             <ZeninAuthModal />
-            <div className="fixed top-6 left-1/2 -translate-x-1/2 z-[110] pointer-events-none">
+            <div className="fixed bottom-5 right-5 z-[110] pointer-events-none">
                 {toast && (
-                    <div className="px-5 py-2.5 rounded-full bg-void-800/95 border border-cyan-300/45 text-xs sm:text-sm text-white shadow-2xl backdrop-blur-xl flex items-center gap-2">
-                        <span className="w-2 h-2 rounded-full bg-cyan-300" />
+                    <div className="px-4 py-2.5 rounded-full bg-[#070B12]/95 border border-cyan-300/35 text-xs sm:text-sm text-white shadow-2xl backdrop-blur-xl flex items-center gap-2">
+                        <span className="w-2 h-2 rounded-full bg-cyan-300 shrink-0" />
                         <span>{toast}</span>
                     </div>
                 )}

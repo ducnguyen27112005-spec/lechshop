@@ -76,21 +76,71 @@ export const MASCOT_THEMES: {
 ];
 
 export interface OrbitProductDef {
-    id: "chatgpt" | "canva" | "gemini" | "youtube" | "capcut" | "netflix";
+    id: "chatgpt" | "spotify" | "claude" | "youtube" | "capcut" | "netflix";
     name: string;
+    shortLabel: string;
+    badge?: string;
+    compact?: boolean;
     match: RegExp;
     border: string;
     glow: string;
 }
 
 export const ORBIT_PRODUCTS: OrbitProductDef[] = [
-    { id: "chatgpt", name: "ChatGPT Plus", match: /chatgpt/i, border: "#10B981", glow: "rgba(16, 185, 129, 0.55)" },
-    { id: "canva", name: "Canva Pro", match: /canva/i, border: "#38BDF8", glow: "rgba(56, 189, 248, 0.55)" },
-    { id: "gemini", name: "Gemini Pro", match: /gemini/i, border: "#60A5FA", glow: "rgba(96, 165, 250, 0.55)" },
-    { id: "youtube", name: "YouTube Premium", match: /youtube/i, border: "#EF4444", glow: "rgba(239, 68, 68, 0.5)" },
-    { id: "capcut", name: "CapCut Pro", match: /capcut/i, border: "#E2E8F0", glow: "rgba(226, 232, 240, 0.45)" },
-    { id: "netflix", name: "Netflix 4K", match: /netflix/i, border: "#E50914", glow: "rgba(229, 9, 20, 0.55)" },
+    { id: "netflix", name: "Netflix 4K", shortLabel: "Netflix", badge: "4.9★", match: /netflix/i, border: "rgba(255,255,255,0.14)", glow: "rgba(229, 9, 20, 0.45)" },
+    { id: "youtube", name: "YouTube Premium", shortLabel: "YouTube", badge: "Sẵn hàng", match: /youtube/i, border: "rgba(255,255,255,0.14)", glow: "rgba(239, 68, 68, 0.45)" },
+    { id: "chatgpt", name: "ChatGPT Plus", shortLabel: "ChatGPT", match: /chatgpt/i, border: "rgba(103,232,249,0.28)", glow: "rgba(16, 185, 129, 0.45)" },
+    { id: "capcut", name: "CapCut Pro", shortLabel: "CapCut", badge: "1 Đổi 1", match: /capcut/i, border: "rgba(255,255,255,0.14)", glow: "rgba(103, 232, 249, 0.35)" },
+    { id: "claude", name: "Claude AI Pro", shortLabel: "Claude", compact: true, match: /claude/i, border: "rgba(255,255,255,0.14)", glow: "rgba(249, 115, 22, 0.4)" },
+    { id: "spotify", name: "Spotify Premium", shortLabel: "Spotify", compact: true, match: /spotify/i, border: "rgba(255,255,255,0.14)", glow: "rgba(34, 197, 94, 0.45)" },
 ];
+
+const PASTEL_CYCLE_STOPS: [string, string, string, string][] = [
+    ["#FFF5CC", "#FFD166", "#F4A261", "#D97706"], // Vàng bơ
+    ["#FFE4EC", "#FF9EBB", "#F472B6", "#DB2777"], // Hồng đào pastel
+    ["#E0FCFF", "#7EE8FA", "#38BDF8", "#0284C7"], // Xanh bạc hà
+    ["#F3E8FF", "#C4B5FD", "#A78BFA", "#7C3AED"], // Tím lavender
+];
+
+function hexToRgb(hex: string): [number, number, number] {
+    const h = hex.replace("#", "");
+    return [
+        parseInt(h.slice(0, 2), 16),
+        parseInt(h.slice(2, 4), 16),
+        parseInt(h.slice(4, 6), 16),
+    ];
+}
+
+function lerpHex(a: string, b: string, t: number): string {
+    const [r1, g1, b1] = hexToRgb(a);
+    const [r2, g2, b2] = hexToRgb(b);
+    const r = Math.round(r1 + (r2 - r1) * t);
+    const g = Math.round(g1 + (g2 - g1) * t);
+    const bl = Math.round(b1 + (b2 - b1) * t);
+    return `rgb(${r}, ${g}, ${bl})`;
+}
+
+function getCycledBodyStops(timeSec: number): [string, string, string, string] {
+    const period = 6.0;
+    const transitionDur = 1.2;
+    const holdDur = period - transitionDur;
+    const n = PASTEL_CYCLE_STOPS.length;
+    const total = period * n;
+    const mod = ((timeSec % total) + total) % total;
+    const idx = Math.floor(mod / period);
+    const local = mod - idx * period;
+    const cur = PASTEL_CYCLE_STOPS[idx];
+    if (local <= holdDur) return cur;
+    const next = PASTEL_CYCLE_STOPS[(idx + 1) % n];
+    const u = (local - holdDur) / transitionDur;
+    const ease = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+    return [
+        lerpHex(cur[0], next[0], ease),
+        lerpHex(cur[1], next[1], ease),
+        lerpHex(cur[2], next[2], ease),
+        lerpHex(cur[3], next[3], ease),
+    ];
+}
 
 const THEMES = {
     solar: {
@@ -182,142 +232,163 @@ function drawProductIconCard(
     zNorm: number,
     isHovered: boolean
 ) {
-    const half = size / 2;
-    const radius = size * 0.28;
+    const cardSize = prod.compact ? size * 0.72 : size;
+    const half = cardSize / 2;
+    const radius = cardSize * 0.26;
 
     ctx.save();
     ctx.translate(x, y);
-    const hoverScale = isHovered ? 1.16 : 1.0;
+    const hoverScale = isHovered ? 1.14 : 1.0;
     ctx.scale(hoverScale, hoverScale);
 
-    const alpha = zNorm < 0 ? 0.56 + (zNorm + 1) * 0.34 : 1.0;
+    const alpha = zNorm < 0 ? 0.55 + (zNorm + 1) * 0.35 : 1.0;
     ctx.globalAlpha = alpha;
 
     ctx.shadowColor = isHovered ? "#67E8F9" : prod.glow;
-    ctx.shadowBlur = isHovered ? 22 : zNorm >= 0 ? 14 : 6;
+    ctx.shadowBlur = isHovered ? 20 : zNorm >= 0 ? 12 : 5;
     ctx.shadowOffsetY = zNorm >= 0 ? 4 : 1;
 
+    // Dark luxury glassmorphism card
     ctx.beginPath();
-    ctx.roundRect(-half, -half, size, size, radius);
-
-    if (prod.id === "canva") {
-        const g = ctx.createLinearGradient(-half, -half, half, half);
-        g.addColorStop(0, "#00C4CC");
-        g.addColorStop(0.55, "#3B82F6");
-        g.addColorStop(1, "#7D2AE8");
-        ctx.fillStyle = g;
-    } else if (prod.id === "youtube") {
-        const g = ctx.createLinearGradient(-half, -half, half, half);
-        g.addColorStop(0, "#FFFFFF");
-        g.addColorStop(1, "#E2E8F0");
-        ctx.fillStyle = g;
-    } else {
-        const g = ctx.createLinearGradient(-half, -half, half, half);
-        g.addColorStop(0, "#182030");
-        g.addColorStop(1, "#070A10");
-        ctx.fillStyle = g;
-    }
+    ctx.roundRect(-half, -half, cardSize, cardSize, radius);
+    const bgGrad = ctx.createLinearGradient(-half, -half, half, half);
+    bgGrad.addColorStop(0, "rgba(22, 30, 46, 0.92)");
+    bgGrad.addColorStop(1, "rgba(7, 11, 18, 0.94)");
+    ctx.fillStyle = bgGrad;
     ctx.fill();
 
     ctx.shadowBlur = 0;
     ctx.shadowOffsetY = 0;
-    ctx.lineWidth = isHovered ? 2.2 : 1.5;
-    ctx.strokeStyle = isHovered ? "#FFFFFF" : prod.border;
+    ctx.lineWidth = isHovered ? 1.8 : 1.1;
+    ctx.strokeStyle = isHovered ? "#67E8F9" : prod.border;
     ctx.stroke();
 
     ctx.save();
     ctx.beginPath();
-    ctx.roundRect(-half, -half, size, size, radius);
+    ctx.roundRect(-half, -half, cardSize, cardSize, radius);
     ctx.clip();
 
-    const sheen = ctx.createLinearGradient(0, -half, 0, half * 0.15);
-    sheen.addColorStop(0, "rgba(255, 255, 255, 0.36)");
+    const sheen = ctx.createLinearGradient(0, -half, 0, half * 0.2);
+    sheen.addColorStop(0, "rgba(255, 255, 255, 0.14)");
     sheen.addColorStop(1, "rgba(255, 255, 255, 0)");
     ctx.fillStyle = sheen;
-    ctx.fillRect(-half, -half, size, size * 0.52);
+    ctx.fillRect(-half, -half, cardSize, cardSize * 0.45);
 
-    const s = size * 0.28;
+    const iconY = prod.compact ? 0 : -cardSize * 0.1;
+    const s = cardSize * 0.25;
+    ctx.save();
+    ctx.translate(0, iconY);
+
     if (prod.id === "chatgpt") {
-        ctx.strokeStyle = "#34D399";
-        ctx.lineWidth = Math.max(1.6, size * 0.055);
+        ctx.strokeStyle = "#67E8F9";
+        ctx.lineWidth = Math.max(1.5, cardSize * 0.048);
         for (let i = 0; i < 6; i++) {
             ctx.save();
             ctx.rotate((i * Math.PI) / 3);
             ctx.beginPath();
-            ctx.arc(s * 0.42, 0, s * 0.45, -Math.PI * 0.3, Math.PI * 0.75);
+            ctx.arc(s * 0.4, 0, s * 0.42, -Math.PI * 0.3, Math.PI * 0.75);
             ctx.stroke();
             ctx.restore();
         }
         ctx.fillStyle = "#FFFFFF";
         ctx.beginPath();
-        ctx.arc(0, 0, s * 0.22, 0, Math.PI * 2);
+        ctx.arc(0, 0, s * 0.2, 0, Math.PI * 2);
         ctx.fill();
-    } else if (prod.id === "canva") {
-        ctx.strokeStyle = "#FFFFFF";
-        ctx.lineWidth = Math.max(2.2, size * 0.095);
+    } else if (prod.id === "spotify") {
+        ctx.fillStyle = "#22C55E";
+        ctx.beginPath();
+        ctx.arc(0, 0, s * 0.95, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#05070A";
+        ctx.lineWidth = Math.max(1.6, cardSize * 0.055);
         ctx.lineCap = "round";
-        ctx.beginPath();
-        ctx.arc(s * 0.08, 0, s * 0.78, Math.PI * 0.28, Math.PI * 1.72);
-        ctx.stroke();
-    } else if (prod.id === "gemini") {
-        const gStar = ctx.createLinearGradient(-s, -s, s, s);
-        gStar.addColorStop(0, "#60A5FA");
-        gStar.addColorStop(0.5, "#67E8F9");
-        gStar.addColorStop(1, "#C084FC");
-        ctx.fillStyle = gStar;
-        ctx.beginPath();
-        ctx.moveTo(0, -s * 1.15);
-        ctx.quadraticCurveTo(s * 0.14, -s * 0.14, s * 1.15, 0);
-        ctx.quadraticCurveTo(s * 0.14, s * 0.14, 0, s * 1.15);
-        ctx.quadraticCurveTo(-s * 0.14, s * 0.14, -s * 1.15, 0);
-        ctx.quadraticCurveTo(-s * 0.14, -s * 0.14, 0, -s * 1.15);
-        ctx.closePath();
-        ctx.fill();
+        [-0.28, 0.05, 0.38].forEach((offset, i) => {
+            ctx.beginPath();
+            ctx.arc(0, s * (0.65 + offset), s * (0.95 - i * 0.18), -Math.PI * 0.74, -Math.PI * 0.26);
+            ctx.stroke();
+        });
+    } else if (prod.id === "claude") {
+        ctx.strokeStyle = "#FB923C";
+        ctx.lineWidth = Math.max(1.6, cardSize * 0.06);
+        ctx.lineCap = "round";
+        for (let i = 0; i < 8; i++) {
+            const ang = (i * Math.PI) / 4;
+            ctx.beginPath();
+            ctx.moveTo(Math.cos(ang) * s * 0.2, Math.sin(ang) * s * 0.2);
+            ctx.lineTo(Math.cos(ang) * s * 0.92, Math.sin(ang) * s * 0.92);
+            ctx.stroke();
+        }
     } else if (prod.id === "youtube") {
         ctx.fillStyle = "#EF4444";
         ctx.beginPath();
-        ctx.roundRect(-s * 1.15, -s * 0.8, s * 2.3, s * 1.6, s * 0.42);
+        ctx.roundRect(-s * 1.1, -s * 0.75, s * 2.2, s * 1.5, s * 0.38);
         ctx.fill();
         ctx.fillStyle = "#FFFFFF";
         ctx.beginPath();
-        ctx.moveTo(-s * 0.3, -s * 0.42);
-        ctx.lineTo(s * 0.52, 0);
-        ctx.lineTo(-s * 0.3, s * 0.42);
+        ctx.moveTo(-s * 0.28, -s * 0.38);
+        ctx.lineTo(s * 0.48, 0);
+        ctx.lineTo(-s * 0.28, s * 0.38);
         ctx.closePath();
         ctx.fill();
     } else if (prod.id === "capcut") {
         ctx.strokeStyle = "#FFFFFF";
-        ctx.lineWidth = Math.max(2, size * 0.08);
+        ctx.lineWidth = Math.max(1.8, cardSize * 0.07);
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
         ctx.beginPath();
-        ctx.moveTo(-s * 0.85, -s * 0.58);
-        ctx.lineTo(s * 0.85, s * 0.58);
-        ctx.moveTo(-s * 0.85, s * 0.58);
-        ctx.lineTo(s * 0.85, -s * 0.58);
-        ctx.stroke();
-        ctx.strokeStyle = "#67E8F9";
-        ctx.lineWidth = Math.max(1.3, size * 0.045);
-        ctx.beginPath();
-        ctx.roundRect(-s * 0.95, -s * 0.65, s * 1.25, s * 1.3, s * 0.25);
+        ctx.moveTo(-s * 0.78, -s * 0.52);
+        ctx.lineTo(s * 0.78, s * 0.52);
+        ctx.moveTo(-s * 0.78, s * 0.52);
+        ctx.lineTo(s * 0.78, -s * 0.52);
         ctx.stroke();
     } else if (prod.id === "netflix") {
         ctx.fillStyle = "#E50914";
-        const nw = s * 0.4;
-        const nh = s * 1.15;
-        ctx.fillRect(-s * 0.78, -nh, nw, nh * 2);
-        ctx.fillRect(s * 0.38, -nh, nw, nh * 2);
+        const nw = s * 0.38;
+        const nh = s * 1.05;
+        ctx.fillRect(-s * 0.72, -nh, nw, nh * 2);
+        ctx.fillRect(s * 0.34, -nh, nw, nh * 2);
         ctx.fillStyle = "#FF2A36";
         ctx.beginPath();
-        ctx.moveTo(-s * 0.78, -nh);
-        ctx.lineTo(-s * 0.38, -nh);
-        ctx.lineTo(s * 0.78, nh);
-        ctx.lineTo(s * 0.38, nh);
+        ctx.moveTo(-s * 0.72, -nh);
+        ctx.lineTo(-s * 0.34, -nh);
+        ctx.lineTo(s * 0.72, nh);
+        ctx.lineTo(s * 0.34, nh);
         ctx.closePath();
         ctx.fill();
     }
+    ctx.restore();
+
+    if (!prod.compact && cardSize > 34) {
+        ctx.fillStyle = "#E2E8F0";
+        ctx.font = `600 ${Math.max(8, Math.round(cardSize * 0.16))}px "Plus Jakarta Sans", sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(prod.shortLabel, 0, half * 0.66);
+    }
 
     ctx.restore();
+
+    // Small pill badge on top edge (e.g. 4.9★, Sẵn hàng, 1 Đổi 1)
+    if (prod.badge && cardSize > 36) {
+        const bw = Math.max(30, prod.badge.length * 5.6 + 10);
+        const bh = 14;
+        ctx.save();
+        ctx.translate(half * 0.45, -half);
+        ctx.fillStyle = "rgba(15, 23, 42, 0.95)";
+        ctx.strokeStyle = prod.badge.includes("★") ? "rgba(251, 191, 36, 0.55)" : "rgba(103, 232, 249, 0.45)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(-bw / 2, -bh / 2, bw, bh, 7);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = prod.badge.includes("★") ? "#FCD34D" : "#E2E8F0";
+        ctx.font = '700 8px "JetBrains Mono", monospace';
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(prod.badge, 0, 0.5);
+        ctx.restore();
+    }
+
     ctx.restore();
 }
 
@@ -559,51 +630,83 @@ export default function LechMascot({
             ctx.save();
             ctx.translate(cx, orbitCy);
             ctx.rotate(tiltRad);
+            // Primary cyan ring
             ctx.beginPath();
             ctx.ellipse(0, 0, rx, ry, 0, isFront ? 0 : Math.PI, isFront ? Math.PI : Math.PI * 2);
             ctx.strokeStyle = activeExpr === "pouty" ? "#FB7185" : pal.haloColor;
-            ctx.lineWidth = isFront ? 2.4 : 1.5;
-            ctx.globalAlpha = isFront ? 0.65 : 0.25;
+            ctx.lineWidth = isFront ? 2.0 : 1.3;
+            ctx.globalAlpha = isFront ? 0.58 : 0.22;
             ctx.shadowColor = pal.haloColor;
             ctx.shadowBlur = isFront ? 14 : 6;
+            ctx.stroke();
+
+            // Second outer subtle cyan ring
+            ctx.beginPath();
+            ctx.ellipse(0, 0, rx * 1.07, ry * 1.14, 0, isFront ? 0 : Math.PI, isFront ? Math.PI : Math.PI * 2);
+            ctx.lineWidth = 1;
+            ctx.globalAlpha = isFront ? 0.28 : 0.12;
             ctx.stroke();
             ctx.restore();
         };
 
         const drawEars = (R: number, pal: (typeof THEMES)[MascotTheme]) => {
-            const earOffset = R * 0.96;
-            const earBounce = Math.sin(t * 3.2) * 2.0;
+            const earOffset = R * 0.97;
+            const earBounce = Math.sin(t * 2.8) * 1.6;
             const sideShift = -look.x * 5;
+
+            // Top cyan headphone arch
+            ctx.save();
+            const bandGrad = ctx.createLinearGradient(-R, -R * 1.15, R, -R * 0.2);
+            bandGrad.addColorStop(0, "#38BDF8");
+            bandGrad.addColorStop(0.5, "#67E8F9");
+            bandGrad.addColorStop(1, "#0EA5E9");
+            ctx.strokeStyle = bandGrad;
+            ctx.lineWidth = Math.max(6, R * 0.095);
+            ctx.lineCap = "round";
+            ctx.shadowColor = "rgba(103, 232, 249, 0.4)";
+            ctx.shadowBlur = 12;
+            ctx.beginPath();
+            ctx.arc(sideShift * 0.4, -R * 0.08 + earBounce * 0.4, R * 1.04, Math.PI * 1.08, Math.PI * 1.92);
+            ctx.stroke();
+            ctx.restore();
+
             [-1, 1].forEach((dir) => {
                 ctx.save();
                 ctx.translate(dir * earOffset + sideShift, -R * 0.02 + earBounce);
-                ctx.rotate(dir * 0.07 + cur.tilt * 0.3);
+                ctx.rotate(dir * 0.06 + cur.tilt * 0.3);
 
-                // Metallic silver-cyan 3D ear pod housing
                 const earGrad = ctx.createLinearGradient(-10, -24, 10, 24);
-                if (propsRef.current.theme === "obsidian") {
-                    earGrad.addColorStop(0, "#334155");
-                    earGrad.addColorStop(0.5, "#0F172A");
-                    earGrad.addColorStop(1, "#1E293B");
-                } else {
-                    earGrad.addColorStop(0, "#F8FAFC");
-                    earGrad.addColorStop(0.5, "#CBD5E1");
-                    earGrad.addColorStop(1, "#64748B");
-                }
+                earGrad.addColorStop(0, "#67E8F9");
+                earGrad.addColorStop(0.5, "#0284C7");
+                earGrad.addColorStop(1, "#0F172A");
                 ctx.fillStyle = earGrad;
                 ctx.shadowColor = "rgba(0,0,0,0.45)";
                 ctx.shadowBlur = 10;
                 ctx.beginPath();
-                ctx.roundRect(-8.5, -23, 17, 46, 8.5);
+                ctx.roundRect(-9, -24, 18, 48, 9);
                 ctx.fill();
 
-                // Inner glowing cyan LED ring/strip
                 ctx.fillStyle = activeExpr === "pouty" ? "#FB7185" : pal.earGlow;
                 ctx.shadowColor = pal.earGlow;
                 ctx.shadowBlur = 12;
                 ctx.beginPath();
                 ctx.roundRect(dir > 0 ? 1.5 : -5, -14, 3.5, 28, 2);
                 ctx.fill();
+
+                // Cute mic boom on right earcup
+                if (dir === 1) {
+                    ctx.strokeStyle = "#38BDF8";
+                    ctx.lineWidth = 2.6;
+                    ctx.lineCap = "round";
+                    ctx.beginPath();
+                    ctx.moveTo(0, 18);
+                    ctx.quadraticCurveTo(-4, 34, -22, 36);
+                    ctx.stroke();
+                    ctx.fillStyle = "#67E8F9";
+                    ctx.beginPath();
+                    ctx.arc(-23, 36, 3.5, 0, Math.PI * 2);
+                    ctx.fill();
+                }
                 ctx.restore();
             });
         };
@@ -742,13 +845,13 @@ export default function LechMascot({
             const cx = W / 2;
             const cy = H * 0.54 + levitateY + happyHop;
 
-            const orbitCy = cy - R * 0.52;
-            const orbitRx = R * 1.62;
-            const orbitRy = R * 0.42;
-            const tiltRad = (tDeg * Math.PI) / 180 + look.x * 0.06;
+            const orbitCy = cy + R * 0.04;
+            const orbitRx = R * 1.9;
+            const orbitRy = R * 0.44;
+            const tiltRad = (tDeg * Math.PI) / 180 + look.x * 0.05;
             const cosT = Math.cos(tiltRad);
             const sinT = Math.sin(tiltRad);
-            const baseCardSize = R * 0.44;
+            const baseCardSize = R * 0.48;
 
             iconHitboxes = [];
             const allItems = orbitOn
@@ -800,11 +903,12 @@ export default function LechMascot({
 
             drawEars(R, pal);
 
+            const bodyStops = tKey === "solar" ? getCycledBodyStops(t) : pal.bodyStops;
             const bodyGrad = ctx.createRadialGradient(-R * 0.32 + look.x * 8, -R * 0.36 + look.y * 8, R * 0.08, 0, 0, R * 1.05);
-            bodyGrad.addColorStop(0, pal.bodyStops[0]);
-            bodyGrad.addColorStop(0.42, pal.bodyStops[1]);
-            bodyGrad.addColorStop(0.8, pal.bodyStops[2]);
-            bodyGrad.addColorStop(1, pal.bodyStops[3]);
+            bodyGrad.addColorStop(0, bodyStops[0]);
+            bodyGrad.addColorStop(0.42, bodyStops[1]);
+            bodyGrad.addColorStop(0.8, bodyStops[2]);
+            bodyGrad.addColorStop(1, bodyStops[3]);
 
             ctx.save();
             ctx.shadowColor = activeExpr === "pouty" ? "rgba(251, 113, 133, 0.4)" : "rgba(103, 232, 249, 0.32)";

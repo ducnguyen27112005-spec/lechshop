@@ -83,10 +83,10 @@ export function ZeninHeader() {
     return (
         <header
             className={`relative z-40 w-full text-white ${
-                isHome ? "bg-transparent" : "bg-[#05070A]/95 backdrop-blur-md border-b border-white/12"
+                isHome ? "pt-3 sm:pt-4 px-3 sm:px-6" : "py-3 px-3 sm:px-6 bg-[#05070A]"
             }`}
         >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between gap-2 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+            <div className="max-w-6xl mx-auto rounded-full bg-[#070B12]/75 backdrop-blur-xl border border-white/10 px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 lg:grid lg:grid-cols-[1fr_auto_1fr]">
                 {/* Left nav (Desktop) */}
                 <nav
                     className={`hidden lg:flex items-center justify-self-start gap-6 xl:gap-7 text-[13px] font-medium text-slate-300 whitespace-nowrap transition-all duration-[800ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
