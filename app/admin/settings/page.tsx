@@ -202,66 +202,85 @@ export default function SiteSettingsPage() {
                 {/* AI Sphere Mascot 3D */}
                 <div className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm space-y-5 md:col-span-2">
                     <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 pb-3">
-                        <h2 className="text-lg font-bold flex items-center gap-2 text-gray-900">
-                            <Sparkles className="h-5 w-5 text-cyan-600" /> Linh vật 3D Trang chủ (AI Mascot)
-                        </h2>
+                        <div>
+                            <h2 className="text-lg font-bold flex items-center gap-2 text-gray-900">
+                                <Sparkles className="h-5 w-5 text-cyan-600" /> Linh vật 3D &amp; Vòng Sản Phẩm Quay Chéo
+                            </h2>
+                            <p className="text-xs text-gray-500 mt-0.5">
+                                Chỉnh biểu cảm, phối màu và vòng 6 icon sản phẩm quay chéo 3D hiển thị ở giữa trang chủ
+                            </p>
+                        </div>
                         <label className="inline-flex items-center gap-2 cursor-pointer text-sm font-semibold text-gray-700">
                             <input
                                 type="checkbox"
-                                checked={mascot.showHalo}
-                                onChange={(e) => handleMascotChange("showHalo", e.target.checked)}
+                                checked={mascot.showOrbit ?? true}
+                                onChange={(e) => handleMascotChange("showOrbit", e.target.checked)}
                                 className="w-4 h-4 accent-cyan-600 rounded cursor-pointer"
                             />
-                            Hiển thị vòng Halo 3D
+                            Bật vòng sản phẩm 3D
                         </label>
                     </div>
 
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                         {/* Live Preview */}
                         <div className="lg:col-span-5 flex flex-col items-center justify-center rounded-2xl bg-[#05070A] border border-gray-800 p-4">
-                            <div className="w-[240px] h-[240px]">
+                            <div className="w-[270px] h-[270px] sm:w-[300px] sm:h-[300px]">
                                 <LechMascot
                                     theme={mascot.theme}
                                     expression={mascot.expression}
-                                    showHalo={mascot.showHalo}
+                                    showOrbit={mascot.showOrbit ?? true}
+                                    tiltDeg={mascot.tiltDeg ?? -18}
+                                    orbitSpeed={mascot.orbitSpeed ?? 1.0}
                                 />
                             </div>
                             <p className="text-[11px] text-slate-400 text-center mt-1">
-                                Di chuột hoặc bấm vào nhân vật để xem thử tương tác. Bấm &quot;Lưu thay đổi&quot; ở trên để áp dụng lên trang chủ.
+                                Di chuột hoặc bấm vào nhân vật / thẻ sản phẩm để xem thử. Bấm &quot;Lưu thay đổi&quot; ở trên để áp dụng ra web.
                             </p>
                         </div>
 
                         {/* Controls */}
                         <div className="lg:col-span-7 space-y-5">
-                            <div>
-                                <div className="text-xs font-bold text-gray-500 uppercase mb-2.5">
-                                    12 Biểu cảm sống động
+                            {/* Orbit Sliders */}
+                            <div className="p-4 rounded-xl bg-gray-50 border border-gray-200 space-y-3.5">
+                                <div className="text-xs font-bold text-gray-600 uppercase">
+                                    Vòng Sản Phẩm Quay Chéo 3D (ChatGPT, Canva, Gemini, YouTube, CapCut, Netflix)
                                 </div>
-                                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                                    {MASCOT_EXPRESSIONS.map((item) => {
-                                        const active = mascot.expression === item.id;
-                                        return (
-                                            <button
-                                                key={item.id}
-                                                type="button"
-                                                onClick={() => handleMascotChange("expression", item.id)}
-                                                className={`px-3 py-2 rounded-xl border text-xs font-semibold flex items-center gap-2 text-left transition ${
-                                                    active
-                                                        ? "bg-cyan-50 border-cyan-500 text-cyan-900 shadow-sm"
-                                                        : "bg-gray-50 border-gray-200 text-gray-700 hover:border-cyan-300"
-                                                }`}
-                                            >
-                                                <span className="text-sm">{item.icon}</span>
-                                                <span className="truncate">{item.label}</span>
-                                            </button>
-                                        );
-                                    })}
+                                <div>
+                                    <div className="flex justify-between text-xs font-semibold mb-1">
+                                        <span className="text-gray-700">Góc nghiêng chéo 3D</span>
+                                        <span className="font-mono text-cyan-700">{mascot.tiltDeg ?? -18}°</span>
+                                    </div>
+                                    <input
+                                        type="range"
+                                        min={-35}
+                                        max={35}
+                                        step={1}
+                                        value={mascot.tiltDeg ?? -18}
+                                        onChange={(e) => handleMascotChange("tiltDeg", Number(e.target.value))}
+                                        className="w-full accent-cyan-600 cursor-pointer"
+                                    />
+                                </div>
+                                <div>
+                                    <div className="flex justify-between text-xs font-semibold mb-1">
+                                        <span className="text-gray-700">Tốc độ quay quỹ đạo</span>
+                                        <span className="font-mono text-cyan-700">{(mascot.orbitSpeed ?? 1.0).toFixed(1)}x</span>
+                                    </div>
+                                    <input
+                                        type="range"
+                                        min={0.2}
+                                        max={2.5}
+                                        step={0.1}
+                                        value={mascot.orbitSpeed ?? 1.0}
+                                        onChange={(e) => handleMascotChange("orbitSpeed", Number(e.target.value))}
+                                        className="w-full accent-cyan-600 cursor-pointer"
+                                    />
                                 </div>
                             </div>
 
+                            {/* Themes */}
                             <div>
                                 <div className="text-xs font-bold text-gray-500 uppercase mb-2.5">
-                                    Phối màu công nghệ
+                                    Phối màu Mascot (3 Theme)
                                 </div>
                                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                                     {MASCOT_THEMES.map((t) => {
@@ -285,6 +304,33 @@ export default function SiteSettingsPage() {
                                                     <div className="text-xs font-bold text-gray-900 truncate">{t.name}</div>
                                                     <div className="text-[10px] text-gray-500 truncate">{t.desc}</div>
                                                 </div>
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+
+                            {/* 12 Expressions */}
+                            <div>
+                                <div className="text-xs font-bold text-gray-500 uppercase mb-2.5">
+                                    12 Biểu cảm sống động
+                                </div>
+                                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                                    {MASCOT_EXPRESSIONS.map((item) => {
+                                        const active = mascot.expression === item.id;
+                                        return (
+                                            <button
+                                                key={item.id}
+                                                type="button"
+                                                onClick={() => handleMascotChange("expression", item.id)}
+                                                className={`px-3 py-2 rounded-xl border text-xs font-semibold flex items-center gap-2 text-left transition ${
+                                                    active
+                                                        ? "bg-cyan-50 border-cyan-500 text-cyan-900 shadow-sm"
+                                                        : "bg-gray-50 border-gray-200 text-gray-700 hover:border-cyan-300"
+                                                }`}
+                                            >
+                                                <span className="text-sm">{item.icon}</span>
+                                                <span className="truncate">{item.label}</span>
                                             </button>
                                         );
                                     })}

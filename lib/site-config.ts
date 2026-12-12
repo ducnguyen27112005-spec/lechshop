@@ -52,7 +52,9 @@ export const defaultSiteConfig: SiteConfig = {
     mascot: {
         expression: "auto",
         theme: "solar",
-        showHalo: true,
+        showOrbit: true,
+        tiltDeg: -18,
+        orbitSpeed: 1.0,
     }
 };
 

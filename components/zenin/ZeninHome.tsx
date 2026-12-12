@@ -6,7 +6,6 @@ import { ALL_CATEGORY, SOCIAL_CATEGORY, useCatalog, ZProduct } from "./data";
 import { useZenin } from "./ui";
 import { WingMark } from "./ZeninChrome";
 import LechMascot, { defaultMascotConfig } from "./LechMascot";
-import MascotProductOrbit from "./MascotProductOrbit";
 import { useSiteConfig } from "@/hooks/use-site-config";
 
 /* -------------------------------------------------------------------------- */
@@ -104,11 +103,6 @@ export default function ZeninHome() {
         });
     }, [products, activeCategory, query]);
 
-    const orbitProducts = useMemo(() => {
-        const premium = products.filter((p) => p.kind === "premium");
-        return premium.length > 0 ? premium.slice(0, 8) : products.slice(0, 8);
-    }, [products]);
-
     const premiumTotal = products.length;
 
     const openItem = (p?: ZProduct) => {
@@ -150,18 +144,18 @@ export default function ZeninHome() {
                         Amplified
                     </h1>
 
-                    <div className="relative z-20 -mt-6 sm:-mt-14 lg:-mt-20 flex flex-col items-center">
-                        <div className="relative pt-16 sm:pt-20 flex items-center justify-center">
-                            <MascotProductOrbit products={orbitProducts} onSelect={openItem} />
-                            <div className="relative w-[270px] h-[270px] sm:w-[330px] sm:h-[330px] flex items-center justify-center">
-                                <div className="absolute inset-4 rounded-full bg-cyan-400/15 blur-3xl pointer-events-none" />
-                                <LechMascot
-                                    theme={mascot.theme}
-                                    expression={mascot.expression}
-                                    showHalo={mascot.showHalo}
-                                    lookUpWoa={true}
-                                />
-                            </div>
+                    <div className="relative z-20 -mt-10 sm:-mt-20 lg:-mt-28 flex flex-col items-center">
+                        <div className="relative w-[320px] h-[320px] sm:w-[400px] sm:h-[400px] flex items-center justify-center">
+                            <div className="absolute inset-8 rounded-full bg-cyan-400/15 blur-3xl pointer-events-none" />
+                            <LechMascot
+                                theme={mascot.theme}
+                                expression={mascot.expression}
+                                showOrbit={mascot.showOrbit ?? true}
+                                tiltDeg={mascot.tiltDeg ?? -18}
+                                orbitSpeed={mascot.orbitSpeed ?? 1.0}
+                                lookUpWoa={true}
+                                onOrbitProductClick={(orb) => openItem(findProduct(orb.match))}
+                            />
                         </div>
                     </div>
 

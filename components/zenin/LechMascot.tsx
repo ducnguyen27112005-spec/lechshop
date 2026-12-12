@@ -20,25 +20,30 @@ export type MascotExpression =
 export interface MascotConfig {
     expression: MascotExpression;
     theme: MascotTheme;
-    showHalo: boolean;
+    showOrbit: boolean;
+    tiltDeg: number;
+    orbitSpeed: number;
+    showHalo?: boolean;
 }
 
 export const defaultMascotConfig: MascotConfig = {
     expression: "auto",
     theme: "solar",
-    showHalo: true,
+    showOrbit: true,
+    tiltDeg: -18,
+    orbitSpeed: 1.0,
 };
 
 export const MASCOT_EXPRESSIONS: { id: MascotExpression; icon: string; label: string }[] = [
-    { id: "auto", icon: "✨", label: "Tự động (AI Sống)" },
+    { id: "auto", icon: "✨", label: "Tự động (AI)" },
     { id: "happy", icon: "😊", label: "Vui vẻ" },
     { id: "love", icon: "😍", label: "Mắt trái tim" },
     { id: "excited", icon: "🤩", label: "Lấp lánh" },
     { id: "surprised", icon: "😮", label: "Ngạc nhiên" },
     { id: "curious", icon: "🤨", label: "Tò mò" },
     { id: "wink", icon: "😉", label: "Nháy mắt" },
-    { id: "cool", icon: "🕶️", label: "Ngầu công nghệ" },
-    { id: "thinking", icon: "🤔", label: "Đang suy nghĩ" },
+    { id: "cool", icon: "🕶️", label: "Ngầu visor" },
+    { id: "thinking", icon: "🤔", label: "Suy nghĩ" },
     { id: "sleepy", icon: "😴", label: "Buồn ngủ" },
     { id: "shy", icon: "😳", label: "Ngại ngùng" },
     { id: "pouty", icon: "😤", label: "Giận dỗi" },
@@ -52,22 +57,39 @@ export const MASCOT_THEMES: {
 }[] = [
     {
         id: "solar",
-        name: "Solar Cyber (Mặc định)",
-        desc: "Vàng-cam Orbi 3D • Viền Cyan công nghệ",
+        name: "Solar Cyber",
+        desc: "Vàng-cam 3D + Viền Cyan",
         previewBg: "radial-gradient(circle at 35% 30%, #FFE066, #FF8800 75%, #C2410C)",
     },
     {
         id: "obsidian",
         name: "Obsidian Cyan",
-        desc: "Đen bóng OLED • Khớp 100% LECHSHOP",
+        desc: "Đen OLED + Mắt LED #67E8F9",
         previewBg: "radial-gradient(circle at 35% 30%, #334155, #090D16 70%, #020408)",
     },
     {
         id: "pearl",
         name: "Pearl Hologram",
-        desc: "Trắng sứ pastel • Mắt LED xanh ngọc",
+        desc: "Trắng ngọc trai ánh xanh-tím",
         previewBg: "radial-gradient(circle at 35% 30%, #FFFFFF, #E0F2FE 65%, #A5B4FC)",
     },
+];
+
+export interface OrbitProductDef {
+    id: "chatgpt" | "canva" | "gemini" | "youtube" | "capcut" | "netflix";
+    name: string;
+    match: RegExp;
+    border: string;
+    glow: string;
+}
+
+export const ORBIT_PRODUCTS: OrbitProductDef[] = [
+    { id: "chatgpt", name: "ChatGPT Plus", match: /chatgpt/i, border: "#10B981", glow: "rgba(16, 185, 129, 0.55)" },
+    { id: "canva", name: "Canva Pro", match: /canva/i, border: "#38BDF8", glow: "rgba(56, 189, 248, 0.55)" },
+    { id: "gemini", name: "Gemini Pro", match: /gemini/i, border: "#60A5FA", glow: "rgba(96, 165, 250, 0.55)" },
+    { id: "youtube", name: "YouTube Premium", match: /youtube/i, border: "#EF4444", glow: "rgba(239, 68, 68, 0.5)" },
+    { id: "capcut", name: "CapCut Pro", match: /capcut/i, border: "#E2E8F0", glow: "rgba(226, 232, 240, 0.45)" },
+    { id: "netflix", name: "Netflix 4K", match: /netflix/i, border: "#E50914", glow: "rgba(229, 9, 20, 0.55)" },
 ];
 
 const THEMES = {
@@ -134,44 +156,215 @@ const EXPR_TARGETS: Record<
         tilt: number;
         visor: number;
         pupilScale: number;
-        haloSpeed: number;
     }
 > = {
-    happy: { lOpen: 1, rOpen: 1, lHappy: 1, rHappy: 1, lBrowY: -5, rBrowY: -5, lBrowRot: -0.1, rBrowRot: 0.1, mouthCurve: 1.0, mouthOpen: 0.15, blush: 0.85, tilt: 0, visor: 0, pupilScale: 1.05, haloSpeed: 1.3 },
-    love: { lOpen: 1, rOpen: 1, lHappy: 0, rHappy: 0, lBrowY: -7, rBrowY: -7, lBrowRot: -0.12, rBrowRot: 0.12, mouthCurve: 0.9, mouthOpen: 0.1, blush: 1.0, tilt: 0.06, visor: 0, pupilScale: 1.15, haloSpeed: 1.6 },
-    excited: { lOpen: 1.12, rOpen: 1.12, lHappy: 0, rHappy: 0, lBrowY: -10, rBrowY: -10, lBrowRot: -0.15, rBrowRot: 0.15, mouthCurve: 1.1, mouthOpen: 0.45, blush: 0.8, tilt: 0, visor: 0, pupilScale: 1.1, haloSpeed: 2.8 },
-    surprised: { lOpen: 1.18, rOpen: 1.18, lHappy: 0, rHappy: 0, lBrowY: -13, rBrowY: -13, lBrowRot: -0.1, rBrowRot: 0.1, mouthCurve: 0, mouthOpen: 0.95, blush: 0.45, tilt: 0, visor: 0, pupilScale: 0.72, haloSpeed: 1.8 },
-    curious: { lOpen: 0.78, rOpen: 1.12, lHappy: 0, rHappy: 0, lBrowY: 4, rBrowY: -12, lBrowRot: 0.15, rBrowRot: 0.22, mouthCurve: 0.2, mouthOpen: 0.1, blush: 0.25, tilt: 0.15, visor: 0, pupilScale: 1.0, haloSpeed: 0.9 },
-    wink: { lOpen: 1.05, rOpen: 1, lHappy: 0, rHappy: 1, lBrowY: -5, rBrowY: 2, lBrowRot: -0.08, rBrowRot: 0.1, mouthCurve: 0.85, mouthOpen: 0.08, blush: 0.7, tilt: -0.09, visor: 0, pupilScale: 1.08, haloSpeed: 1.2 },
-    cool: { lOpen: 0.75, rOpen: 0.75, lHappy: 0, rHappy: 0, lBrowY: 2, rBrowY: 2, lBrowRot: 0.08, rBrowRot: -0.08, mouthCurve: 0.45, mouthOpen: 0, blush: 0.15, tilt: -0.05, visor: 1, pupilScale: 0.95, haloSpeed: 1.5 },
-    thinking: { lOpen: 0.72, rOpen: 0.9, lHappy: 0, rHappy: 0, lBrowY: 3, rBrowY: -8, lBrowRot: 0.1, rBrowRot: 0.15, mouthCurve: -0.1, mouthOpen: 0.12, blush: 0.2, tilt: 0.1, visor: 0, pupilScale: 0.95, haloSpeed: 0.7 },
-    sleepy: { lOpen: 0.22, rOpen: 0.22, lHappy: 0, rHappy: 0, lBrowY: 6, rBrowY: 6, lBrowRot: -0.14, rBrowRot: 0.14, mouthCurve: 0.15, mouthOpen: 0.25, blush: 0.4, tilt: -0.08, visor: 0, pupilScale: 0.9, haloSpeed: 0.35 },
-    shy: { lOpen: 0.78, rOpen: 0.78, lHappy: 0, rHappy: 0, lBrowY: -2, rBrowY: -2, lBrowRot: -0.22, rBrowRot: 0.22, mouthCurve: 0.35, mouthOpen: 0.05, blush: 1.0, tilt: 0.08, visor: 0, pupilScale: 1.12, haloSpeed: 0.6 },
-    pouty: { lOpen: 0.72, rOpen: 0.72, lHappy: 0, rHappy: 0, lBrowY: 7, rBrowY: 7, lBrowRot: 0.32, rBrowRot: -0.32, mouthCurve: -0.75, mouthOpen: 0.05, blush: 0.75, tilt: -0.04, visor: 0, pupilScale: 0.92, haloSpeed: 2.0 },
+    happy: { lOpen: 1, rOpen: 1, lHappy: 1, rHappy: 1, lBrowY: -5, rBrowY: -5, lBrowRot: -0.1, rBrowRot: 0.1, mouthCurve: 1.0, mouthOpen: 0.15, blush: 0.85, tilt: 0, visor: 0, pupilScale: 1.05 },
+    love: { lOpen: 1, rOpen: 1, lHappy: 0, rHappy: 0, lBrowY: -7, rBrowY: -7, lBrowRot: -0.12, rBrowRot: 0.12, mouthCurve: 0.9, mouthOpen: 0.1, blush: 1.0, tilt: 0.06, visor: 0, pupilScale: 1.15 },
+    excited: { lOpen: 1.12, rOpen: 1.12, lHappy: 0, rHappy: 0, lBrowY: -10, rBrowY: -10, lBrowRot: -0.15, rBrowRot: 0.15, mouthCurve: 1.1, mouthOpen: 0.45, blush: 0.8, tilt: 0, visor: 0, pupilScale: 1.1 },
+    surprised: { lOpen: 1.18, rOpen: 1.18, lHappy: 0, rHappy: 0, lBrowY: -13, rBrowY: -13, lBrowRot: -0.1, rBrowRot: 0.1, mouthCurve: 0, mouthOpen: 0.95, blush: 0.45, tilt: 0, visor: 0, pupilScale: 0.72 },
+    curious: { lOpen: 0.78, rOpen: 1.12, lHappy: 0, rHappy: 0, lBrowY: 4, rBrowY: -12, lBrowRot: 0.15, rBrowRot: 0.22, mouthCurve: 0.2, mouthOpen: 0.1, blush: 0.25, tilt: 0.15, visor: 0, pupilScale: 1.0 },
+    wink: { lOpen: 1.05, rOpen: 1, lHappy: 0, rHappy: 1, lBrowY: -5, rBrowY: 2, lBrowRot: -0.08, rBrowRot: 0.1, mouthCurve: 0.85, mouthOpen: 0.08, blush: 0.7, tilt: -0.09, visor: 0, pupilScale: 1.08 },
+    cool: { lOpen: 0.75, rOpen: 0.75, lHappy: 0, rHappy: 0, lBrowY: 2, rBrowY: 2, lBrowRot: 0.08, rBrowRot: -0.08, mouthCurve: 0.45, mouthOpen: 0, blush: 0.15, tilt: -0.05, visor: 1, pupilScale: 0.95 },
+    thinking: { lOpen: 0.72, rOpen: 0.9, lHappy: 0, rHappy: 0, lBrowY: 3, rBrowY: -8, lBrowRot: 0.1, rBrowRot: 0.15, mouthCurve: -0.1, mouthOpen: 0.12, blush: 0.2, tilt: 0.1, visor: 0, pupilScale: 0.95 },
+    sleepy: { lOpen: 0.22, rOpen: 0.22, lHappy: 0, rHappy: 0, lBrowY: 6, rBrowY: 6, lBrowRot: -0.14, rBrowRot: 0.14, mouthCurve: 0.15, mouthOpen: 0.25, blush: 0.4, tilt: -0.08, visor: 0, pupilScale: 0.9 },
+    shy: { lOpen: 0.78, rOpen: 0.78, lHappy: 0, rHappy: 0, lBrowY: -2, rBrowY: -2, lBrowRot: -0.22, rBrowRot: 0.22, mouthCurve: 0.35, mouthOpen: 0.05, blush: 1.0, tilt: 0.08, visor: 0, pupilScale: 1.12 },
+    pouty: { lOpen: 0.72, rOpen: 0.72, lHappy: 0, rHappy: 0, lBrowY: 7, rBrowY: 7, lBrowRot: 0.32, rBrowRot: -0.32, mouthCurve: -0.75, mouthOpen: 0.05, blush: 0.75, tilt: -0.04, visor: 0, pupilScale: 0.92 },
 };
 
 const AUTO_POOL: ConcreteExpr[] = ["happy", "curious", "wink", "excited", "thinking", "happy", "love", "cool", "shy"];
 
+function drawProductIconCard(
+    ctx: CanvasRenderingContext2D,
+    prod: OrbitProductDef,
+    x: number,
+    y: number,
+    size: number,
+    zNorm: number,
+    isHovered: boolean
+) {
+    const half = size / 2;
+    const radius = size * 0.28;
+
+    ctx.save();
+    ctx.translate(x, y);
+    const hoverScale = isHovered ? 1.16 : 1.0;
+    ctx.scale(hoverScale, hoverScale);
+
+    const alpha = zNorm < 0 ? 0.56 + (zNorm + 1) * 0.34 : 1.0;
+    ctx.globalAlpha = alpha;
+
+    ctx.shadowColor = isHovered ? "#67E8F9" : prod.glow;
+    ctx.shadowBlur = isHovered ? 22 : zNorm >= 0 ? 14 : 6;
+    ctx.shadowOffsetY = zNorm >= 0 ? 4 : 1;
+
+    ctx.beginPath();
+    ctx.roundRect(-half, -half, size, size, radius);
+
+    if (prod.id === "canva") {
+        const g = ctx.createLinearGradient(-half, -half, half, half);
+        g.addColorStop(0, "#00C4CC");
+        g.addColorStop(0.55, "#3B82F6");
+        g.addColorStop(1, "#7D2AE8");
+        ctx.fillStyle = g;
+    } else if (prod.id === "youtube") {
+        const g = ctx.createLinearGradient(-half, -half, half, half);
+        g.addColorStop(0, "#FFFFFF");
+        g.addColorStop(1, "#E2E8F0");
+        ctx.fillStyle = g;
+    } else {
+        const g = ctx.createLinearGradient(-half, -half, half, half);
+        g.addColorStop(0, "#182030");
+        g.addColorStop(1, "#070A10");
+        ctx.fillStyle = g;
+    }
+    ctx.fill();
+
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetY = 0;
+    ctx.lineWidth = isHovered ? 2.2 : 1.5;
+    ctx.strokeStyle = isHovered ? "#FFFFFF" : prod.border;
+    ctx.stroke();
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(-half, -half, size, size, radius);
+    ctx.clip();
+
+    const sheen = ctx.createLinearGradient(0, -half, 0, half * 0.15);
+    sheen.addColorStop(0, "rgba(255, 255, 255, 0.36)");
+    sheen.addColorStop(1, "rgba(255, 255, 255, 0)");
+    ctx.fillStyle = sheen;
+    ctx.fillRect(-half, -half, size, size * 0.52);
+
+    const s = size * 0.28;
+    if (prod.id === "chatgpt") {
+        ctx.strokeStyle = "#34D399";
+        ctx.lineWidth = Math.max(1.6, size * 0.055);
+        for (let i = 0; i < 6; i++) {
+            ctx.save();
+            ctx.rotate((i * Math.PI) / 3);
+            ctx.beginPath();
+            ctx.arc(s * 0.42, 0, s * 0.45, -Math.PI * 0.3, Math.PI * 0.75);
+            ctx.stroke();
+            ctx.restore();
+        }
+        ctx.fillStyle = "#FFFFFF";
+        ctx.beginPath();
+        ctx.arc(0, 0, s * 0.22, 0, Math.PI * 2);
+        ctx.fill();
+    } else if (prod.id === "canva") {
+        ctx.strokeStyle = "#FFFFFF";
+        ctx.lineWidth = Math.max(2.2, size * 0.095);
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.arc(s * 0.08, 0, s * 0.78, Math.PI * 0.28, Math.PI * 1.72);
+        ctx.stroke();
+    } else if (prod.id === "gemini") {
+        const gStar = ctx.createLinearGradient(-s, -s, s, s);
+        gStar.addColorStop(0, "#60A5FA");
+        gStar.addColorStop(0.5, "#67E8F9");
+        gStar.addColorStop(1, "#C084FC");
+        ctx.fillStyle = gStar;
+        ctx.beginPath();
+        ctx.moveTo(0, -s * 1.15);
+        ctx.quadraticCurveTo(s * 0.14, -s * 0.14, s * 1.15, 0);
+        ctx.quadraticCurveTo(s * 0.14, s * 0.14, 0, s * 1.15);
+        ctx.quadraticCurveTo(-s * 0.14, s * 0.14, -s * 1.15, 0);
+        ctx.quadraticCurveTo(-s * 0.14, -s * 0.14, 0, -s * 1.15);
+        ctx.closePath();
+        ctx.fill();
+    } else if (prod.id === "youtube") {
+        ctx.fillStyle = "#EF4444";
+        ctx.beginPath();
+        ctx.roundRect(-s * 1.15, -s * 0.8, s * 2.3, s * 1.6, s * 0.42);
+        ctx.fill();
+        ctx.fillStyle = "#FFFFFF";
+        ctx.beginPath();
+        ctx.moveTo(-s * 0.3, -s * 0.42);
+        ctx.lineTo(s * 0.52, 0);
+        ctx.lineTo(-s * 0.3, s * 0.42);
+        ctx.closePath();
+        ctx.fill();
+    } else if (prod.id === "capcut") {
+        ctx.strokeStyle = "#FFFFFF";
+        ctx.lineWidth = Math.max(2, size * 0.08);
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.beginPath();
+        ctx.moveTo(-s * 0.85, -s * 0.58);
+        ctx.lineTo(s * 0.85, s * 0.58);
+        ctx.moveTo(-s * 0.85, s * 0.58);
+        ctx.lineTo(s * 0.85, -s * 0.58);
+        ctx.stroke();
+        ctx.strokeStyle = "#67E8F9";
+        ctx.lineWidth = Math.max(1.3, size * 0.045);
+        ctx.beginPath();
+        ctx.roundRect(-s * 0.95, -s * 0.65, s * 1.25, s * 1.3, s * 0.25);
+        ctx.stroke();
+    } else if (prod.id === "netflix") {
+        ctx.fillStyle = "#E50914";
+        const nw = s * 0.4;
+        const nh = s * 1.15;
+        ctx.fillRect(-s * 0.78, -nh, nw, nh * 2);
+        ctx.fillRect(s * 0.38, -nh, nw, nh * 2);
+        ctx.fillStyle = "#FF2A36";
+        ctx.beginPath();
+        ctx.moveTo(-s * 0.78, -nh);
+        ctx.lineTo(-s * 0.38, -nh);
+        ctx.lineTo(s * 0.78, nh);
+        ctx.lineTo(s * 0.38, nh);
+        ctx.closePath();
+        ctx.fill();
+    }
+
+    ctx.restore();
+    ctx.restore();
+}
+
 export interface LechMascotProps {
     theme?: MascotTheme;
     expression?: MascotExpression;
-    showHalo?: boolean;
+    showOrbit?: boolean;
+    tiltDeg?: number;
+    orbitSpeed?: number;
     lookUpWoa?: boolean;
     className?: string;
+    onOrbitProductClick?: (product: OrbitProductDef) => void;
     onClick?: () => void;
 }
 
 export default function LechMascot({
     theme = "solar",
     expression = "auto",
-    showHalo = true,
+    showOrbit = true,
+    tiltDeg = -18,
+    orbitSpeed = 1.0,
     lookUpWoa = false,
     className = "",
+    onOrbitProductClick,
     onClick,
 }: LechMascotProps) {
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
-    const propsRef = useRef({ theme, expression, showHalo, lookUpWoa, onClick });
-    propsRef.current = { theme, expression, showHalo, lookUpWoa, onClick };
+    const propsRef = useRef({
+        theme,
+        expression,
+        showOrbit,
+        tiltDeg,
+        orbitSpeed,
+        lookUpWoa,
+        onOrbitProductClick,
+        onClick,
+    });
+    propsRef.current = {
+        theme,
+        expression,
+        showOrbit,
+        tiltDeg,
+        orbitSpeed,
+        lookUpWoa,
+        onOrbitProductClick,
+        onClick,
+    };
 
     useEffect(() => {
         const canvas = canvasRef.current;
@@ -179,14 +372,14 @@ export default function LechMascot({
         const ctx = canvas.getContext("2d");
         if (!ctx) return;
 
-        let W = 320;
-        let H = 320;
+        let W = 360;
+        let H = 360;
 
         const resize = () => {
             const rect = canvas.getBoundingClientRect();
             const dpr = Math.min(window.devicePixelRatio || 1, 2);
-            W = rect.width || 320;
-            H = rect.height || 320;
+            W = rect.width || 360;
+            H = rect.height || 360;
             canvas.width = Math.round(W * dpr);
             canvas.height = Math.round(H * dpr);
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -202,16 +395,18 @@ export default function LechMascot({
         let lastMode = expression;
 
         let t = 0;
-        let haloAngle = 0;
+        let orbitAngle = 0;
         let blinkAmount = 0;
-        let nextBlink = 2.5;
+        let nextBlink = 2.6;
         let doubleBlink = false;
         let lastMouseTime = 0;
-        let autoTimer = 2.5;
+        let autoTimer = 2.4;
         let autoIdx = 0;
         let clickOverride = 0;
-        let woaTimer = 4.5;
+        let woaTimer = 5.0;
         let woaActive = 0;
+        let hoveredProdId: string | null = null;
+        let iconHitboxes: Array<{ prod: OrbitProductDef; x: number; y: number; r: number }> = [];
         let rafId = 0;
         let lastFrame = performance.now();
 
@@ -225,6 +420,32 @@ export default function LechMascot({
             color: string;
             isHeart: boolean;
         }> = [];
+
+        const getHitProduct = (lx: number, ly: number): OrbitProductDef | null => {
+            if (!propsRef.current.showOrbit) return null;
+            for (let i = iconHitboxes.length - 1; i >= 0; i--) {
+                const hb = iconHitboxes[i];
+                if (Math.hypot(lx - hb.x, ly - hb.y) <= hb.r * 1.15) return hb.prod;
+            }
+            return null;
+        };
+
+        const spawnParticles = (ox: number, oy: number, color: string) => {
+            for (let i = 0; i < 14; i++) {
+                const ang = (Math.PI * 2 * i) / 14 + Math.random() * 0.3;
+                const spd = 65 + Math.random() * 105;
+                particles.push({
+                    x: ox,
+                    y: oy,
+                    vx: Math.cos(ang) * spd,
+                    vy: Math.sin(ang) * spd - 25,
+                    life: 1,
+                    size: 2.5 + Math.random() * 3.2,
+                    color: i % 2 === 0 ? color : "#FFFFFF",
+                    isHeart: Math.random() > 0.65,
+                });
+            }
+        };
 
         const updatePointer = (cx: number, cy: number) => {
             const rect = canvas.getBoundingClientRect();
@@ -240,35 +461,40 @@ export default function LechMascot({
             look.tx = dx;
             look.ty = dy;
             lastMouseTime = performance.now();
+
+            const hit = getHitProduct(cx - rect.left, cy - rect.top);
+            hoveredProdId = hit ? hit.id : null;
         };
 
         const handleMouse = (e: MouseEvent) => updatePointer(e.clientX, e.clientY);
         const handleTouch = (e: TouchEvent) => {
             if (e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
         };
-        const handleClick = () => {
+        const handleClick = (e: MouseEvent) => {
+            const rect = canvas.getBoundingClientRect();
+            const lx = e.clientX - rect.left;
+            const ly = e.clientY - rect.top;
+            const hit = getHitProduct(lx, ly);
+
+            if (hit) {
+                squash.vx += 4.6;
+                squash.vy -= 4.6;
+                spawnParticles(lx, ly, hit.border);
+                activeExpr = Math.random() > 0.45 ? "excited" : "love";
+                target = { ...EXPR_TARGETS[activeExpr] };
+                clickOverride = 2.0;
+                propsRef.current.onOrbitProductClick?.(hit);
+                return;
+            }
+
             const pal = THEMES[propsRef.current.theme] || THEMES.solar;
             squash.vx += 4.2;
             squash.vy -= 4.2;
+            spawnParticles(W / 2, H / 2, pal.haloColor);
             const picks: ConcreteExpr[] = ["happy", "love", "excited", "surprised", "wink"];
             activeExpr = picks[Math.floor(Math.random() * picks.length)];
             target = { ...EXPR_TARGETS[activeExpr] };
             clickOverride = 1.6;
-
-            for (let i = 0; i < 14; i++) {
-                const ang = (Math.PI * 2 * i) / 14 + Math.random() * 0.3;
-                const spd = 70 + Math.random() * 110;
-                particles.push({
-                    x: W / 2,
-                    y: H / 2,
-                    vx: Math.cos(ang) * spd,
-                    vy: Math.sin(ang) * spd - 30,
-                    life: 1,
-                    size: 2.5 + Math.random() * 3.5,
-                    color: i % 2 === 0 ? pal.haloColor : "#FFFFFF",
-                    isHeart: activeExpr === "love" || Math.random() > 0.72,
-                });
-            }
             propsRef.current.onClick?.();
         };
 
@@ -306,62 +532,46 @@ export default function LechMascot({
             ctx.restore();
         };
 
-        const drawHaloHalf = (cx: number, cy: number, R: number, isFront: boolean, pal: (typeof THEMES)[MascotTheme]) => {
-            if (!propsRef.current.showHalo) return;
-            const rx = R * 1.42;
-            const ry = R * 0.34;
-            const tilt = -0.22 + look.x * 0.14 + cur.tilt * 0.4;
-            const haloCol = activeExpr === "pouty" ? "#FB7185" : pal.haloColor;
-
+        const drawOrbitRingHalf = (
+            cx: number,
+            orbitCy: number,
+            rx: number,
+            ry: number,
+            tiltRad: number,
+            isFront: boolean,
+            pal: (typeof THEMES)[MascotTheme]
+        ) => {
             ctx.save();
-            ctx.translate(cx, cy + R * 0.08);
-            ctx.rotate(tilt);
-
+            ctx.translate(cx, orbitCy);
+            ctx.rotate(tiltRad);
             ctx.beginPath();
             ctx.ellipse(0, 0, rx, ry, 0, isFront ? 0 : Math.PI, isFront ? Math.PI : Math.PI * 2);
-            ctx.strokeStyle = haloCol;
-            ctx.lineWidth = isFront ? 3.2 : 2.2;
-            ctx.globalAlpha = isFront ? 0.85 : 0.35;
-            ctx.shadowColor = haloCol;
-            ctx.shadowBlur = isFront ? 16 : 8;
+            ctx.strokeStyle = activeExpr === "pouty" ? "#FB7185" : pal.haloColor;
+            ctx.lineWidth = isFront ? 2.4 : 1.5;
+            ctx.globalAlpha = isFront ? 0.65 : 0.25;
+            ctx.shadowColor = pal.haloColor;
+            ctx.shadowBlur = isFront ? 14 : 6;
             ctx.stroke();
-
-            for (let i = 0; i < 3; i++) {
-                const a = haloAngle + (i * Math.PI * 2) / 3;
-                const sinA = Math.sin(a);
-                if ((sinA >= 0) === isFront) {
-                    ctx.beginPath();
-                    ctx.arc(Math.cos(a) * rx, sinA * ry, isFront ? 4.2 : 2.8, 0, Math.PI * 2);
-                    ctx.fillStyle = "#FFFFFF";
-                    ctx.globalAlpha = isFront ? 0.95 : 0.55;
-                    ctx.shadowColor = haloCol;
-                    ctx.shadowBlur = 12;
-                    ctx.fill();
-                }
-            }
             ctx.restore();
         };
 
         const drawEars = (R: number, pal: (typeof THEMES)[MascotTheme]) => {
             const earOffset = R * 0.98;
-            const earBounce = Math.sin(t * 3.2) * 2.5;
+            const earBounce = Math.sin(t * 3.2) * 2.2;
             const sideShift = -look.x * 5;
-
             [-1, 1].forEach((dir) => {
                 ctx.save();
-                ctx.translate(dir * earOffset + sideShift, -R * 0.06 + earBounce);
+                ctx.translate(dir * earOffset + sideShift, -R * 0.04 + earBounce);
                 ctx.rotate(dir * 0.08 + cur.tilt * 0.3);
-
                 ctx.fillStyle = pal.earColor;
                 ctx.beginPath();
-                ctx.roundRect(-8, -22, 16, 44, 8);
+                ctx.roundRect(-7.5, -20, 15, 40, 7.5);
                 ctx.fill();
-
                 ctx.fillStyle = activeExpr === "pouty" ? "#FB7185" : pal.earGlow;
                 ctx.shadowColor = pal.earGlow;
                 ctx.shadowBlur = 10;
                 ctx.beginPath();
-                ctx.roundRect(dir > 0 ? 1 : -5, -13, 4, 26, 2);
+                ctx.roundRect(dir > 0 ? 1 : -4.5, -12, 3.5, 24, 2);
                 ctx.fill();
                 ctx.restore();
             });
@@ -372,15 +582,21 @@ export default function LechMascot({
             lastFrame = now;
             t += dt;
 
-            const mode = propsRef.current.expression;
-            const pal = THEMES[propsRef.current.theme] || THEMES.solar;
+            const {
+                expression: mode,
+                theme: tKey,
+                showOrbit: orbitOn,
+                tiltDeg: tDeg,
+                orbitSpeed: oSpd,
+                lookUpWoa: woaEnabled,
+            } = propsRef.current;
+            const pal = THEMES[tKey] || THEMES.solar;
 
             if (mode !== lastMode) {
                 lastMode = mode;
                 clickOverride = 0;
-                if (mode === "auto") {
-                    autoTimer = 0;
-                } else {
+                if (mode === "auto") autoTimer = 0;
+                else {
                     activeExpr = mode;
                     target = { ...EXPR_TARGETS[mode] };
                 }
@@ -394,8 +610,8 @@ export default function LechMascot({
                 }
             }
 
-            // Periodic "look up at the orbiting products & go Woa!"
-            if (propsRef.current.lookUpWoa && clickOverride <= 0) {
+            // Periodic look-up + Woa expression
+            if (woaEnabled && clickOverride <= 0) {
                 if (woaActive > 0) {
                     woaActive -= dt;
                     activeExpr = "surprised";
@@ -462,11 +678,13 @@ export default function LechMascot({
                     nextBlink = 0.24;
                 } else {
                     doubleBlink = false;
-                    nextBlink = 2.8 + Math.random() * 3.0;
+                    nextBlink = 2.8 + Math.random() * 2.4;
                 }
             }
             if (blinkAmount > 0) blinkAmount = Math.max(0, blinkAmount - dt * 8.5);
-            haloAngle += dt * 0.9 * cur.haloSpeed;
+
+            const hoverSlow = hoveredProdId ? 0.35 : 1.0;
+            orbitAngle += dt * 0.62 * oSpd * hoverSlow;
 
             for (let i = particles.length - 1; i >= 0; i--) {
                 const p = particles[i];
@@ -479,27 +697,64 @@ export default function LechMascot({
 
             // Render
             ctx.clearRect(0, 0, W, H);
-            const R = Math.min(W, H) * 0.31;
-            const levitateY = Math.sin(t * 2.2) * (activeExpr === "sleepy" ? 3 : 6.5);
-            const happyHop = activeExpr === "happy" || activeExpr === "excited" ? Math.abs(Math.sin(t * 5.2)) * -7 : 0;
-            const cx = W / 2;
-            const cy = H / 2 + levitateY + happyHop - 4;
 
-            // Ground shadow
+            const R = Math.min(W, H) * 0.265;
+            const levitateY = Math.sin(t * 2.2) * (activeExpr === "sleepy" ? 2.5 : 5.5);
+            const happyHop = activeExpr === "happy" || activeExpr === "excited" ? Math.abs(Math.sin(t * 5.2)) * -6 : 0;
+            const cx = W / 2;
+            const cy = H * 0.54 + levitateY + happyHop;
+
+            const orbitCy = cy - R * 0.52;
+            const orbitRx = R * 1.62;
+            const orbitRy = R * 0.42;
+            const tiltRad = (tDeg * Math.PI) / 180 + look.x * 0.06;
+            const cosT = Math.cos(tiltRad);
+            const sinT = Math.sin(tiltRad);
+            const baseCardSize = R * 0.44;
+
+            iconHitboxes = [];
+            const allItems = orbitOn
+                ? ORBIT_PRODUCTS.map((prod, idx) => {
+                      const a = orbitAngle + (idx * Math.PI * 2) / ORBIT_PRODUCTS.length;
+                      const ox = Math.cos(a) * orbitRx;
+                      const oz = Math.sin(a);
+                      const oy = oz * orbitRy;
+                      return {
+                          prod,
+                          x: cx + ox * cosT - oy * sinT,
+                          y: orbitCy + ox * sinT + oy * cosT,
+                          z: oz,
+                          size: baseCardSize * (0.74 + ((oz + 1) / 2) * 0.42),
+                      };
+                  })
+                : [];
+
+            const backItems = allItems.filter((i) => i.z < 0).sort((a, b) => a.z - b.z);
+            const frontItems = allItems.filter((i) => i.z >= 0).sort((a, b) => a.z - b.z);
+
+            // 1. Ground Shadow
             ctx.save();
             const shadowScale = 1 - (levitateY + happyHop) * 0.012;
-            const shGrad = ctx.createRadialGradient(cx, H * 0.87, 4, cx, H * 0.87, R * 0.95 * shadowScale);
+            const shGrad = ctx.createRadialGradient(cx, H * 0.9, 4, cx, H * 0.9, R * 0.95 * shadowScale);
             shGrad.addColorStop(0, "rgba(0, 0, 0, 0.42)");
             shGrad.addColorStop(0.55, "rgba(34, 211, 238, 0.10)");
             shGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
             ctx.fillStyle = shGrad;
             ctx.beginPath();
-            ctx.ellipse(cx, H * 0.87, R * 0.95 * shadowScale, R * 0.22 * shadowScale, 0, 0, Math.PI * 2);
+            ctx.ellipse(cx, H * 0.9, R * 0.95 * shadowScale, R * 0.2 * shadowScale, 0, 0, Math.PI * 2);
             ctx.fill();
             ctx.restore();
 
-            drawHaloHalf(cx, cy, R, false, pal);
+            // 2. Back Orbit Ring & Icons (z < 0)
+            if (orbitOn) {
+                drawOrbitRingHalf(cx, orbitCy, orbitRx, orbitRy, tiltRad, false, pal);
+                for (const it of backItems) {
+                    drawProductIconCard(ctx, it.prod, it.x, it.y, it.size, it.z, hoveredProdId === it.prod.id);
+                    iconHitboxes.push({ prod: it.prod, x: it.x, y: it.y, r: it.size * 0.55 });
+                }
+            }
 
+            // 3. Mascot Sphere & Face
             ctx.save();
             ctx.translate(cx, cy);
             ctx.rotate(cur.tilt + look.x * 0.05);
@@ -507,14 +762,7 @@ export default function LechMascot({
 
             drawEars(R, pal);
 
-            const bodyGrad = ctx.createRadialGradient(
-                -R * 0.32 + look.x * 8,
-                -R * 0.36 + look.y * 8,
-                R * 0.08,
-                0,
-                0,
-                R * 1.05
-            );
+            const bodyGrad = ctx.createRadialGradient(-R * 0.32 + look.x * 8, -R * 0.36 + look.y * 8, R * 0.08, 0, 0, R * 1.05);
             bodyGrad.addColorStop(0, pal.bodyStops[0]);
             bodyGrad.addColorStop(0.42, pal.bodyStops[1]);
             bodyGrad.addColorStop(0.8, pal.bodyStops[2]);
@@ -549,7 +797,7 @@ export default function LechMascot({
             if (pal.visorScreen) {
                 ctx.save();
                 ctx.translate(fx * 0.72, fy * 0.72 + R * 0.02);
-                ctx.fillStyle = propsRef.current.theme === "obsidian" ? "rgba(2, 6, 14, 0.85)" : "rgba(15, 23, 42, 0.88)";
+                ctx.fillStyle = tKey === "obsidian" ? "rgba(2, 6, 14, 0.85)" : "rgba(15, 23, 42, 0.88)";
                 ctx.strokeStyle = "rgba(103, 232, 249, 0.38)";
                 ctx.lineWidth = 2;
                 ctx.beginPath();
@@ -560,7 +808,7 @@ export default function LechMascot({
             }
 
             ctx.strokeStyle = activeExpr === "pouty" ? "rgba(251, 113, 133, 0.75)" : pal.rimColor;
-            ctx.lineWidth = 4.5;
+            ctx.lineWidth = 4.2;
             ctx.globalAlpha = 0.62;
             ctx.shadowColor = pal.rimColor;
             ctx.shadowBlur = 14;
@@ -632,10 +880,9 @@ export default function LechMascot({
                         const pulse = 1 + Math.sin(t * 7) * 0.12;
                         drawHeart(px, py + 3, eyeRx * 0.82 * pulse, "#FF4D6D", 1);
                     } else if (activeExpr === "excited") {
-                        const rot = Math.sin(t * 6) * 0.25;
                         ctx.save();
                         ctx.translate(px, py);
-                        ctx.rotate(rot);
+                        ctx.rotate(Math.sin(t * 6) * 0.25);
                         drawStar4(0, 0, eyeRx * 0.85, pal.ledEye ? "#FFFFFF" : "#1A110A");
                         drawStar4(0, 0, eyeRx * 0.45, "#67E8F9");
                         ctx.restore();
@@ -700,10 +947,9 @@ export default function LechMascot({
                 ctx.fill();
             } else {
                 const mw = R * 0.15;
-                const curve = cur.mouthCurve * R * 0.11;
                 ctx.beginPath();
                 ctx.moveTo(-mw, 0);
-                ctx.quadraticCurveTo(0, curve, mw, 0);
+                ctx.quadraticCurveTo(0, cur.mouthCurve * R * 0.11, mw, 0);
                 ctx.stroke();
             }
             ctx.restore();
@@ -735,34 +981,31 @@ export default function LechMascot({
             ctx.restore();
             ctx.restore();
 
-            if (activeExpr === "thinking") {
-                ctx.save();
-                ctx.translate(R * 0.85, -R * 0.72);
-                for (let i = 0; i < 3; i++) {
-                    const a = t * 4 + (i * Math.PI * 2) / 3;
-                    ctx.fillStyle = "#67E8F9";
-                    ctx.beginPath();
-                    ctx.arc(Math.cos(a) * 11, Math.sin(a) * 11, 3.2, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-                ctx.restore();
-            } else if (activeExpr === "sleepy") {
+            if (activeExpr === "sleepy") {
                 ctx.save();
                 const drift = (t * 16) % 26;
-                ctx.font = 'bold 14px "Plus Jakarta Sans", sans-serif';
+                ctx.font = 'bold 13px "Plus Jakarta Sans", sans-serif';
                 ctx.fillStyle = "#67E8F9";
                 ctx.globalAlpha = 1 - drift / 26;
-                ctx.fillText("zZz", R * 0.65 + drift * 0.3, -R * 0.55 - drift);
+                ctx.fillText("zZz", R * 0.68 + drift * 0.3, -R * 0.45 - drift);
                 ctx.restore();
             } else if (activeExpr === "love") {
                 const drift = (t * 22) % 30;
-                drawHeart(R * 0.72, -R * 0.5 - drift, 7, "#FF4D6D", 1 - drift / 30);
+                drawHeart(R * 0.72, -R * 0.45 - drift, 7, "#FF4D6D", 1 - drift / 30);
             }
 
             ctx.restore();
 
-            drawHaloHalf(cx, cy, R, true, pal);
+            // 4. Front Orbit Ring & Icons (z >= 0)
+            if (orbitOn) {
+                drawOrbitRingHalf(cx, orbitCy, orbitRx, orbitRy, tiltRad, true, pal);
+                for (const it of frontItems) {
+                    drawProductIconCard(ctx, it.prod, it.x, it.y, it.size, it.z, hoveredProdId === it.prod.id);
+                    iconHitboxes.push({ prod: it.prod, x: it.x, y: it.y, r: it.size * 0.55 });
+                }
+            }
 
+            // 5. Particles
             for (const p of particles) {
                 if (p.isHeart) {
                     drawHeart(p.x, p.y, p.size * 1.4, p.color, p.life);
