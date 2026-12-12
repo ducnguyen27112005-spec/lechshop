@@ -666,7 +666,7 @@ export default function ZeninHome() {
                         onLoadedMetadata={(e) => {
                             e.currentTarget.playbackRate = 0.75;
                         }}
-                        className="h-full w-full object-cover object-bottom opacity-95"
+                        className="h-full w-full object-cover object-bottom opacity-95 scale-[1.2] origin-top-left"
                     />
                     <div className="absolute inset-0 bg-gradient-to-b from-[#05070A] via-transparent to-[#05070A]/80 pointer-events-none" />
                 </div>
