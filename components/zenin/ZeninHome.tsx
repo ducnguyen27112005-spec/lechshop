@@ -330,61 +330,175 @@ export default function ZeninHome() {
             </div>
 
             {/* ==================== 1. HERO ==================== */}
-            <section id="trang-chu" className="relative -mt-20 sm:-mt-24 pt-20 sm:pt-24 min-h-screen flex flex-col justify-between overflow-hidden">
+            <section id="trang-chu" className="relative -mt-20 sm:-mt-24 pt-20 sm:pt-24 min-h-[100svh] flex flex-col justify-between overflow-hidden">
                 {/* Breathing Top Aurora */}
                 <div className="hero-top-aurora hero-aurora-breathe absolute inset-0 pointer-events-none" />
 
-                <div className="relative flex-1 flex flex-col items-center justify-center max-w-7xl w-full mx-auto px-4 sm:px-8 pt-4 pb-12">
-                    <div
-                        className={`relative z-20 mb-2 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[11px] font-medium tracking-wider uppercase text-cyan-200 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                            titleRevealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
-                        }`}
-                    >
-                        <span className="w-1.5 h-1.5 rounded-full bg-cyan-300 animate-pulse" />
-                        Kho Tài Khoản AI &amp; Dịch Vụ Số Chính Hãng
-                    </div>
+                <div className="relative flex-1 flex flex-col items-center justify-between max-w-7xl w-full mx-auto px-4 sm:px-8 pt-2 pb-4 sm:pb-6">
+                    <div className="w-full flex-1 flex flex-col items-center justify-center">
+                        <div
+                            className={`relative z-20 mb-2 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[11px] font-medium tracking-wider uppercase text-cyan-200 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                                titleRevealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
+                            }`}
+                        >
+                            <span className="w-1.5 h-1.5 rounded-full bg-cyan-300 animate-pulse" />
+                            Kho Tài Khoản AI &amp; Dịch Vụ Số Chính Hãng
+                        </div>
 
-                    {/* Beat 5: Staggered Character-by-Character "Lechshop" */}
-                    <h1
-                        aria-label="Lechshop"
-                        className="relative z-10 text-[19vw] sm:text-[148px] lg:text-[215px] leading-[0.88] font-normal text-center tracking-[-0.03em] select-none pointer-events-none whitespace-nowrap"
-                    >
-                        {"Lechshop".split("").map((ch, idx) => (
-                            <span
-                                key={idx}
-                                className="serif-giant-char"
-                                style={{
-                                    willChange: !detailsRevealed ? "transform, opacity" : "auto",
-                                    transitionDelay: titleRevealed ? `${idx * 85}ms` : "0ms",
-                                    opacity: titleRevealed ? 1 : 0,
-                                    transform: titleRevealed ? "translate3d(0, 0, 0)" : "translate3d(0, 24px, 0)",
-                                }}
-                            >
-                                {ch}
-                            </span>
-                        ))}
-                    </h1>
+                        {/* Beat 5: Staggered Character-by-Character "Lechshop" */}
+                        <h1
+                            aria-label="Lechshop"
+                            className="relative z-10 text-[18vw] sm:text-[138px] lg:text-[196px] leading-[0.86] font-normal text-center tracking-[-0.03em] select-none pointer-events-none whitespace-nowrap"
+                        >
+                            {"Lechshop".split("").map((ch, idx) => (
+                                <span
+                                    key={idx}
+                                    className="serif-giant-char"
+                                    style={{
+                                        willChange: !detailsRevealed ? "transform, opacity" : "auto",
+                                        transitionDelay: titleRevealed ? `${idx * 85}ms` : "0ms",
+                                        opacity: titleRevealed ? 1 : 0,
+                                        transform: titleRevealed ? "translate3d(0, 0, 0)" : "translate3d(0, 24px, 0)",
+                                    }}
+                                >
+                                    {ch}
+                                </span>
+                            ))}
+                        </h1>
 
-                    {/* Beat 4: Mascot rises smoothly from behind the liquid waves */}
-                    <div
-                        className="relative z-20 -mt-20 sm:-mt-32 lg:-mt-40 flex flex-col items-center transition-all duration-[1300ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
-                        style={{
-                            willChange: !detailsRevealed ? "transform, opacity" : "auto",
-                            opacity: waveAndMascot ? 1 : 0,
-                            transform: waveAndMascot ? "translate3d(0, 0, 0) scale(1)" : "translate3d(0, 64px, 0) scale(0.92)",
-                        }}
-                    >
-                        <div className="relative w-[260px] h-[260px] sm:w-[360px] sm:h-[360px] lg:w-[400px] lg:h-[400px] flex items-center justify-center">
-                            <div className="absolute inset-8 rounded-full bg-cyan-400/15 blur-3xl pointer-events-none" />
-                            <LechMascot
-                                theme={mascot.theme}
-                                expression={mascot.expression}
-                                showOrbit={mascot.showOrbit ?? true}
-                                tiltDeg={mascot.tiltDeg ?? -18}
-                                orbitSpeed={mascot.orbitSpeed ?? 1.0}
-                                lookUpWoa={true}
-                                onOrbitProductClick={(orb) => openItem(findProduct(orb.match))}
-                            />
+                        {/* Beat 4: Wide Mascot + Orbit Stage */}
+                        <div
+                            className="relative z-20 -mt-12 sm:-mt-20 lg:-mt-24 flex flex-col items-center w-full transition-all duration-[1300ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
+                            style={{
+                                willChange: !detailsRevealed ? "transform, opacity" : "auto",
+                                opacity: waveAndMascot ? 1 : 0,
+                                transform: waveAndMascot ? "translate3d(0, 0, 0) scale(1)" : "translate3d(0, 64px, 0) scale(0.92)",
+                            }}
+                        >
+                            <div className="relative w-full max-w-[760px] h-[260px] sm:h-[310px] lg:h-[330px] flex items-center justify-center">
+                                <div className="absolute w-64 h-64 rounded-full bg-cyan-400/15 blur-3xl pointer-events-none" />
+                                <LechMascot
+                                    theme={mascot.theme}
+                                    expression={mascot.expression}
+                                    showOrbit={mascot.showOrbit ?? true}
+                                    renderOrbitCards={false}
+                                    tiltDeg={-8}
+                                    orbitSpeed={mascot.orbitSpeed ?? 1.0}
+                                    lookUpWoa={true}
+                                    onOrbitProductClick={(orb) => openItem(findProduct(orb.match))}
+                                />
+
+                                {/* 6 Crisp HTML Glassmorphism Orbit Cards */}
+                                {/* 1. Claude (far left compact) */}
+                                <button
+                                    type="button"
+                                    onClick={() => openItem(findProduct(/claude/i))}
+                                    aria-label="Claude AI Pro"
+                                    style={{ animationDelay: "0.4s" }}
+                                    className="hero-card-float hidden sm:flex absolute left-[2%] top-[44%] w-11 h-11 rounded-xl bg-[#0B121D]/90 backdrop-blur-xl border border-white/12 hover:border-cyan-300/60 hover:scale-110 transition-all items-center justify-center shadow-[0_12px_30px_rgba(0,0,0,0.65)] cursor-pointer z-20"
+                                >
+                                    <svg className="w-5 h-5 text-orange-400" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" viewBox="0 0 24 24">
+                                        <path d="M12 3v18M3 12h18M5.64 5.64l12.72 12.72M18.36 5.64L5.64 18.36" />
+                                    </svg>
+                                </button>
+
+                                {/* 2. Netflix (upper left) */}
+                                <button
+                                    type="button"
+                                    onClick={() => openItem(findProduct(/netflix/i))}
+                                    style={{ animationDelay: "0s" }}
+                                    className="hero-card-float absolute left-[4%] sm:left-[11%] top-[6%] sm:top-[8%] cursor-pointer z-20 group"
+                                >
+                                    <div className="relative -rotate-[6deg] w-[76px] sm:w-[92px] rounded-2xl bg-[#0B121D]/90 backdrop-blur-xl border border-white/12 group-hover:border-cyan-300/60 group-hover:scale-105 transition-all px-2.5 py-2.5 flex flex-col items-center gap-1.5 shadow-[0_16px_38px_rgba(0,0,0,0.75)]">
+                                        <span className="absolute -top-2 right-1.5 px-1.5 py-0.5 rounded-full bg-[#09111D] border border-amber-400/45 font-mono text-[9px] font-bold text-amber-300">
+                                            4.9★
+                                        </span>
+                                        <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-black/80 flex items-center justify-center">
+                                            <svg className="w-5 h-5" viewBox="0 0 24 24">
+                                                <path fill="#B91C1C" d="M6 3h3.2v18H6zM14.8 3H18v18h-3.2z" />
+                                                <path fill="#EF4444" d="M6 3h3.2l8.8 18h-3.2z" />
+                                            </svg>
+                                        </div>
+                                        <span className="text-[11px] font-semibold text-slate-200 leading-none">Netflix</span>
+                                    </div>
+                                </button>
+
+                                {/* 3. YouTube Premium (lower left) */}
+                                <button
+                                    type="button"
+                                    onClick={() => openItem(findProduct(/youtube/i))}
+                                    style={{ animationDelay: "1.1s" }}
+                                    className="hero-card-float absolute left-[2%] sm:left-[7%] bottom-[4%] sm:bottom-[5%] cursor-pointer z-20 group"
+                                >
+                                    <div className="relative -rotate-[4deg] w-[84px] sm:w-[100px] rounded-2xl bg-[#0B121D]/90 backdrop-blur-xl border border-white/12 group-hover:border-cyan-300/60 group-hover:scale-105 transition-all px-2.5 py-2.5 flex flex-col items-center gap-1 shadow-[0_16px_38px_rgba(0,0,0,0.75)]">
+                                        <span className="absolute -top-2 right-1.5 px-2 py-0.5 rounded-full bg-[#09111D] border border-emerald-400/40 font-mono text-[9px] font-semibold text-emerald-300 whitespace-nowrap">
+                                            Sẵn hàng
+                                        </span>
+                                        <div className="w-9 h-7 rounded-lg bg-[#EF4444] flex items-center justify-center shadow-[0_0_12px_rgba(239,68,68,0.45)]">
+                                            <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                                <path d="M8 5v14l11-7z" />
+                                            </svg>
+                                        </div>
+                                        <span className="text-[10px] sm:text-[11px] font-semibold text-slate-100 leading-tight text-center">
+                                            YouTube
+                                            <br />
+                                            <span className="text-[9px] font-normal text-slate-400">Premium</span>
+                                        </span>
+                                    </div>
+                                </button>
+
+                                {/* 4. ChatGPT (upper right) */}
+                                <button
+                                    type="button"
+                                    onClick={() => openItem(findProduct(/chatgpt/i))}
+                                    style={{ animationDelay: "0.7s" }}
+                                    className="hero-card-float absolute right-[4%] sm:right-[11%] top-[5%] sm:top-[6%] cursor-pointer z-20 group"
+                                >
+                                    <div className="relative rotate-[6deg] w-[78px] sm:w-[94px] rounded-2xl bg-[#0B121D]/90 backdrop-blur-xl border border-cyan-300/25 group-hover:border-cyan-300/70 group-hover:scale-105 transition-all px-2.5 py-2.5 flex flex-col items-center gap-1.5 shadow-[0_16px_38px_rgba(0,0,0,0.75)]">
+                                        <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-emerald-500/15 border border-emerald-400/35 flex items-center justify-center">
+                                            <svg className="w-5 h-5 text-emerald-300" fill="none" stroke="currentColor" strokeWidth="1.7" viewBox="0 0 24 24">
+                                                <path d="M12 2a4.5 4.5 0 00-4.1 2.65A4.5 4.5 0 004.5 11.1a4.5 4.5 0 002.65 7.4A4.5 4.5 0 0012 22a4.5 4.5 0 004.1-2.65 4.5 4.5 0 003.4-6.45 4.5 4.5 0 00-2.65-7.4A4.5 4.5 0 0012 2z" />
+                                                <circle cx="12" cy="12" r="2.2" fill="currentColor" />
+                                            </svg>
+                                        </div>
+                                        <span className="text-[11px] font-semibold text-slate-200 leading-none">ChatGPT</span>
+                                    </div>
+                                </button>
+
+                                {/* 5. CapCut (lower right) */}
+                                <button
+                                    type="button"
+                                    onClick={() => openItem(findProduct(/capcut/i))}
+                                    style={{ animationDelay: "1.6s" }}
+                                    className="hero-card-float absolute right-[3%] sm:right-[8%] bottom-[4%] sm:bottom-[5%] cursor-pointer z-20 group"
+                                >
+                                    <div className="relative rotate-[5deg] w-[78px] sm:w-[94px] rounded-2xl bg-[#0B121D]/90 backdrop-blur-xl border border-white/12 group-hover:border-cyan-300/60 group-hover:scale-105 transition-all px-2.5 py-2.5 flex flex-col items-center gap-1.5 shadow-[0_16px_38px_rgba(0,0,0,0.75)]">
+                                        <span className="absolute -top-2 right-1.5 px-2 py-0.5 rounded-full bg-[#09111D] border border-cyan-300/40 font-mono text-[9px] font-semibold text-cyan-200 whitespace-nowrap">
+                                            1 Đổi 1
+                                        </span>
+                                        <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white text-[#05070A] flex items-center justify-center shadow">
+                                            <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                                                <path d="M5 7l14 10M5 17L19 7" />
+                                            </svg>
+                                        </div>
+                                        <span className="text-[11px] font-semibold text-slate-200 leading-none">CapCut</span>
+                                    </div>
+                                </button>
+
+                                {/* 6. Spotify (far right compact) */}
+                                <button
+                                    type="button"
+                                    onClick={() => openItem(findProduct(/spotify/i))}
+                                    aria-label="Spotify Premium"
+                                    style={{ animationDelay: "2.1s" }}
+                                    className="hero-card-float hidden sm:flex absolute right-[2%] top-[34%] w-11 h-11 rounded-xl bg-[#0B121D]/90 backdrop-blur-xl border border-white/12 hover:border-emerald-400/60 hover:scale-110 transition-all items-center justify-center shadow-[0_12px_30px_rgba(0,0,0,0.65)] cursor-pointer z-20"
+                                >
+                                    <svg className="w-6 h-6" viewBox="0 0 24 24">
+                                        <circle cx="12" cy="12" r="10" fill="#22C55E" />
+                                        <path d="M7.5 9.8c2.9-.9 6.4-.6 9.1.9M8.3 12.7c2.4-.7 5.2-.5 7.4.7M9 15.4c1.9-.5 4-.3 5.7.6" stroke="#05070A" strokeWidth="1.7" strokeLinecap="round" fill="none" />
+                                    </svg>
+                                </button>
+                            </div>
 
                             {/* Beat 6: Floating Product Callout Card right below Mascot */}
                             {(() => {
@@ -396,17 +510,17 @@ export default function ZeninHome() {
                                     <div
                                         onMouseEnter={() => setCalloutPaused(true)}
                                         onMouseLeave={() => setCalloutPaused(false)}
-                                        className={`relative z-30 -mt-3 sm:-mt-5 transition-all duration-500 ${
+                                        className={`relative z-30 -mt-4 sm:-mt-5 transition-all duration-500 ${
                                             detailsRevealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"
                                         }`}
                                     >
                                         <div
                                             key={currentCallout?.id || "default"}
                                             onClick={() => openItem(currentCallout)}
-                                            className="relative zenin-glass rounded-2xl px-4 py-2.5 sm:px-5 sm:py-3 flex items-center gap-3.5 sm:gap-4 cursor-pointer hover:border-cyan-300/50 transition-all duration-300 group shadow-[0_18px_45px_rgba(0,0,0,0.7)]"
+                                            className="relative rounded-2xl bg-[#09131F]/88 backdrop-blur-xl border border-cyan-300/25 px-4 py-2.5 sm:px-5 sm:py-3 flex items-center gap-3.5 sm:gap-5 cursor-pointer hover:border-cyan-300/55 transition-all duration-300 group shadow-[0_18px_45px_rgba(0,0,0,0.75)]"
                                         >
-                                            <span className="absolute -top-2.5 right-3 px-2 py-0.5 rounded-full bg-[#0A101B] border border-amber-400/40 font-mono text-[10px] font-bold text-amber-300 shadow">
-                                                4.9★
+                                            <span className="absolute -top-2.5 right-4 px-2 py-0.5 rounded-full bg-[#0A101B] border border-amber-400/45 font-mono text-[10px] font-bold text-amber-300 shadow">
+                                                4.9 ★
                                             </span>
                                             <div className="min-w-0">
                                                 <div className="flex items-baseline gap-1.5 text-sm sm:text-base font-semibold text-white whitespace-nowrap">
@@ -424,7 +538,7 @@ export default function ZeninHome() {
                                                     e.stopPropagation();
                                                     openItem(currentCallout);
                                                 }}
-                                                className="shrink-0 inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-cyan-300 hover:bg-cyan-200 text-[#05070A] text-xs font-bold transition shadow-[0_0_20px_rgba(103,232,249,0.35)] cursor-pointer"
+                                                className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cyan-300 hover:bg-cyan-200 text-[#05070A] text-xs font-bold transition shadow-[0_0_22px_rgba(103,232,249,0.4)] cursor-pointer"
                                             >
                                                 <span>Mua ngay</span>
                                                 <span className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition">↗</span>
@@ -437,21 +551,21 @@ export default function ZeninHome() {
 
                         {/* 2 CTA buttons centered over the silk waves + guide text */}
                         <div
-                            className={`relative z-30 mt-6 sm:mt-7 flex flex-col items-center gap-3 transition-all duration-700 ${
+                            className={`relative z-30 mt-5 flex flex-col items-center gap-2.5 transition-all duration-700 ${
                                 detailsRevealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"
                             }`}
                         >
                             <div className="flex flex-wrap items-center justify-center gap-3">
                                 <a
                                     href="#cua-hang"
-                                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-cyan-300 hover:bg-cyan-200 text-[#05070A] text-xs sm:text-sm font-bold transition shadow-[0_0_28px_rgba(103,232,249,0.4)]"
+                                    className="inline-flex items-center gap-2 px-6 py-2.5 sm:py-3 rounded-full bg-gradient-to-r from-[#67E8F9] via-[#5EEAD4] to-[#67E8F9] hover:brightness-110 text-[#05070A] text-xs sm:text-sm font-bold transition shadow-[0_0_32px_rgba(103,232,249,0.45)]"
                                 >
                                     <span>Khám phá sản phẩm</span>
                                     <span>↗</span>
                                 </a>
                                 <a
                                     href="#cua-hang"
-                                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 backdrop-blur-xl text-white text-xs sm:text-sm font-semibold transition"
+                                    className="inline-flex items-center gap-2 px-6 py-2.5 sm:py-3 rounded-full bg-[#0C131E]/85 hover:bg-white/[0.12] border border-white/15 backdrop-blur-xl text-white text-xs sm:text-sm font-semibold transition"
                                 >
                                     <span>Bảng giá dịch vụ</span>
                                     <span className="text-slate-400">⌄</span>
@@ -467,43 +581,44 @@ export default function ZeninHome() {
 
                     {/* Beat 6: Bottom-Left Social Proof Glass Card & Bottom-Right Badges */}
                     <div
-                        className={`relative z-30 w-full flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mt-8 sm:mt-6 transition-opacity duration-500 ${
+                        className={`relative z-30 mt-auto pt-4 pb-2 w-full flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 transition-opacity duration-500 ${
                             detailsRevealed ? "opacity-100" : "opacity-0"
                         }`}
                     >
-                        <div className="zenin-glass rounded-2xl px-4 py-2.5 flex items-center gap-3.5 border-white/10">
-                            <div className="flex -space-x-2.5">
+                        <div className="rounded-full bg-[#0A111A]/85 backdrop-blur-xl border border-white/12 px-3.5 py-2 flex items-center gap-3 shadow-xl">
+                            <div className="flex -space-x-2">
                                 {[
                                     { label: "HN", cls: "from-cyan-400 to-blue-600", delay: "0ms" },
-                                    { label: "MQ", cls: "from-emerald-400 to-teal-700", delay: "140ms" },
-                                    { label: "TV", cls: "from-amber-400 to-orange-600", delay: "280ms" },
+                                    { label: "MQ", cls: "from-emerald-400 to-teal-700", delay: "120ms" },
+                                    { label: "TV", cls: "from-amber-400 to-orange-600", delay: "240ms" },
+                                    { label: "KA", cls: "from-fuchsia-400 to-purple-600", delay: "360ms" },
                                 ].map((av) => (
                                     <div
                                         key={av.label}
                                         style={{ animationDelay: av.delay }}
                                         className={`${
                                             detailsRevealed ? "proof-avatar-pop" : "opacity-0"
-                                        } w-8 h-8 rounded-full border-2 border-[#05070A] bg-gradient-to-br ${av.cls} flex items-center justify-center text-[10px] font-bold text-white`}
+                                        } w-7 h-7 rounded-full border-2 border-[#05070A] bg-gradient-to-br ${av.cls} flex items-center justify-center text-[9px] font-bold text-white`}
                                     >
                                         {av.label}
                                     </div>
                                 ))}
                             </div>
                             <div>
-                                <div className="text-xs text-white font-semibold flex items-center gap-1.5">
+                                <div className="text-xs text-white font-semibold flex items-center gap-1.5 whitespace-nowrap">
                                     <span className="text-amber-400">★</span>
                                     <span>18.521+ thành viên tin dùng</span>
                                 </div>
-                                <div className="text-[11px] text-slate-400 mt-0.5">4.9/5 (3.2k đánh giá)</div>
+                                <div className="text-[10px] text-slate-400">4.9/5 (3.2k đánh giá)</div>
                             </div>
                         </div>
 
                         <div className="flex flex-col sm:items-end gap-2">
-                            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/12 backdrop-blur-xl text-[11px] font-medium text-slate-200">
+                            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0B121D]/85 border border-white/12 backdrop-blur-xl text-[11px] font-medium text-slate-200">
                                 <span className="text-amber-300">⚡</span>
                                 <span>Kích hoạt tự động 24/7 • Hỗ trợ 1:1</span>
                             </div>
-                            <div className="flex items-center gap-4">
+                            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
                                 <button
                                     onClick={startIntroChoreography}
                                     className="text-[11px] font-mono text-slate-500 hover:text-cyan-300 transition cursor-pointer"
@@ -511,9 +626,15 @@ export default function ZeninHome() {
                                 >
                                     ↺ Xem intro
                                 </button>
-                                <a href="#cua-hang" className="text-[11px] font-mono uppercase tracking-[0.2em] text-slate-400 hover:text-cyan-300 transition">
+                                <a href="#cua-hang" className="text-[11px] font-mono uppercase tracking-[0.18em] text-slate-400 hover:text-cyan-300 transition">
                                     CUỘN ĐỂ KHÁM PHÁ ↓
                                 </a>
+                                <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0B121D]/90 border border-white/12 backdrop-blur-xl text-[11px] font-medium text-slate-200">
+                                    <svg className="w-3.5 h-3.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                                    </svg>
+                                    <span>Hệ thống bảo mật 256-bit</span>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -521,7 +642,7 @@ export default function ZeninHome() {
 
                 {/* Beat 4: 60fps Animated Dark Liquid Terrain Waves */}
                 <div
-                    className="absolute bottom-0 inset-x-0 w-full h-36 sm:h-48 pointer-events-none z-10 transition-all duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
+                    className="absolute bottom-0 inset-x-0 w-full h-56 sm:h-64 lg:h-72 pointer-events-none z-10 transition-all duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
                     style={{
                         willChange: !detailsRevealed ? "transform, opacity" : "auto",
                         opacity: waveAndMascot ? 1 : 0,

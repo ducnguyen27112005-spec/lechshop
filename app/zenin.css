@@ -251,7 +251,8 @@
   .hero-aurora-breathe,
   .proof-avatar-pop,
   .proof-star-pop,
-  .callout-dash-animate {
+  .callout-dash-animate,
+  .hero-card-float {
     animation: none !important;
   }
   .zenin-root .reveal,
@@ -279,6 +280,15 @@
 .zenin-root .reveal.visible .stagger-card {
   opacity: 1;
   transform: translate3d(0, 0, 0);
+}
+
+/* ---------- Hero floating orbit cards ---------- */
+@keyframes heroCardFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -5px, 0); }
+}
+.hero-card-float {
+  animation: heroCardFloat 5.5s ease-in-out infinite;
 }
 
 /* ---------- Scrollbar (inside zenin containers) ---------- */

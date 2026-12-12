@@ -396,6 +396,7 @@ export interface LechMascotProps {
     theme?: MascotTheme;
     expression?: MascotExpression;
     showOrbit?: boolean;
+    renderOrbitCards?: boolean;
     tiltDeg?: number;
     orbitSpeed?: number;
     lookUpWoa?: boolean;
@@ -408,6 +409,7 @@ export default function LechMascot({
     theme = "solar",
     expression = "auto",
     showOrbit = true,
+    renderOrbitCards = true,
     tiltDeg = -18,
     orbitSpeed = 1.0,
     lookUpWoa = false,
@@ -420,6 +422,7 @@ export default function LechMascot({
         theme,
         expression,
         showOrbit,
+        renderOrbitCards,
         tiltDeg,
         orbitSpeed,
         lookUpWoa,
@@ -430,6 +433,7 @@ export default function LechMascot({
         theme,
         expression,
         showOrbit,
+        renderOrbitCards,
         tiltDeg,
         orbitSpeed,
         lookUpWoa,
@@ -725,6 +729,7 @@ export default function LechMascot({
                 expression: mode,
                 theme: tKey,
                 showOrbit: orbitOn,
+                renderOrbitCards: cardsOn,
                 tiltDeg: tDeg,
                 orbitSpeed: oSpd,
                 lookUpWoa: woaEnabled,
@@ -839,22 +844,22 @@ export default function LechMascot({
             // Render
             ctx.clearRect(0, 0, W, H);
 
-            const R = Math.min(W, H) * 0.265;
+            const R = Math.min(W * 0.16, H * 0.34);
             const levitateY = Math.sin(t * 1.6) * (activeExpr === "sleepy" ? 2.2 : 4.8);
             const happyHop = activeExpr === "happy" || activeExpr === "excited" ? Math.abs(Math.sin(t * 3.8)) * -5 : 0;
             const cx = W / 2;
             const cy = H * 0.54 + levitateY + happyHop;
 
-            const orbitCy = cy + R * 0.04;
-            const orbitRx = R * 1.9;
-            const orbitRy = R * 0.44;
+            const orbitCy = cy + R * 0.06;
+            const orbitRx = Math.min(W * 0.44, R * 2.85);
+            const orbitRy = R * 0.72;
             const tiltRad = (tDeg * Math.PI) / 180 + look.x * 0.05;
             const cosT = Math.cos(tiltRad);
             const sinT = Math.sin(tiltRad);
             const baseCardSize = R * 0.48;
 
             iconHitboxes = [];
-            const allItems = orbitOn
+            const allItems = orbitOn && cardsOn
                 ? ORBIT_PRODUCTS.map((prod, idx) => {
                       const a = orbitAngle + (idx * Math.PI * 2) / ORBIT_PRODUCTS.length;
                       const ox = Math.cos(a) * orbitRx;
@@ -889,9 +894,11 @@ export default function LechMascot({
             // 2. Back Orbit Ring & Icons (z < 0)
             if (orbitOn) {
                 drawOrbitRingHalf(cx, orbitCy, orbitRx, orbitRy, tiltRad, false, pal);
-                for (const it of backItems) {
-                    drawProductIconCard(ctx, it.prod, it.x, it.y, it.size, it.z, hoveredProdId === it.prod.id);
-                    iconHitboxes.push({ prod: it.prod, x: it.x, y: it.y, r: it.size * 0.55 });
+                if (cardsOn) {
+                    for (const it of backItems) {
+                        drawProductIconCard(ctx, it.prod, it.x, it.y, it.size, it.z, hoveredProdId === it.prod.id);
+                        iconHitboxes.push({ prod: it.prod, x: it.x, y: it.y, r: it.size * 0.55 });
+                    }
                 }
             }
 
@@ -1166,12 +1173,33 @@ export default function LechMascot({
 
             ctx.restore();
 
-            // 4. Front Orbit Ring & Icons (z >= 0)
+            // 4. Front Orbit Ring, Twinkling Sparkles & Icons (z >= 0)
             if (orbitOn) {
                 drawOrbitRingHalf(cx, orbitCy, orbitRx, orbitRy, tiltRad, true, pal);
-                for (const it of frontItems) {
-                    drawProductIconCard(ctx, it.prod, it.x, it.y, it.size, it.z, hoveredProdId === it.prod.id);
-                    iconHitboxes.push({ prod: it.prod, x: it.x, y: it.y, r: it.size * 0.55 });
+                // 16 tiny twinkling cyan sparkle dots along the orbit ellipses
+                for (let i = 0; i < 16; i++) {
+                    const ringMult = i % 2 === 0 ? 1.0 : 1.07;
+                    const a = orbitAngle * 0.45 + (i * Math.PI * 2) / 16;
+                    const ox = Math.cos(a) * orbitRx * ringMult;
+                    const oy = Math.sin(a) * orbitRy * ringMult;
+                    const sx = cx + ox * cosT - oy * sinT;
+                    const sy = orbitCy + ox * sinT + oy * cosT;
+                    const twinkle = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * 2.8 + i * 1.4));
+                    ctx.save();
+                    ctx.globalAlpha = twinkle;
+                    ctx.fillStyle = pal.haloColor;
+                    ctx.shadowColor = pal.haloColor;
+                    ctx.shadowBlur = 6;
+                    ctx.beginPath();
+                    ctx.arc(sx, sy, i % 3 === 0 ? 2.1 : 1.3, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+                if (cardsOn) {
+                    for (const it of frontItems) {
+                        drawProductIconCard(ctx, it.prod, it.x, it.y, it.size, it.z, hoveredProdId === it.prod.id);
+                        iconHitboxes.push({ prod: it.prod, x: it.x, y: it.y, r: it.size * 0.55 });
+                    }
                 }
             }
 
