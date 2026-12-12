@@ -103,12 +103,6 @@ export default function ZeninHome() {
         });
     }, [products, activeCategory, query]);
 
-    const featured: ZProduct | undefined = useMemo(() => {
-        const premium = products.filter((p) => p.kind === "premium" && p.price > 0);
-        if (premium.length === 0) return undefined;
-        return premium.reduce((a, b) => (b.soldCount > a.soldCount ? b : a));
-    }, [products]);
-
     const premiumTotal = products.length;
 
     const openItem = (p?: ZProduct) => {
@@ -158,52 +152,8 @@ export default function ZeninHome() {
                                 expression={mascot.expression}
                                 showHalo={mascot.showHalo}
                             />
-
-                            {/* Hotspot */}
-                            <button
-                                onClick={() => openItem(featured)}
-                                aria-label="Xem gói nổi bật"
-                                className="hotspot-ring absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 w-7 h-7 rounded-full bg-white/20 backdrop-blur-md border border-white/80 flex items-center justify-center cursor-pointer group z-30"
-                            >
-                                <span className="w-2 h-2 rounded-full bg-white group-hover:bg-cyan-300 transition" />
-                            </button>
-
-                            {/* Callout (desktop) */}
-                            {featured && (
-                                <div className="hidden md:flex items-center absolute bottom-6 left-[54%] z-30">
-                                    <svg className="w-24 h-16 -mr-1 text-white/65 shrink-0" viewBox="0 0 96 64" fill="none">
-                                        <path d="M2 10 V52 H92" stroke="currentColor" strokeWidth="1.3" strokeDasharray="4 4" />
-                                    </svg>
-                                    <div onClick={() => openItem(featured)} className="zenin-glass rounded-2xl p-3.5 w-72 flex items-center gap-3.5 cursor-pointer hover:border-cyan-300/60 transition group">
-                                        <div className="w-14 h-14 rounded-xl bg-void-950/90 border border-cyan-400/30 overflow-hidden shrink-0">
-                                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                                            <img src={featured.image} alt={featured.name} className="w-full h-full object-cover" />
-                                        </div>
-                                        <div className="min-w-0 flex-1">
-                                            <div className="flex items-center justify-between gap-2">
-                                                <span className="font-mono text-lg font-bold text-white">{featured.priceText}</span>
-                                                <span className="w-6 h-6 rounded-full border border-white/25 flex items-center justify-center text-xs text-white group-hover:bg-white group-hover:text-void-950 transition">↗</span>
-                                            </div>
-                                            <p className="text-[11px] text-slate-300 leading-snug mt-1 line-clamp-2">{featured.name} · {featured.desc}</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            )}
                         </div>
                     </div>
-
-                    {/* Callout (mobile) */}
-                    {featured && (
-                        <div onClick={() => openItem(featured)} className="md:hidden relative z-30 mt-3 zenin-glass rounded-2xl p-3.5 w-full max-w-sm flex items-center justify-between gap-3 cursor-pointer">
-                            <div className="min-w-0">
-                                <div className="font-mono text-base font-bold text-white">
-                                    {featured.priceText} <span className="text-xs font-normal text-cyan-300">· {featured.name}</span>
-                                </div>
-                                <p className="text-[11px] text-slate-300 mt-0.5">Kích hoạt tự động · Bảo hành 1 đổi 1</p>
-                            </div>
-                            <span className="w-8 h-8 rounded-full bg-white text-void-950 flex items-center justify-center text-xs font-bold shrink-0">↗</span>
-                        </div>
-                    )}
 
                     {/* Social proof */}
                     <div className="relative z-30 w-full flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mt-8 sm:mt-4">
