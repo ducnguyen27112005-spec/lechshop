@@ -106,11 +106,11 @@ export default function ZeninHome() {
 
         requestAnimationFrame(() => setLogoScaleIn(true));
 
-        // 5-second cinematic pacing (~0.0s -> 5.0s)
+        // ~6.8s Apple/Zenin cinematic pacing (slower by ~40%, zero-jank)
         introTimers.current.push(
-            setTimeout(() => setIntroStage("word"), 800),     // Beat 2: Duchenne smile + LECHSHOP slides out + hold 400ms
-            setTimeout(() => setIntroStage("fly"), 2200),     // Beat 3: Smooth 1000ms fly to Navbar + nav fade-in
-            setTimeout(() => setWaveAndMascot(true), 2800),   // Beat 4: 1100ms waves & big 3D Mascot rise
+            setTimeout(() => setIntroStage("word"), 1100),    // Beat 2 (1.1s-2.9s): Duchenne smile + LECHSHOP 1000ms + hold 650ms
+            setTimeout(() => setIntroStage("fly"), 3000),     // Beat 3 (3.0s-4.3s): 1300ms smooth fly to Navbar + nav fade-in 800ms
+            setTimeout(() => setWaveAndMascot(true), 3900),   // Beat 4 (3.9s-5.3s): 1400ms waves + 1300ms big Mascot rise
             setTimeout(() => {
                 setIntroStage("done");
                 try {
@@ -118,9 +118,9 @@ export default function ZeninHome() {
                 } catch {
                     /* ignore */
                 }
-            }, 3200),
-            setTimeout(() => setTitleRevealed(true), 3400),   // Beat 5: "Amplified" char stagger 65ms (3.4s -> 4.4s)
-            setTimeout(() => setDetailsRevealed(true), 4100)  // Beat 6: Social proof + Hotspot + Count-up (4.1s -> 5.0s)
+            }, 4300),
+            setTimeout(() => setTitleRevealed(true), 4700),   // Beat 5 (4.7s-6.0s): "Amplified" char stagger 85ms, duration 950ms
+            setTimeout(() => setDetailsRevealed(true), 5500)  // Beat 6 (5.5s-6.8s): Avatars 140ms + dash 900ms + count-up 1200ms
         );
     }, [clearIntroTimers, finishIntroNow, setIntroStage]);
 
@@ -186,7 +186,7 @@ export default function ZeninHome() {
     const currentCallout = calloutItems.length > 0 ? calloutItems[calloutIdx % calloutItems.length] : undefined;
     const targetCalloutPrice = currentCallout ? currentCallout.price : 148500;
 
-    /* Smooth 700ms count-up animation for callout price */
+    /* Smooth 1200ms count-up animation for callout price */
     useEffect(() => {
         if (!detailsRevealed) return;
         const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
@@ -194,7 +194,7 @@ export default function ZeninHome() {
             setAnimatedPrice(targetCalloutPrice);
             return;
         }
-        const duration = 700;
+        const duration = 1200;
         const start = performance.now();
         let raf = 0;
         const tick = (now: number) => {
@@ -237,8 +237,9 @@ export default function ZeninHome() {
                 aria-label="Đang tải LECHSHOP"
             >
                 <div
-                    className="flex items-center transition-transform duration-[1000ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+                    className="flex items-center transition-transform duration-[1300ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
                     style={{
+                        willChange: introStage !== "done" ? "transform, opacity" : "auto",
                         transform:
                             introStage === "fly"
                                 ? "translate3d(0, calc(-50vh + 44px), 0) scale(0.54)"
@@ -246,14 +247,15 @@ export default function ZeninHome() {
                     }}
                 >
                     <div
-                        className="transition-all duration-[750ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+                        className="transition-all duration-[1000ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
                         style={{
+                            willChange: introStage !== "done" ? "transform, opacity" : "auto",
                             opacity: logoScaleIn ? 1 : 0,
                             transform:
                                 introStage === "logo"
                                     ? logoScaleIn
-                                        ? "translate3d(0, 0, 0) scale(1)"
-                                        : "translate3d(0, 0, 0) scale(0.82)"
+                                        ? "translate3d(16px, 0, 0) scale(1)"
+                                        : "translate3d(16px, 0, 0) scale(0.82)"
                                     : "translate3d(-4px, 0, 0) scale(1)",
                         }}
                     >
@@ -263,12 +265,12 @@ export default function ZeninHome() {
                         />
                     </div>
                     <span
-                        className="font-sans font-bold text-2xl sm:text-3xl tracking-[0.14em] text-white overflow-hidden whitespace-nowrap transition-all duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                        className="font-sans font-bold text-2xl sm:text-3xl tracking-[0.14em] text-white whitespace-nowrap ml-3 transition-all duration-[1000ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
                         style={{
-                            maxWidth: introStage === "logo" ? "0px" : "240px",
+                            willChange: introStage !== "done" ? "transform, opacity" : "auto",
                             opacity: introStage === "logo" ? 0 : 1,
-                            marginLeft: introStage === "logo" ? "0px" : "12px",
-                            transform: introStage === "logo" ? "translate3d(-16px, 0, 0)" : "translate3d(0, 0, 0)",
+                            clipPath: introStage === "logo" ? "inset(0 100% 0 0)" : "inset(0 0% 0 0)",
+                            transform: introStage === "logo" ? "translate3d(-18px, 0, 0)" : "translate3d(0, 0, 0)",
                         }}
                     >
                         LECHSHOP
@@ -309,9 +311,10 @@ export default function ZeninHome() {
                                 key={idx}
                                 className="serif-giant-char"
                                 style={{
-                                    transitionDelay: titleRevealed ? `${idx * 65}ms` : "0ms",
+                                    willChange: !detailsRevealed ? "transform, opacity" : "auto",
+                                    transitionDelay: titleRevealed ? `${idx * 85}ms` : "0ms",
                                     opacity: titleRevealed ? 1 : 0,
-                                    transform: titleRevealed ? "translate3d(0, 0, 0)" : "translate3d(0, 28px, 0)",
+                                    transform: titleRevealed ? "translate3d(0, 0, 0)" : "translate3d(0, 24px, 0)",
                                 }}
                             >
                                 {ch}
@@ -321,10 +324,11 @@ export default function ZeninHome() {
 
                     {/* Beat 4: Mascot rises smoothly from behind the liquid waves */}
                     <div
-                        className="relative z-20 -mt-20 sm:-mt-32 lg:-mt-40 flex flex-col items-center transition-all duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+                        className="relative z-20 -mt-20 sm:-mt-32 lg:-mt-40 flex flex-col items-center transition-all duration-[1300ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
                         style={{
+                            willChange: !detailsRevealed ? "transform, opacity" : "auto",
                             opacity: waveAndMascot ? 1 : 0,
-                            transform: waveAndMascot ? "translate3d(0, 0, 0) scale(1)" : "translate3d(0, 72px, 0) scale(0.92)",
+                            transform: waveAndMascot ? "translate3d(0, 0, 0) scale(1)" : "translate3d(0, 64px, 0) scale(0.92)",
                         }}
                     >
                         <div className="relative w-[260px] h-[260px] sm:w-[360px] sm:h-[360px] lg:w-[400px] lg:h-[400px] flex items-center justify-center">
@@ -421,8 +425,8 @@ export default function ZeninHome() {
                             <div className="flex -space-x-2.5">
                                 {[
                                     { label: "HN", cls: "from-cyan-400 to-blue-600", delay: "0ms" },
-                                    { label: "MQ", cls: "from-emerald-400 to-teal-700", delay: "80ms" },
-                                    { label: "TV", cls: "from-amber-400 to-orange-600", delay: "160ms" },
+                                    { label: "MQ", cls: "from-emerald-400 to-teal-700", delay: "140ms" },
+                                    { label: "TV", cls: "from-amber-400 to-orange-600", delay: "280ms" },
                                 ].map((av) => (
                                     <div
                                         key={av.label}
@@ -440,7 +444,7 @@ export default function ZeninHome() {
                                     {[0, 1, 2, 3, 4].map((i) => (
                                         <span
                                             key={i}
-                                            style={{ animationDelay: `${240 + i * 70}ms` }}
+                                            style={{ animationDelay: `${420 + i * 90}ms` }}
                                             className={detailsRevealed ? "proof-star-pop" : "opacity-0"}
                                         >
                                             ★
@@ -467,10 +471,11 @@ export default function ZeninHome() {
 
                 {/* Beat 4: 60fps Animated Dark Liquid Terrain Waves */}
                 <div
-                    className="absolute bottom-0 inset-x-0 w-full h-36 sm:h-48 pointer-events-none z-10 transition-all duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    className="absolute bottom-0 inset-x-0 w-full h-36 sm:h-48 pointer-events-none z-10 transition-all duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
                     style={{
+                        willChange: !detailsRevealed ? "transform, opacity" : "auto",
                         opacity: waveAndMascot ? 1 : 0,
-                        transform: waveAndMascot ? "translate3d(0, 0, 0)" : "translate3d(0, 64px, 0)",
+                        transform: waveAndMascot ? "translate3d(0, 0, 0)" : "translate3d(0, 56px, 0)",
                     }}
                 >
                     <HeroLiquidWaves />
@@ -564,7 +569,11 @@ export default function ZeninHome() {
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
                         {reviewPages[reviewIdx].map((r, idx) => (
-                            <div key={`${reviewIdx}-${idx}`} className={`review-card ${idx === 1 ? "active-glow" : ""} rounded-2xl p-7 flex flex-col justify-between min-h-[260px]`}>
+                            <div
+                                key={`${reviewIdx}-${idx}`}
+                                style={{ transitionDelay: `${idx * 60}ms` }}
+                                className={`review-card stagger-card ${idx === 1 ? "active-glow" : ""} rounded-2xl p-7 flex flex-col justify-between min-h-[260px]`}
+                            >
                                 <div>
                                     <div className="flex items-center gap-2.5 text-white font-semibold text-sm mb-5">
                                         <span className="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center text-xs">{r.icon}</span>
@@ -689,8 +698,13 @@ export default function ZeninHome() {
                                   ))
                                 : filtered.length === 0
                                   ? <div className="col-span-full text-center py-14 text-slate-400 text-sm">Không tìm thấy sản phẩm phù hợp{query ? ` với "${query}"` : ""}.</div>
-                                  : filtered.map((p) => (
-                                        <div key={p.id} onClick={() => openItem(p)} className="product-card rounded-2xl p-5 flex flex-col justify-between cursor-pointer">
+                                  : filtered.map((p, idx) => (
+                                        <div
+                                            key={p.id}
+                                            onClick={() => openItem(p)}
+                                            style={{ transitionDelay: `${(idx % 8) * 60}ms` }}
+                                            className="product-card stagger-card rounded-2xl p-5 flex flex-col justify-between cursor-pointer"
+                                        >
                                             <div>
                                                 <div className="flex items-start justify-between gap-2 mb-4">
                                                     <div className="w-11 h-11 rounded-xl overflow-hidden border border-white/15 bg-void-950">

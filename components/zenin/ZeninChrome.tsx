@@ -33,15 +33,15 @@ export function ZeninHeader() {
                         navVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2 pointer-events-none"
                     }`}
                 >
-                    <Link href={anchor("#dac-quyen")} className="hover:text-white transition">
-                        Danh mục
+                    <Link href={anchor("#cua-hang")} className="hover:text-white transition">
+                        Cửa hàng
                     </Link>
-                    <Link href="/huong-dan" className="hover:text-white transition">
-                        Hướng dẫn
+                    <Link href={anchor("#cua-hang")} className="hover:text-white transition">
+                        Sản phẩm
                     </Link>
-                    <button onClick={() => openLookup()} className="hover:text-cyan-300 transition">
-                        Tra cứu đơn
-                    </button>
+                    <a href="#lien-he" className="hover:text-white transition">
+                        Liên hệ
+                    </a>
                 </nav>
 
                 {/* Mobile hamburger */}
@@ -79,15 +79,15 @@ export function ZeninHeader() {
                         navVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2 pointer-events-none"
                     }`}
                 >
-                    <Link href={anchor("#cua-hang")} className="hidden md:inline hover:text-white transition">
-                        Cửa hàng
+                    <Link href={anchor("#dac-quyen")} className="hidden md:inline hover:text-white transition">
+                        Danh mục
                     </Link>
-                    <Link href={anchor("#cua-hang")} className="hidden md:inline hover:text-white transition">
-                        Sản phẩm
+                    <Link href="/huong-dan" className="hidden md:inline hover:text-white transition">
+                        Hướng dẫn
                     </Link>
-                    <a href="#lien-he" className="hidden sm:inline hover:text-white transition">
-                        Liên hệ
-                    </a>
+                    <button onClick={() => openLookup()} className="hidden sm:inline hover:text-cyan-300 transition">
+                        Tra cứu đơn
+                    </button>
                     <button
                         onClick={openCart}
                         className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.08] hover:bg-white/[0.15] border border-white/15 text-xs font-semibold text-white transition"
