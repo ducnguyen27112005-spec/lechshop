@@ -1,0 +1,778 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
+export type MascotTheme = "solar" | "obsidian" | "pearl";
+export type MascotExpression =
+    | "auto"
+    | "happy"
+    | "love"
+    | "excited"
+    | "surprised"
+    | "curious"
+    | "wink"
+    | "cool"
+    | "thinking"
+    | "sleepy"
+    | "shy"
+    | "pouty";
+
+export interface MascotConfig {
+    expression: MascotExpression;
+    theme: MascotTheme;
+    showHalo: boolean;
+}
+
+export const defaultMascotConfig: MascotConfig = {
+    expression: "auto",
+    theme: "solar",
+    showHalo: true,
+};
+
+export const MASCOT_EXPRESSIONS: { id: MascotExpression; icon: string; label: string }[] = [
+    { id: "auto", icon: "✨", label: "Tự động (AI Sống)" },
+    { id: "happy", icon: "😊", label: "Vui vẻ" },
+    { id: "love", icon: "😍", label: "Mắt trái tim" },
+    { id: "excited", icon: "🤩", label: "Lấp lánh" },
+    { id: "surprised", icon: "😮", label: "Ngạc nhiên" },
+    { id: "curious", icon: "🤨", label: "Tò mò" },
+    { id: "wink", icon: "😉", label: "Nháy mắt" },
+    { id: "cool", icon: "🕶️", label: "Ngầu công nghệ" },
+    { id: "thinking", icon: "🤔", label: "Đang suy nghĩ" },
+    { id: "sleepy", icon: "😴", label: "Buồn ngủ" },
+    { id: "shy", icon: "😳", label: "Ngại ngùng" },
+    { id: "pouty", icon: "😤", label: "Giận dỗi" },
+];
+
+export const MASCOT_THEMES: {
+    id: MascotTheme;
+    name: string;
+    desc: string;
+    previewBg: string;
+}[] = [
+    {
+        id: "solar",
+        name: "Solar Cyber (Mặc định)",
+        desc: "Vàng-cam Orbi 3D • Viền Cyan công nghệ",
+        previewBg: "radial-gradient(circle at 35% 30%, #FFE066, #FF8800 75%, #C2410C)",
+    },
+    {
+        id: "obsidian",
+        name: "Obsidian Cyan",
+        desc: "Đen bóng OLED • Khớp 100% LECHSHOP",
+        previewBg: "radial-gradient(circle at 35% 30%, #334155, #090D16 70%, #020408)",
+    },
+    {
+        id: "pearl",
+        name: "Pearl Hologram",
+        desc: "Trắng sứ pastel • Mắt LED xanh ngọc",
+        previewBg: "radial-gradient(circle at 35% 30%, #FFFFFF, #E0F2FE 65%, #A5B4FC)",
+    },
+];
+
+const THEMES = {
+    solar: {
+        bodyStops: ["#FFF099", "#FFB703", "#FB8500", "#C2410C"],
+        rimColor: "#67E8F9",
+        haloColor: "#67E8F9",
+        visorScreen: false,
+        eyeBg: "#FFFFFF",
+        pupilColor: "#1A110A",
+        ledEye: false,
+        blushColor: "rgba(255, 82, 82, 0.55)",
+        mouthColor: "#23140A",
+        browColor: "#23140A",
+        earColor: "#1E293B",
+        earGlow: "#67E8F9",
+    },
+    obsidian: {
+        bodyStops: ["#334155", "#111827", "#070B14", "#020408"],
+        rimColor: "#67E8F9",
+        haloColor: "#22D3EE",
+        visorScreen: true,
+        eyeBg: "#67E8F9",
+        pupilColor: "#05070A",
+        ledEye: true,
+        blushColor: "rgba(34, 211, 238, 0.45)",
+        mouthColor: "#67E8F9",
+        browColor: "#A5F3FC",
+        earColor: "#0F172A",
+        earGlow: "#22D3EE",
+    },
+    pearl: {
+        bodyStops: ["#FFFFFF", "#E0F2FE", "#C7D2FE", "#94A3B8"],
+        rimColor: "#38BDF8",
+        haloColor: "#818CF8",
+        visorScreen: true,
+        eyeBg: "#06B6D4",
+        pupilColor: "#082F49",
+        ledEye: true,
+        blushColor: "rgba(244, 114, 182, 0.48)",
+        mouthColor: "#0891B2",
+        browColor: "#0E7490",
+        earColor: "#E2E8F0",
+        earGlow: "#38BDF8",
+    },
+} as const;
+
+type ConcreteExpr = Exclude<MascotExpression, "auto">;
+
+const EXPR_TARGETS: Record<
+    ConcreteExpr,
+    {
+        lOpen: number;
+        rOpen: number;
+        lHappy: number;
+        rHappy: number;
+        lBrowY: number;
+        rBrowY: number;
+        lBrowRot: number;
+        rBrowRot: number;
+        mouthCurve: number;
+        mouthOpen: number;
+        blush: number;
+        tilt: number;
+        visor: number;
+        pupilScale: number;
+        haloSpeed: number;
+    }
+> = {
+    happy: { lOpen: 1, rOpen: 1, lHappy: 1, rHappy: 1, lBrowY: -5, rBrowY: -5, lBrowRot: -0.1, rBrowRot: 0.1, mouthCurve: 1.0, mouthOpen: 0.15, blush: 0.85, tilt: 0, visor: 0, pupilScale: 1.05, haloSpeed: 1.3 },
+    love: { lOpen: 1, rOpen: 1, lHappy: 0, rHappy: 0, lBrowY: -7, rBrowY: -7, lBrowRot: -0.12, rBrowRot: 0.12, mouthCurve: 0.9, mouthOpen: 0.1, blush: 1.0, tilt: 0.06, visor: 0, pupilScale: 1.15, haloSpeed: 1.6 },
+    excited: { lOpen: 1.12, rOpen: 1.12, lHappy: 0, rHappy: 0, lBrowY: -10, rBrowY: -10, lBrowRot: -0.15, rBrowRot: 0.15, mouthCurve: 1.1, mouthOpen: 0.45, blush: 0.8, tilt: 0, visor: 0, pupilScale: 1.1, haloSpeed: 2.8 },
+    surprised: { lOpen: 1.18, rOpen: 1.18, lHappy: 0, rHappy: 0, lBrowY: -13, rBrowY: -13, lBrowRot: -0.1, rBrowRot: 0.1, mouthCurve: 0, mouthOpen: 0.95, blush: 0.45, tilt: 0, visor: 0, pupilScale: 0.72, haloSpeed: 1.8 },
+    curious: { lOpen: 0.78, rOpen: 1.12, lHappy: 0, rHappy: 0, lBrowY: 4, rBrowY: -12, lBrowRot: 0.15, rBrowRot: 0.22, mouthCurve: 0.2, mouthOpen: 0.1, blush: 0.25, tilt: 0.15, visor: 0, pupilScale: 1.0, haloSpeed: 0.9 },
+    wink: { lOpen: 1.05, rOpen: 1, lHappy: 0, rHappy: 1, lBrowY: -5, rBrowY: 2, lBrowRot: -0.08, rBrowRot: 0.1, mouthCurve: 0.85, mouthOpen: 0.08, blush: 0.7, tilt: -0.09, visor: 0, pupilScale: 1.08, haloSpeed: 1.2 },
+    cool: { lOpen: 0.75, rOpen: 0.75, lHappy: 0, rHappy: 0, lBrowY: 2, rBrowY: 2, lBrowRot: 0.08, rBrowRot: -0.08, mouthCurve: 0.45, mouthOpen: 0, blush: 0.15, tilt: -0.05, visor: 1, pupilScale: 0.95, haloSpeed: 1.5 },
+    thinking: { lOpen: 0.72, rOpen: 0.9, lHappy: 0, rHappy: 0, lBrowY: 3, rBrowY: -8, lBrowRot: 0.1, rBrowRot: 0.15, mouthCurve: -0.1, mouthOpen: 0.12, blush: 0.2, tilt: 0.1, visor: 0, pupilScale: 0.95, haloSpeed: 0.7 },
+    sleepy: { lOpen: 0.22, rOpen: 0.22, lHappy: 0, rHappy: 0, lBrowY: 6, rBrowY: 6, lBrowRot: -0.14, rBrowRot: 0.14, mouthCurve: 0.15, mouthOpen: 0.25, blush: 0.4, tilt: -0.08, visor: 0, pupilScale: 0.9, haloSpeed: 0.35 },
+    shy: { lOpen: 0.78, rOpen: 0.78, lHappy: 0, rHappy: 0, lBrowY: -2, rBrowY: -2, lBrowRot: -0.22, rBrowRot: 0.22, mouthCurve: 0.35, mouthOpen: 0.05, blush: 1.0, tilt: 0.08, visor: 0, pupilScale: 1.12, haloSpeed: 0.6 },
+    pouty: { lOpen: 0.72, rOpen: 0.72, lHappy: 0, rHappy: 0, lBrowY: 7, rBrowY: 7, lBrowRot: 0.32, rBrowRot: -0.32, mouthCurve: -0.75, mouthOpen: 0.05, blush: 0.75, tilt: -0.04, visor: 0, pupilScale: 0.92, haloSpeed: 2.0 },
+};
+
+const AUTO_POOL: ConcreteExpr[] = ["happy", "curious", "wink", "excited", "thinking", "happy", "love", "cool", "shy"];
+
+export interface LechMascotProps {
+    theme?: MascotTheme;
+    expression?: MascotExpression;
+    showHalo?: boolean;
+    className?: string;
+    onClick?: () => void;
+}
+
+export default function LechMascot({
+    theme = "solar",
+    expression = "auto",
+    showHalo = true,
+    className = "",
+    onClick,
+}: LechMascotProps) {
+    const canvasRef = useRef<HTMLCanvasElement | null>(null);
+    const propsRef = useRef({ theme, expression, showHalo, onClick });
+    propsRef.current = { theme, expression, showHalo, onClick };
+
+    useEffect(() => {
+        const canvas = canvasRef.current;
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        let W = 320;
+        let H = 320;
+
+        const resize = () => {
+            const rect = canvas.getBoundingClientRect();
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            W = rect.width || 320;
+            H = rect.height || 320;
+            canvas.width = Math.round(W * dpr);
+            canvas.height = Math.round(H * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        };
+        resize();
+
+        const look = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0 };
+        const squash = { x: 1, y: 1, vx: 0, vy: 0, tx: 1, ty: 1 };
+        const initExpr: ConcreteExpr = expression === "auto" ? "happy" : expression;
+        const cur: Record<string, number> = { ...EXPR_TARGETS[initExpr] };
+        let target: Record<string, number> = { ...EXPR_TARGETS[initExpr] };
+        let activeExpr: ConcreteExpr = initExpr;
+        let lastMode = expression;
+
+        let t = 0;
+        let haloAngle = 0;
+        let blinkAmount = 0;
+        let nextBlink = 2.5;
+        let doubleBlink = false;
+        let lastMouseTime = 0;
+        let autoTimer = 2.5;
+        let autoIdx = 0;
+        let clickOverride = 0;
+        let rafId = 0;
+        let lastFrame = performance.now();
+
+        const particles: Array<{
+            x: number;
+            y: number;
+            vx: number;
+            vy: number;
+            life: number;
+            size: number;
+            color: string;
+            isHeart: boolean;
+        }> = [];
+
+        const updatePointer = (cx: number, cy: number) => {
+            const rect = canvas.getBoundingClientRect();
+            const mx = rect.left + rect.width / 2;
+            const my = rect.top + rect.height / 2;
+            let dx = (cx - mx) / (window.innerWidth * 0.36);
+            let dy = (cy - my) / (window.innerHeight * 0.36);
+            const dist = Math.hypot(dx, dy);
+            if (dist > 1) {
+                dx /= dist;
+                dy /= dist;
+            }
+            look.tx = dx;
+            look.ty = dy;
+            lastMouseTime = performance.now();
+        };
+
+        const handleMouse = (e: MouseEvent) => updatePointer(e.clientX, e.clientY);
+        const handleTouch = (e: TouchEvent) => {
+            if (e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+        };
+        const handleClick = () => {
+            const pal = THEMES[propsRef.current.theme] || THEMES.solar;
+            squash.vx += 4.2;
+            squash.vy -= 4.2;
+            const picks: ConcreteExpr[] = ["happy", "love", "excited", "surprised", "wink"];
+            activeExpr = picks[Math.floor(Math.random() * picks.length)];
+            target = { ...EXPR_TARGETS[activeExpr] };
+            clickOverride = 1.6;
+
+            for (let i = 0; i < 14; i++) {
+                const ang = (Math.PI * 2 * i) / 14 + Math.random() * 0.3;
+                const spd = 70 + Math.random() * 110;
+                particles.push({
+                    x: W / 2,
+                    y: H / 2,
+                    vx: Math.cos(ang) * spd,
+                    vy: Math.sin(ang) * spd - 30,
+                    life: 1,
+                    size: 2.5 + Math.random() * 3.5,
+                    color: i % 2 === 0 ? pal.haloColor : "#FFFFFF",
+                    isHeart: activeExpr === "love" || Math.random() > 0.72,
+                });
+            }
+            propsRef.current.onClick?.();
+        };
+
+        window.addEventListener("resize", resize);
+        window.addEventListener("mousemove", handleMouse);
+        window.addEventListener("touchmove", handleTouch, { passive: true });
+        canvas.addEventListener("click", handleClick);
+
+        const drawHeart = (x: number, y: number, s: number, color: string, alpha = 1) => {
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.translate(x, y);
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.moveTo(0, s * 0.35);
+            ctx.bezierCurveTo(-s, -s * 0.35, -s * 0.55, -s * 1.15, 0, -s * 0.42);
+            ctx.bezierCurveTo(s * 0.55, -s * 1.15, s, -s * 0.35, 0, s * 0.35);
+            ctx.fill();
+            ctx.restore();
+        };
+
+        const drawStar4 = (x: number, y: number, r: number, color: string) => {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            for (let i = 0; i < 8; i++) {
+                const rad = i % 2 === 0 ? r : r * 0.32;
+                const a = (i * Math.PI) / 4;
+                if (i === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+                else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        };
+
+        const drawHaloHalf = (cx: number, cy: number, R: number, isFront: boolean, pal: (typeof THEMES)[MascotTheme]) => {
+            if (!propsRef.current.showHalo) return;
+            const rx = R * 1.42;
+            const ry = R * 0.34;
+            const tilt = -0.22 + look.x * 0.14 + cur.tilt * 0.4;
+            const haloCol = activeExpr === "pouty" ? "#FB7185" : pal.haloColor;
+
+            ctx.save();
+            ctx.translate(cx, cy + R * 0.08);
+            ctx.rotate(tilt);
+
+            ctx.beginPath();
+            ctx.ellipse(0, 0, rx, ry, 0, isFront ? 0 : Math.PI, isFront ? Math.PI : Math.PI * 2);
+            ctx.strokeStyle = haloCol;
+            ctx.lineWidth = isFront ? 3.2 : 2.2;
+            ctx.globalAlpha = isFront ? 0.85 : 0.35;
+            ctx.shadowColor = haloCol;
+            ctx.shadowBlur = isFront ? 16 : 8;
+            ctx.stroke();
+
+            for (let i = 0; i < 3; i++) {
+                const a = haloAngle + (i * Math.PI * 2) / 3;
+                const sinA = Math.sin(a);
+                if ((sinA >= 0) === isFront) {
+                    ctx.beginPath();
+                    ctx.arc(Math.cos(a) * rx, sinA * ry, isFront ? 4.2 : 2.8, 0, Math.PI * 2);
+                    ctx.fillStyle = "#FFFFFF";
+                    ctx.globalAlpha = isFront ? 0.95 : 0.55;
+                    ctx.shadowColor = haloCol;
+                    ctx.shadowBlur = 12;
+                    ctx.fill();
+                }
+            }
+            ctx.restore();
+        };
+
+        const drawEars = (R: number, pal: (typeof THEMES)[MascotTheme]) => {
+            const earOffset = R * 0.98;
+            const earBounce = Math.sin(t * 3.2) * 2.5;
+            const sideShift = -look.x * 5;
+
+            [-1, 1].forEach((dir) => {
+                ctx.save();
+                ctx.translate(dir * earOffset + sideShift, -R * 0.06 + earBounce);
+                ctx.rotate(dir * 0.08 + cur.tilt * 0.3);
+
+                ctx.fillStyle = pal.earColor;
+                ctx.beginPath();
+                ctx.roundRect(-8, -22, 16, 44, 8);
+                ctx.fill();
+
+                ctx.fillStyle = activeExpr === "pouty" ? "#FB7185" : pal.earGlow;
+                ctx.shadowColor = pal.earGlow;
+                ctx.shadowBlur = 10;
+                ctx.beginPath();
+                ctx.roundRect(dir > 0 ? 1 : -5, -13, 4, 26, 2);
+                ctx.fill();
+                ctx.restore();
+            });
+        };
+
+        const step = (now: number) => {
+            const dt = Math.min(0.05, (now - lastFrame) / 1000);
+            lastFrame = now;
+            t += dt;
+
+            const mode = propsRef.current.expression;
+            const pal = THEMES[propsRef.current.theme] || THEMES.solar;
+
+            if (mode !== lastMode) {
+                lastMode = mode;
+                clickOverride = 0;
+                if (mode === "auto") {
+                    autoTimer = 0;
+                } else {
+                    activeExpr = mode;
+                    target = { ...EXPR_TARGETS[mode] };
+                }
+            }
+
+            if (clickOverride > 0) {
+                clickOverride -= dt;
+                if (clickOverride <= 0 && mode !== "auto") {
+                    activeExpr = mode;
+                    target = { ...EXPR_TARGETS[mode] };
+                }
+            }
+
+            if (mode === "auto" && clickOverride <= 0) {
+                autoTimer -= dt;
+                if (autoTimer <= 0) {
+                    activeExpr = AUTO_POOL[autoIdx++ % AUTO_POOL.length];
+                    target = { ...EXPR_TARGETS[activeExpr] };
+                    autoTimer = 2.6 + Math.random() * 1.8;
+                }
+            }
+
+            if (performance.now() - lastMouseTime > 2200) {
+                if (activeExpr === "thinking") {
+                    look.tx = 0.55;
+                    look.ty = -0.65;
+                } else if (activeExpr === "shy") {
+                    look.tx = -0.25;
+                    look.ty = 0.55;
+                } else if (activeExpr === "sleepy") {
+                    look.tx = 0;
+                    look.ty = 0.2;
+                } else {
+                    look.tx = Math.sin(t * 0.75) * 0.42;
+                    look.ty = Math.cos(t * 0.55) * 0.22;
+                }
+            }
+
+            const spring = (o: typeof look, st: number, dm: number) => {
+                o.vx = (o.vx + (o.tx - o.x) * st * dt) * Math.pow(dm, dt * 60);
+                o.vy = (o.vy + (o.ty - o.y) * st * dt) * Math.pow(dm, dt * 60);
+                o.x += o.vx * dt;
+                o.y += o.vy * dt;
+            };
+            spring(look, 65, 0.8);
+            spring(squash, 180, 0.78);
+
+            const k = 1 - Math.exp(-9 * dt);
+            Object.keys(cur).forEach((key) => {
+                cur[key] += (target[key] - cur[key]) * k;
+            });
+
+            nextBlink -= dt;
+            if (nextBlink <= 0) {
+                blinkAmount = 1;
+                if (!doubleBlink && Math.random() < 0.28) {
+                    doubleBlink = true;
+                    nextBlink = 0.24;
+                } else {
+                    doubleBlink = false;
+                    nextBlink = 2.8 + Math.random() * 3.0;
+                }
+            }
+            if (blinkAmount > 0) blinkAmount = Math.max(0, blinkAmount - dt * 8.5);
+            haloAngle += dt * 0.9 * cur.haloSpeed;
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx * dt;
+                p.y += p.vy * dt;
+                p.vy += 120 * dt;
+                p.life -= dt * 1.45;
+                if (p.life <= 0) particles.splice(i, 1);
+            }
+
+            // Render
+            ctx.clearRect(0, 0, W, H);
+            const R = Math.min(W, H) * 0.31;
+            const levitateY = Math.sin(t * 2.2) * (activeExpr === "sleepy" ? 3 : 6.5);
+            const happyHop = activeExpr === "happy" || activeExpr === "excited" ? Math.abs(Math.sin(t * 5.2)) * -7 : 0;
+            const cx = W / 2;
+            const cy = H / 2 + levitateY + happyHop - 4;
+
+            // Ground shadow
+            ctx.save();
+            const shadowScale = 1 - (levitateY + happyHop) * 0.012;
+            const shGrad = ctx.createRadialGradient(cx, H * 0.87, 4, cx, H * 0.87, R * 0.95 * shadowScale);
+            shGrad.addColorStop(0, "rgba(0, 0, 0, 0.42)");
+            shGrad.addColorStop(0.55, "rgba(34, 211, 238, 0.10)");
+            shGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+            ctx.fillStyle = shGrad;
+            ctx.beginPath();
+            ctx.ellipse(cx, H * 0.87, R * 0.95 * shadowScale, R * 0.22 * shadowScale, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            drawHaloHalf(cx, cy, R, false, pal);
+
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(cur.tilt + look.x * 0.05);
+            ctx.scale(squash.x, squash.y);
+
+            drawEars(R, pal);
+
+            const bodyGrad = ctx.createRadialGradient(
+                -R * 0.32 + look.x * 8,
+                -R * 0.36 + look.y * 8,
+                R * 0.08,
+                0,
+                0,
+                R * 1.05
+            );
+            bodyGrad.addColorStop(0, pal.bodyStops[0]);
+            bodyGrad.addColorStop(0.42, pal.bodyStops[1]);
+            bodyGrad.addColorStop(0.8, pal.bodyStops[2]);
+            bodyGrad.addColorStop(1, pal.bodyStops[3]);
+
+            ctx.save();
+            ctx.shadowColor = activeExpr === "pouty" ? "rgba(251, 113, 133, 0.4)" : "rgba(103, 232, 249, 0.32)";
+            ctx.shadowBlur = 28;
+            ctx.fillStyle = bodyGrad;
+            ctx.beginPath();
+            ctx.arc(0, 0, R, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(0, 0, R, 0, Math.PI * 2);
+            ctx.clip();
+
+            const specGrad = ctx.createRadialGradient(-R * 0.3, -R * 0.55, 2, -R * 0.25, -R * 0.48, R * 0.65);
+            specGrad.addColorStop(0, "rgba(255, 255, 255, 0.62)");
+            specGrad.addColorStop(0.5, "rgba(255, 255, 255, 0.12)");
+            specGrad.addColorStop(1, "rgba(255, 255, 255, 0)");
+            ctx.fillStyle = specGrad;
+            ctx.beginPath();
+            ctx.ellipse(-R * 0.22, -R * 0.52, R * 0.52, R * 0.3, -0.35, 0, Math.PI * 2);
+            ctx.fill();
+
+            const fx = look.x * R * 0.26;
+            const fy = look.y * R * 0.2;
+
+            if (pal.visorScreen) {
+                ctx.save();
+                ctx.translate(fx * 0.72, fy * 0.72 + R * 0.02);
+                ctx.fillStyle = propsRef.current.theme === "obsidian" ? "rgba(2, 6, 14, 0.85)" : "rgba(15, 23, 42, 0.88)";
+                ctx.strokeStyle = "rgba(103, 232, 249, 0.38)";
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.roundRect(-R * 0.64, -R * 0.44, R * 1.28, R * 0.86, R * 0.38);
+                ctx.fill();
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            ctx.strokeStyle = activeExpr === "pouty" ? "rgba(251, 113, 133, 0.75)" : pal.rimColor;
+            ctx.lineWidth = 4.5;
+            ctx.globalAlpha = 0.62;
+            ctx.shadowColor = pal.rimColor;
+            ctx.shadowBlur = 14;
+            ctx.beginPath();
+            ctx.arc(0, 0, R - 1.5, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+            ctx.shadowBlur = 0;
+
+            ctx.save();
+            ctx.translate(fx, fy);
+
+            if (cur.blush > 0.05) {
+                [-1, 1].forEach((dir) => {
+                    const bx = dir * R * 0.44;
+                    const by = R * 0.2;
+                    const bGrad = ctx.createRadialGradient(bx, by, 1, bx, by, R * 0.18);
+                    bGrad.addColorStop(0, pal.blushColor);
+                    bGrad.addColorStop(1, "rgba(0,0,0,0)");
+                    ctx.save();
+                    ctx.globalAlpha = cur.blush;
+                    ctx.fillStyle = bGrad;
+                    ctx.beginPath();
+                    ctx.ellipse(bx, by, R * 0.18, R * 0.11, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                });
+            }
+
+            const eyeSpacing = R * 0.28;
+            const eyeY = -R * 0.04;
+            const eyeRx = R * 0.155;
+            const eyeRy = R * 0.19;
+
+            const drawEye = (dir: number, openVal: number, happyVal: number) => {
+                const effOpen = Math.max(0.05, openVal * (1 - blinkAmount));
+                ctx.save();
+                ctx.translate(dir * eyeSpacing, eyeY);
+
+                if (happyVal > 0.55) {
+                    ctx.strokeStyle = pal.ledEye ? pal.eyeBg : pal.pupilColor;
+                    ctx.lineWidth = R * 0.062;
+                    ctx.lineCap = "round";
+                    if (pal.ledEye) {
+                        ctx.shadowColor = pal.eyeBg;
+                        ctx.shadowBlur = 12;
+                    }
+                    ctx.beginPath();
+                    ctx.arc(0, eyeRy * 0.35, eyeRx * 0.92, Math.PI * 1.15, Math.PI * 1.85);
+                    ctx.stroke();
+                } else {
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, eyeRx, eyeRy * effOpen, 0, 0, Math.PI * 2);
+                    ctx.clip();
+
+                    ctx.fillStyle = pal.eyeBg;
+                    if (pal.ledEye) {
+                        ctx.shadowColor = pal.eyeBg;
+                        ctx.shadowBlur = 14;
+                    }
+                    ctx.fillRect(-eyeRx - 2, -eyeRy - 2, eyeRx * 2 + 4, eyeRy * 2 + 4);
+                    ctx.shadowBlur = 0;
+
+                    const px = look.x * eyeRx * 0.35;
+                    const py = look.y * eyeRy * 0.3;
+
+                    if (activeExpr === "love") {
+                        const pulse = 1 + Math.sin(t * 7) * 0.12;
+                        drawHeart(px, py + 3, eyeRx * 0.82 * pulse, "#FF4D6D", 1);
+                    } else if (activeExpr === "excited") {
+                        const rot = Math.sin(t * 6) * 0.25;
+                        ctx.save();
+                        ctx.translate(px, py);
+                        ctx.rotate(rot);
+                        drawStar4(0, 0, eyeRx * 0.85, pal.ledEye ? "#FFFFFF" : "#1A110A");
+                        drawStar4(0, 0, eyeRx * 0.45, "#67E8F9");
+                        ctx.restore();
+                    } else {
+                        const pr = eyeRx * 0.56 * cur.pupilScale;
+                        ctx.fillStyle = pal.pupilColor;
+                        ctx.beginPath();
+                        ctx.ellipse(px, py, pr, pr * 1.12, 0, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        ctx.fillStyle = "#FFFFFF";
+                        ctx.beginPath();
+                        ctx.arc(px - pr * 0.34, py - pr * 0.36, pr * 0.32, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.globalAlpha = 0.7;
+                        ctx.beginPath();
+                        ctx.arc(px + pr * 0.32, py + pr * 0.32, pr * 0.15, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.globalAlpha = 1;
+                    }
+                    ctx.restore();
+                }
+                ctx.restore();
+            };
+
+            drawEye(-1, cur.lOpen, cur.lHappy);
+            drawEye(1, cur.rOpen, cur.rHappy);
+
+            const drawBrow = (dir: number, byOff: number, brot: number) => {
+                ctx.save();
+                ctx.translate(dir * eyeSpacing, eyeY - eyeRy - R * 0.1 + byOff);
+                ctx.rotate(brot);
+                ctx.strokeStyle = pal.browColor;
+                ctx.lineWidth = R * 0.052;
+                ctx.lineCap = "round";
+                if (pal.ledEye) {
+                    ctx.shadowColor = pal.browColor;
+                    ctx.shadowBlur = 8;
+                }
+                ctx.beginPath();
+                ctx.moveTo(-eyeRx * 0.72, 0);
+                ctx.quadraticCurveTo(0, -3.5, eyeRx * 0.72, 0);
+                ctx.stroke();
+                ctx.restore();
+            };
+            drawBrow(-1, cur.lBrowY, cur.lBrowRot);
+            drawBrow(1, cur.rBrowY, cur.rBrowRot);
+
+            ctx.save();
+            ctx.translate(0, R * 0.25);
+            ctx.strokeStyle = pal.mouthColor;
+            ctx.fillStyle = pal.mouthColor;
+            ctx.lineWidth = R * 0.052;
+            ctx.lineCap = "round";
+            if (pal.ledEye) {
+                ctx.shadowColor = pal.mouthColor;
+                ctx.shadowBlur = 10;
+            }
+            if (cur.mouthOpen > 0.65) {
+                ctx.beginPath();
+                ctx.ellipse(0, 2, R * 0.075, R * 0.095, 0, 0, Math.PI * 2);
+                ctx.fill();
+            } else {
+                const mw = R * 0.15;
+                const curve = cur.mouthCurve * R * 0.11;
+                ctx.beginPath();
+                ctx.moveTo(-mw, 0);
+                ctx.quadraticCurveTo(0, curve, mw, 0);
+                ctx.stroke();
+            }
+            ctx.restore();
+
+            if (cur.visor > 0.05) {
+                ctx.save();
+                ctx.globalAlpha = cur.visor;
+                ctx.translate(0, eyeY);
+                ctx.fillStyle = "rgba(6, 182, 212, 0.28)";
+                ctx.strokeStyle = "#67E8F9";
+                ctx.lineWidth = 2.5;
+                ctx.shadowColor = "#22D3EE";
+                ctx.shadowBlur = 16;
+                ctx.beginPath();
+                ctx.roundRect(-R * 0.56, -eyeRy * 0.92, R * 1.12, eyeRy * 1.85, 16);
+                ctx.fill();
+                ctx.stroke();
+
+                const scanX = Math.sin(t * 4.5) * (R * 0.45);
+                ctx.strokeStyle = "#FFFFFF";
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(scanX, -eyeRy * 0.78);
+                ctx.lineTo(scanX, eyeRy * 0.78);
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            ctx.restore();
+            ctx.restore();
+
+            if (activeExpr === "thinking") {
+                ctx.save();
+                ctx.translate(R * 0.85, -R * 0.72);
+                for (let i = 0; i < 3; i++) {
+                    const a = t * 4 + (i * Math.PI * 2) / 3;
+                    ctx.fillStyle = "#67E8F9";
+                    ctx.beginPath();
+                    ctx.arc(Math.cos(a) * 11, Math.sin(a) * 11, 3.2, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            } else if (activeExpr === "sleepy") {
+                ctx.save();
+                const drift = (t * 16) % 26;
+                ctx.font = 'bold 14px "Plus Jakarta Sans", sans-serif';
+                ctx.fillStyle = "#67E8F9";
+                ctx.globalAlpha = 1 - drift / 26;
+                ctx.fillText("zZz", R * 0.65 + drift * 0.3, -R * 0.55 - drift);
+                ctx.restore();
+            } else if (activeExpr === "love") {
+                const drift = (t * 22) % 30;
+                drawHeart(R * 0.72, -R * 0.5 - drift, 7, "#FF4D6D", 1 - drift / 30);
+            }
+
+            ctx.restore();
+
+            drawHaloHalf(cx, cy, R, true, pal);
+
+            for (const p of particles) {
+                if (p.isHeart) {
+                    drawHeart(p.x, p.y, p.size * 1.4, p.color, p.life);
+                } else {
+                    ctx.save();
+                    ctx.globalAlpha = p.life;
+                    ctx.fillStyle = p.color;
+                    ctx.shadowColor = p.color;
+                    ctx.shadowBlur = 8;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+
+            rafId = requestAnimationFrame(step);
+        };
+
+        rafId = requestAnimationFrame(step);
+        return () => {
+            cancelAnimationFrame(rafId);
+            window.removeEventListener("resize", resize);
+            window.removeEventListener("mousemove", handleMouse);
+            window.removeEventListener("touchmove", handleTouch);
+            canvas.removeEventListener("click", handleClick);
+        };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
+
+    return (
+        <canvas
+            ref={canvasRef}
+            style={{ background: "transparent", touchAction: "manipulation" }}
+            className={`w-full h-full cursor-pointer select-none ${className}`}
+        />
+    );
+}

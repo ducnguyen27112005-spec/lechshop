@@ -11,9 +11,16 @@ import {
     Youtube,
     Loader2,
     Clock,
-    CreditCard
+    CreditCard,
+    Sparkles
 } from "lucide-react";
 import { getSiteConfig, saveSiteConfig, SiteConfig, defaultSiteConfig } from "@/lib/site-config";
+import LechMascot, {
+    defaultMascotConfig,
+    MASCOT_EXPRESSIONS,
+    MASCOT_THEMES,
+    MascotConfig,
+} from "@/components/zenin/LechMascot";
 
 export default function SiteSettingsPage() {
     const [config, setConfig] = useState<SiteConfig>(defaultSiteConfig);
@@ -24,11 +31,30 @@ export default function SiteSettingsPage() {
         fetch('/api/site-settings')
             .then(res => res.json())
             .then(data => {
-                setConfig(data);
+                setConfig({
+                    ...defaultSiteConfig,
+                    ...data,
+                    mascot: {
+                        ...defaultMascotConfig,
+                        ...(data?.mascot || {}),
+                    },
+                });
                 setLoading(false);
             })
             .catch(() => setLoading(false));
     }, []);
+
+    const mascot: MascotConfig = config.mascot || defaultMascotConfig;
+
+    const handleMascotChange = <K extends keyof MascotConfig>(key: K, value: MascotConfig[K]) => {
+        setConfig(prev => ({
+            ...prev,
+            mascot: {
+                ...(prev.mascot || defaultMascotConfig),
+                [key]: value,
+            },
+        }));
+    };
 
     const handleChange = (field: keyof SiteConfig, value: any) => {
         setConfig(prev => ({ ...prev, [field]: value }));
@@ -52,7 +78,8 @@ export default function SiteSettingsPage() {
                 socialLinks: {
                     workingHours: config.workingHours,
                     social: config.social,
-                    bankAccount: config.bankAccount
+                    bankAccount: config.bankAccount,
+                    mascot: config.mascot || defaultMascotConfig,
                 }
             };
             
@@ -170,6 +197,101 @@ export default function SiteSettingsPage() {
                         </div>
                     </div>
                     {/* YouTube and LinkedIn removed per user request */}
+                </div>
+
+                {/* AI Sphere Mascot 3D */}
+                <div className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm space-y-5 md:col-span-2">
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 pb-3">
+                        <h2 className="text-lg font-bold flex items-center gap-2 text-gray-900">
+                            <Sparkles className="h-5 w-5 text-cyan-600" /> Linh vật 3D Trang chủ (AI Mascot)
+                        </h2>
+                        <label className="inline-flex items-center gap-2 cursor-pointer text-sm font-semibold text-gray-700">
+                            <input
+                                type="checkbox"
+                                checked={mascot.showHalo}
+                                onChange={(e) => handleMascotChange("showHalo", e.target.checked)}
+                                className="w-4 h-4 accent-cyan-600 rounded cursor-pointer"
+                            />
+                            Hiển thị vòng Halo 3D
+                        </label>
+                    </div>
+
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                        {/* Live Preview */}
+                        <div className="lg:col-span-5 flex flex-col items-center justify-center rounded-2xl bg-[#05070A] border border-gray-800 p-4">
+                            <div className="w-[240px] h-[240px]">
+                                <LechMascot
+                                    theme={mascot.theme}
+                                    expression={mascot.expression}
+                                    showHalo={mascot.showHalo}
+                                />
+                            </div>
+                            <p className="text-[11px] text-slate-400 text-center mt-1">
+                                Di chuột hoặc bấm vào nhân vật để xem thử tương tác. Bấm &quot;Lưu thay đổi&quot; ở trên để áp dụng lên trang chủ.
+                            </p>
+                        </div>
+
+                        {/* Controls */}
+                        <div className="lg:col-span-7 space-y-5">
+                            <div>
+                                <div className="text-xs font-bold text-gray-500 uppercase mb-2.5">
+                                    12 Biểu cảm sống động
+                                </div>
+                                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                                    {MASCOT_EXPRESSIONS.map((item) => {
+                                        const active = mascot.expression === item.id;
+                                        return (
+                                            <button
+                                                key={item.id}
+                                                type="button"
+                                                onClick={() => handleMascotChange("expression", item.id)}
+                                                className={`px-3 py-2 rounded-xl border text-xs font-semibold flex items-center gap-2 text-left transition ${
+                                                    active
+                                                        ? "bg-cyan-50 border-cyan-500 text-cyan-900 shadow-sm"
+                                                        : "bg-gray-50 border-gray-200 text-gray-700 hover:border-cyan-300"
+                                                }`}
+                                            >
+                                                <span className="text-sm">{item.icon}</span>
+                                                <span className="truncate">{item.label}</span>
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+
+                            <div>
+                                <div className="text-xs font-bold text-gray-500 uppercase mb-2.5">
+                                    Phối màu công nghệ
+                                </div>
+                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                    {MASCOT_THEMES.map((t) => {
+                                        const active = mascot.theme === t.id;
+                                        return (
+                                            <button
+                                                key={t.id}
+                                                type="button"
+                                                onClick={() => handleMascotChange("theme", t.id)}
+                                                className={`p-2.5 rounded-xl border flex items-center gap-2.5 text-left transition ${
+                                                    active
+                                                        ? "bg-cyan-50 border-cyan-500 shadow-sm"
+                                                        : "bg-gray-50 border-gray-200 hover:border-cyan-300"
+                                                }`}
+                                            >
+                                                <span
+                                                    className="w-7 h-7 rounded-full shrink-0 border border-black/10"
+                                                    style={{ background: t.previewBg }}
+                                                />
+                                                <div className="min-w-0">
+                                                    <div className="text-xs font-bold text-gray-900 truncate">{t.name}</div>
+                                                    <div className="text-[10px] text-gray-500 truncate">{t.desc}</div>
+                                                </div>
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

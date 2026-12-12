@@ -30,6 +30,10 @@ export async function GET() {
             bankAccount: {
                 ...defaultSiteConfig.bankAccount,
                 ...(socialLinks.bankAccount || {})
+            },
+            mascot: {
+                ...defaultSiteConfig.mascot,
+                ...(socialLinks.mascot || {})
             }
         });
     } catch (error) {

@@ -1,6 +1,7 @@
 "use client";
 
 import { siteConfig as defaultContentConfig } from "@/content/site";
+import type { MascotConfig } from "@/components/zenin/LechMascot";
 
 export interface SiteConfig {
     name: string;
@@ -24,6 +25,7 @@ export interface SiteConfig {
         accountHolder: string;
         qrCode?: string;
     };
+    mascot?: MascotConfig;
 }
 
 const SITE_CONFIG_KEY = "site_config";
@@ -46,6 +48,11 @@ export const defaultSiteConfig: SiteConfig = {
         bankName: "MB Bank",
         accountNumber: "0868127491",
         accountHolder: "LECHSHOP",
+    },
+    mascot: {
+        expression: "auto",
+        theme: "solar",
+        showHalo: true,
     }
 };
 

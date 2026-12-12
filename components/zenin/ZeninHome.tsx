@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { ALL_CATEGORY, SOCIAL_CATEGORY, useCatalog, ZProduct } from "./data";
 import { useZenin } from "./ui";
 import { WingMark } from "./ZeninChrome";
+import LechMascot, { defaultMascotConfig } from "./LechMascot";
+import { useSiteConfig } from "@/hooks/use-site-config";
 
 /* -------------------------------------------------------------------------- */
 /*  Static marketing copy (design content, not backend data)                  */
@@ -52,6 +54,8 @@ export default function ZeninHome() {
     const router = useRouter();
     const { openProduct } = useZenin();
     const { products, loading } = useCatalog();
+    const siteConfig = useSiteConfig();
+    const mascot = siteConfig.mascot || defaultMascotConfig;
 
     const [preloaderDone, setPreloaderDone] = useState(false);
     const [advIdx, setAdvIdx] = useState(0);
@@ -146,53 +150,22 @@ export default function ZeninHome() {
                         Amplified
                     </h1>
 
-                    <div className="relative z-20 -mt-12 sm:-mt-24 lg:-mt-32 flex flex-col items-center">
-                        <div className="core-cylinder-float relative w-52 h-60 sm:w-64 sm:h-72 lg:w-72 lg:h-80 flex items-center justify-center">
-                            <div className="absolute -inset-6 rounded-full bg-cyan-400/20 blur-3xl pointer-events-none" />
-                            <svg className="w-full h-full drop-shadow-[0_32px_50px_rgba(0,0,0,0.95)]" viewBox="0 0 320 350" fill="none">
-                                <defs>
-                                    <linearGradient id="cylBody" x1="40" y1="80" x2="280" y2="300" gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%" stopColor="#1E293B" />
-                                        <stop offset="22%" stopColor="#090D14" />
-                                        <stop offset="52%" stopColor="#162032" />
-                                        <stop offset="82%" stopColor="#05070B" />
-                                        <stop offset="100%" stopColor="#1E293B" />
-                                    </linearGradient>
-                                    <radialGradient id="topCap" cx="50%" cy="45%" r="55%">
-                                        <stop offset="0%" stopColor="#1E293B" />
-                                        <stop offset="70%" stopColor="#070A10" />
-                                        <stop offset="100%" stopColor="#020408" />
-                                    </radialGradient>
-                                    <linearGradient id="haloCyan" x1="45" y1="45" x2="275" y2="115" gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%" stopColor="#CFFAFE" />
-                                        <stop offset="35%" stopColor="#67E8F9" />
-                                        <stop offset="70%" stopColor="#22D3EE" />
-                                        <stop offset="100%" stopColor="#E0F2FE" />
-                                    </linearGradient>
-                                    <filter id="cyanBloom" x="-25%" y="-25%" width="150%" height="150%">
-                                        <feGaussianBlur stdDeviation="6" result="blur" />
-                                        <feMerge>
-                                            <feMergeNode in="blur" />
-                                            <feMergeNode in="SourceGraphic" />
-                                        </feMerge>
-                                    </filter>
-                                </defs>
-                                <path d="M48 84V268C48 296 98 318 160 318C222 318 272 296 272 268V84H48Z" fill="url(#cylBody)" />
-                                <rect x="86" y="102" width="16" height="196" rx="8" fill="white" fillOpacity="0.04" />
-                                <rect x="224" y="102" width="6" height="196" rx="3" fill="#67E8F9" fillOpacity="0.08" />
-                                <ellipse cx="160" cy="84" rx="112" ry="38" stroke="url(#haloCyan)" strokeWidth="5.5" filter="url(#cyanBloom)" />
-                                <ellipse cx="160" cy="84" rx="106" ry="34" fill="url(#topCap)" />
-                                <ellipse cx="160" cy="84" rx="84" ry="25" stroke="#67E8F9" strokeOpacity="0.22" strokeWidth="1" />
-                                <text x="160" y="89" textAnchor="middle" fill="#67E8F9" fillOpacity="0.65" fontFamily="Plus Jakarta Sans, sans-serif" fontWeight="700" fontSize="11" letterSpacing="4">LECH</text>
-                            </svg>
+                    <div className="relative z-20 -mt-10 sm:-mt-20 lg:-mt-28 flex flex-col items-center">
+                        <div className="relative w-[280px] h-[280px] sm:w-[340px] sm:h-[340px] flex items-center justify-center">
+                            <div className="absolute inset-4 rounded-full bg-cyan-400/15 blur-3xl pointer-events-none" />
+                            <LechMascot
+                                theme={mascot.theme}
+                                expression={mascot.expression}
+                                showHalo={mascot.showHalo}
+                            />
 
                             {/* Hotspot */}
                             <button
                                 onClick={() => openItem(featured)}
                                 aria-label="Xem gói nổi bật"
-                                className="hotspot-ring absolute bottom-14 sm:bottom-16 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white/20 backdrop-blur-md border border-white/80 flex items-center justify-center cursor-pointer group"
+                                className="hotspot-ring absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 w-7 h-7 rounded-full bg-white/20 backdrop-blur-md border border-white/80 flex items-center justify-center cursor-pointer group z-30"
                             >
-                                <span className="w-2.5 h-2.5 rounded-full bg-white group-hover:bg-cyan-300 transition" />
+                                <span className="w-2 h-2 rounded-full bg-white group-hover:bg-cyan-300 transition" />
                             </button>
 
                             {/* Callout (desktop) */}
