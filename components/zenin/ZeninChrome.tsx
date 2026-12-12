@@ -29,7 +29,7 @@ export function ZeninHeader() {
             <div className="max-w-7xl mx-auto px-5 sm:px-8 h-20 sm:h-24 flex items-center justify-between">
                 {/* Left nav */}
                 <nav
-                    className={`hidden md:flex items-center gap-8 text-[13px] font-medium text-slate-300 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    className={`hidden md:flex items-center gap-8 text-[13px] font-medium text-slate-300 transition-all duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
                         navVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2 pointer-events-none"
                     }`}
                 >
@@ -75,7 +75,7 @@ export function ZeninHeader() {
 
                 {/* Right nav + cart */}
                 <div
-                    className={`flex items-center gap-5 sm:gap-7 text-[13px] font-medium text-slate-300 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    className={`flex items-center gap-5 sm:gap-7 text-[13px] font-medium text-slate-300 transition-all duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
                         navVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2 pointer-events-none"
                     }`}
                 >

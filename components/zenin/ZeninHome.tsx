@@ -61,6 +61,7 @@ export default function ZeninHome() {
     const [waveAndMascot, setWaveAndMascot] = useState(true);
     const [titleRevealed, setTitleRevealed] = useState(true);
     const [detailsRevealed, setDetailsRevealed] = useState(true);
+    const [logoScaleIn, setLogoScaleIn] = useState(true);
     const [advIdx, setAdvIdx] = useState(0);
     const [reviewIdx, setReviewIdx] = useState(0);
     const [pillarIdx, setPillarIdx] = useState(0);
@@ -84,6 +85,7 @@ export default function ZeninHome() {
             /* ignore */
         }
         setIntroStage("done");
+        setLogoScaleIn(true);
         setWaveAndMascot(true);
         setTitleRevealed(true);
         setDetailsRevealed(true);
@@ -97,14 +99,18 @@ export default function ZeninHome() {
             return;
         }
         setIntroStage("logo");
+        setLogoScaleIn(false);
         setWaveAndMascot(false);
         setTitleRevealed(false);
         setDetailsRevealed(false);
 
+        requestAnimationFrame(() => setLogoScaleIn(true));
+
+        // 5-second cinematic pacing (~0.0s -> 5.0s)
         introTimers.current.push(
-            setTimeout(() => setIntroStage("word"), 600),
-            setTimeout(() => setIntroStage("fly"), 1200),
-            setTimeout(() => setWaveAndMascot(true), 1700),
+            setTimeout(() => setIntroStage("word"), 800),     // Beat 2: Duchenne smile + LECHSHOP slides out + hold 400ms
+            setTimeout(() => setIntroStage("fly"), 2200),     // Beat 3: Smooth 1000ms fly to Navbar + nav fade-in
+            setTimeout(() => setWaveAndMascot(true), 2800),   // Beat 4: 1100ms waves & big 3D Mascot rise
             setTimeout(() => {
                 setIntroStage("done");
                 try {
@@ -112,9 +118,9 @@ export default function ZeninHome() {
                 } catch {
                     /* ignore */
                 }
-            }, 1900),
-            setTimeout(() => setTitleRevealed(true), 2100),
-            setTimeout(() => setDetailsRevealed(true), 2700)
+            }, 3200),
+            setTimeout(() => setTitleRevealed(true), 3400),   // Beat 5: "Amplified" char stagger 65ms (3.4s -> 4.4s)
+            setTimeout(() => setDetailsRevealed(true), 4100)  // Beat 6: Social proof + Hotspot + Count-up (4.1s -> 5.0s)
         );
     }, [clearIntroTimers, finishIntroNow, setIntroStage]);
 
@@ -231,34 +237,38 @@ export default function ZeninHome() {
                 aria-label="Đang tải LECHSHOP"
             >
                 <div
-                    className="flex items-center transition-transform duration-[680ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform"
+                    className="flex items-center transition-transform duration-[1000ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
                     style={{
                         transform:
                             introStage === "fly"
-                                ? "translate3d(0, calc(-50vh + 44px), 0) scale(0.56)"
-                                : introStage === "logo"
-                                  ? "translate3d(0, 0, 0) scale(1)"
-                                  : "translate3d(0, 0, 0) scale(1)",
+                                ? "translate3d(0, calc(-50vh + 44px), 0) scale(0.54)"
+                                : "translate3d(0, 0, 0) scale(1)",
                     }}
                 >
                     <div
-                        className="transition-all duration-[580ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
+                        className="transition-all duration-[750ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
                         style={{
+                            opacity: logoScaleIn ? 1 : 0,
                             transform:
                                 introStage === "logo"
-                                    ? "translate3d(0, 0, 0) scale(1)"
+                                    ? logoScaleIn
+                                        ? "translate3d(0, 0, 0) scale(1)"
+                                        : "translate3d(0, 0, 0) scale(0.82)"
                                     : "translate3d(-4px, 0, 0) scale(1)",
                         }}
                     >
-                        <LechLogoMascot size={66} />
+                        <LechLogoMascot
+                            size={72}
+                            introMood={introStage === "logo" ? "wake" : "smile"}
+                        />
                     </div>
                     <span
-                        className="font-sans font-bold text-2xl sm:text-3xl tracking-[0.14em] text-white overflow-hidden whitespace-nowrap transition-all duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
+                        className="font-sans font-bold text-2xl sm:text-3xl tracking-[0.14em] text-white overflow-hidden whitespace-nowrap transition-all duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
                         style={{
                             maxWidth: introStage === "logo" ? "0px" : "240px",
                             opacity: introStage === "logo" ? 0 : 1,
                             marginLeft: introStage === "logo" ? "0px" : "12px",
-                            transform: introStage === "logo" ? "translate3d(-12px, 0, 0)" : "translate3d(0, 0, 0)",
+                            transform: introStage === "logo" ? "translate3d(-16px, 0, 0)" : "translate3d(0, 0, 0)",
                         }}
                     >
                         LECHSHOP
@@ -299,7 +309,7 @@ export default function ZeninHome() {
                                 key={idx}
                                 className="serif-giant-char"
                                 style={{
-                                    transitionDelay: titleRevealed ? `${idx * 45}ms` : "0ms",
+                                    transitionDelay: titleRevealed ? `${idx * 65}ms` : "0ms",
                                     opacity: titleRevealed ? 1 : 0,
                                     transform: titleRevealed ? "translate3d(0, 0, 0)" : "translate3d(0, 28px, 0)",
                                 }}
@@ -311,7 +321,7 @@ export default function ZeninHome() {
 
                     {/* Beat 4: Mascot rises smoothly from behind the liquid waves */}
                     <div
-                        className="relative z-20 -mt-20 sm:-mt-32 lg:-mt-40 flex flex-col items-center transition-all duration-[850ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform"
+                        className="relative z-20 -mt-20 sm:-mt-32 lg:-mt-40 flex flex-col items-center transition-all duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
                         style={{
                             opacity: waveAndMascot ? 1 : 0,
                             transform: waveAndMascot ? "translate3d(0, 0, 0) scale(1)" : "translate3d(0, 72px, 0) scale(0.92)",
@@ -457,7 +467,7 @@ export default function ZeninHome() {
 
                 {/* Beat 4: 60fps Animated Dark Liquid Terrain Waves */}
                 <div
-                    className="absolute bottom-0 inset-x-0 w-full h-36 sm:h-48 pointer-events-none z-10 transition-all duration-[800ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
+                    className="absolute bottom-0 inset-x-0 w-full h-36 sm:h-48 pointer-events-none z-10 transition-all duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
                     style={{
                         opacity: waveAndMascot ? 1 : 0,
                         transform: waveAndMascot ? "translate3d(0, 0, 0)" : "translate3d(0, 64px, 0)",
