@@ -63,6 +63,7 @@ export default function ZeninHome() {
     const [pillarIdx, setPillarIdx] = useState(0);
     const [activeCategory, setActiveCategory] = useState(ALL_CATEGORY);
     const [query, setQuery] = useState("");
+    const [calloutIdx, setCalloutIdx] = useState(0);
     const rootRef = useRef<HTMLDivElement>(null);
 
     /* preloader */
@@ -102,6 +103,21 @@ export default function ZeninHome() {
             return okCat && okQ;
         });
     }, [products, activeCategory, query]);
+
+    const calloutItems = useMemo(
+        () => products.filter((p) => p.kind === "premium" && p.price > 0),
+        [products]
+    );
+
+    useEffect(() => {
+        if (calloutItems.length <= 1) return;
+        const timer = setInterval(() => {
+            setCalloutIdx((i) => (i + 1) % calloutItems.length);
+        }, 3000);
+        return () => clearInterval(timer);
+    }, [calloutItems.length]);
+
+    const currentCallout = calloutItems.length > 0 ? calloutItems[calloutIdx % calloutItems.length] : undefined;
 
     const premiumTotal = products.length;
 
@@ -157,15 +173,17 @@ export default function ZeninHome() {
                                 onOrbitProductClick={(orb) => openItem(findProduct(orb.match))}
                             />
 
-                            {/* Hotspot + Dashed Connector + Glass Callout (Bottom-Right near foot shadow) */}
+                            {/* Hotspot + Dashed Connector + Rotating Glass Callout (Every 3s) */}
                             {(() => {
-                                const chatgpt = findProduct(/chatgpt/i);
-                                const priceLabel = chatgpt && chatgpt.price > 0 ? chatgpt.priceText : "148.500đ";
+                                const priceLabel = currentCallout ? currentCallout.priceText : "148.500đ";
+                                const titleLabel = currentCallout
+                                    ? currentCallout.name.replace(/^Tài khoản\s+/i, "")
+                                    : "ChatGPT Plus";
                                 return (
                                     <div className="hidden md:flex items-center absolute bottom-1 lg:bottom-2 left-[51%] z-30">
                                         <button
-                                            onClick={() => openItem(chatgpt)}
-                                            aria-label="Xem gói ChatGPT Plus"
+                                            onClick={() => openItem(currentCallout)}
+                                            aria-label={`Xem gói ${titleLabel}`}
                                             className="hotspot-ring relative w-7 h-7 rounded-full bg-[#09111E]/85 border border-cyan-300/80 shadow-[0_0_16px_rgba(103,232,249,0.55)] flex items-center justify-center shrink-0 cursor-pointer group"
                                         >
                                             <span className="w-2 h-2 rounded-full bg-white group-hover:bg-cyan-300 transition" />
@@ -174,11 +192,21 @@ export default function ZeninHome() {
                                             <path d="M2 18 H14 V34 H46" stroke="currentColor" strokeWidth="1.2" strokeDasharray="3 3" />
                                         </svg>
                                         <div
-                                            onClick={() => openItem(chatgpt)}
-                                            className="zenin-glass rounded-2xl px-3.5 py-2.5 w-60 flex items-center gap-3 cursor-pointer hover:border-cyan-300/60 transition group"
+                                            key={currentCallout?.id || "default"}
+                                            onClick={() => openItem(currentCallout)}
+                                            className="zenin-glass rounded-2xl px-3.5 py-2.5 w-64 flex items-center gap-3 cursor-pointer hover:border-cyan-300/60 transition-all duration-300 group"
                                         >
-                                            <div className="w-10 h-10 rounded-xl bg-black/90 border border-emerald-400/40 flex items-center justify-center shrink-0">
-                                                <span className="font-mono text-xs font-bold text-emerald-300">AI</span>
+                                            <div className="w-10 h-10 rounded-xl bg-black/90 border border-emerald-400/40 overflow-hidden flex items-center justify-center shrink-0">
+                                                {currentCallout?.image ? (
+                                                    // eslint-disable-next-line @next/next/no-img-element
+                                                    <img
+                                                        src={currentCallout.image}
+                                                        alt={titleLabel}
+                                                        className="w-full h-full object-cover"
+                                                    />
+                                                ) : (
+                                                    <span className="font-mono text-xs font-bold text-emerald-300">AI</span>
+                                                )}
                                             </div>
                                             <div className="min-w-0 flex-1">
                                                 <div className="flex items-center justify-between gap-2">
@@ -186,7 +214,7 @@ export default function ZeninHome() {
                                                     <span className="text-xs text-cyan-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition">↗</span>
                                                 </div>
                                                 <p className="text-[11px] text-slate-300 truncate mt-0.5">
-                                                    {chatgpt?.name ? chatgpt.name.replace(/^Tài khoản\s+/i, "") : "ChatGPT Plus"} · 1 Đổi 1
+                                                    {titleLabel} · 1 Đổi 1
                                                 </p>
                                             </div>
                                         </div>
