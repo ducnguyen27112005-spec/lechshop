@@ -1,27 +1,34 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
-import FloatingContactBar from "@/components/shared/FloatingContactBar";
+import "@/app/zenin.css";
+import { ZeninProvider } from "@/components/zenin/ui";
+import { ZeninFooter, ZeninHeader } from "@/components/zenin/ZeninChrome";
+import ZeninModals from "@/components/zenin/ZeninModals";
 
 /**
- * The home page ("/") ships its own Zenin Cinematic header/footer,
- * every other public page keeps the classic chrome.
+ * Replaces the legacy cyan Header / Footer / FloatingContactBar across every
+ * public page with the Zenin Dark Luxury Tech chrome and modals.
  */
 export default function PublicShell({ children }: { children: React.ReactNode }) {
     const pathname = usePathname();
-
-    if (pathname === "/") {
-        return <main>{children}</main>;
-    }
+    const isHome = pathname === "/";
 
     return (
-        <>
-            <Header />
-            <main className="min-h-screen">{children}</main>
-            <FloatingContactBar />
-            <Footer />
-        </>
+        <ZeninProvider>
+            <link rel="preconnect" href="https://fonts.googleapis.com" />
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+            <link
+                rel="stylesheet"
+                href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+                precedence="default"
+            />
+            <div className="zenin-root">
+                <ZeninHeader />
+                <main className={isHome ? "" : "min-h-screen bg-gray-50 text-gray-900"}>{children}</main>
+                <ZeninFooter />
+                <ZeninModals />
+            </div>
+        </ZeninProvider>
     );
 }
