@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { ALL_CATEGORY, formatVND, SOCIAL_CATEGORY, useCatalog, ZProduct } from "./data";
 import { useZenin } from "./ui";
 import LechLogoMascot from "./LechLogoMascot";
-import SilkWaveCanvas from "@/components/SilkWaveCanvas";
 import LechMascot, { defaultMascotConfig } from "./LechMascot";
 import { useSiteConfig } from "@/hooks/use-site-config";
 
@@ -72,7 +71,14 @@ export default function ZeninHome() {
     const [animatedPrice, setAnimatedPrice] = useState(148000);
     const rootRef = useRef<HTMLDivElement>(null);
     const cursorGlowRef = useRef<HTMLDivElement>(null);
+    const silkVideoRef = useRef<HTMLVideoElement>(null);
     const introTimers = useRef<Array<ReturnType<typeof setTimeout>>>([]);
+
+    useEffect(() => {
+        if (silkVideoRef.current) {
+            silkVideoRef.current.playbackRate = 0.75;
+        }
+    }, []);
 
     const clearIntroTimers = useCallback(() => {
         introTimers.current.forEach(clearTimeout);
@@ -640,16 +646,29 @@ export default function ZeninHome() {
                     </div>
                 </div>
 
-                {/* Beat 4: 60fps WebGL 3D Dark Silk Waves */}
+                {/* Beat 4: 3D Silk Wave Video Background */}
                 <div
-                    className="absolute bottom-0 inset-x-0 w-full h-[46%] pointer-events-none z-0 transition-all duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
+                    className="absolute inset-x-0 bottom-0 h-[52%] z-0 pointer-events-none overflow-hidden [mask-image:linear-gradient(to_bottom,transparent_0%,black_30%,black_100%)] transition-all duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
                     style={{
                         willChange: !detailsRevealed ? "transform, opacity" : "auto",
                         opacity: waveAndMascot ? 1 : 0,
                         transform: waveAndMascot ? "translate3d(0, 0, 0)" : "translate3d(0, 56px, 0)",
                     }}
                 >
-                    <SilkWaveCanvas />
+                    <video
+                        ref={silkVideoRef}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        preload="auto"
+                        src="/silk-wave.mp4"
+                        onLoadedMetadata={(e) => {
+                            e.currentTarget.playbackRate = 0.75;
+                        }}
+                        className="h-full w-full object-cover object-bottom opacity-95"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-b from-[#05070A] via-transparent to-[#05070A]/80 pointer-events-none" />
                 </div>
             </section>
 
