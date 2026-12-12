@@ -7,6 +7,15 @@ export type IntroStage = "logo" | "word" | "fly" | "done";
 export type ZeninCurrency = "VND" | "USD";
 export type ZeninLanguage = "VI" | "EN";
 
+export interface ZeninUser {
+    id: string;
+    phone: string;
+    fullName: string;
+    referralCode?: string;
+    balance?: number;
+    level?: string;
+}
+
 const USD_RATE = 25400;
 
 interface CheckoutState {
@@ -48,6 +57,13 @@ interface ZeninUI {
     language: ZeninLanguage;
     setLanguage: (l: ZeninLanguage) => void;
     formatPrice: (vndAmount: number) => string;
+    // auth modal & member session
+    user: ZeninUser | null;
+    authOpen: boolean;
+    openAuth: () => void;
+    closeAuth: () => void;
+    setAuthUser: (u: ZeninUser | null) => void;
+    logout: () => void;
 }
 
 export interface AppliedCoupon {
@@ -70,6 +86,8 @@ export function ZeninProvider({ children }: { children: ReactNode }) {
     const [coupon, setCoupon] = useState<AppliedCoupon | null>(null);
     const [currency, setCurrencyState] = useState<ZeninCurrency>("VND");
     const [language, setLanguageState] = useState<ZeninLanguage>("VI");
+    const [user, setUser] = useState<ZeninUser | null>(null);
+    const [authOpen, setAuthOpen] = useState(false);
     const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     useEffect(() => {
@@ -78,10 +96,31 @@ export function ZeninProvider({ children }: { children: ReactNode }) {
             if (savedCur === "VND" || savedCur === "USD") setCurrencyState(savedCur);
             const savedLang = localStorage.getItem("lechshop_language");
             if (savedLang === "VI" || savedLang === "EN") setLanguageState(savedLang);
+            const storedUser = localStorage.getItem("affiliateUser");
+            if (storedUser) {
+                setUser(JSON.parse(storedUser));
+            }
         } catch {
             // ignore storage errors
         }
     }, []);
+
+    const setAuthUser = useCallback((u: ZeninUser | null) => {
+        setUser(u);
+        try {
+            if (u) {
+                localStorage.setItem("affiliateUser", JSON.stringify(u));
+            } else {
+                localStorage.removeItem("affiliateUser");
+            }
+        } catch {
+            // ignore
+        }
+    }, []);
+
+    const logout = useCallback(() => {
+        setAuthUser(null);
+    }, [setAuthUser]);
 
     const setCurrency = useCallback((c: ZeninCurrency) => {
         setCurrencyState(c);
@@ -153,6 +192,12 @@ export function ZeninProvider({ children }: { children: ReactNode }) {
         language,
         setLanguage,
         formatPrice,
+        user,
+        authOpen,
+        openAuth: () => setAuthOpen(true),
+        closeAuth: () => setAuthOpen(false),
+        setAuthUser,
+        logout,
     };
 
     return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

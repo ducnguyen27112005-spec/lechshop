@@ -171,36 +171,37 @@ export default function AffiliateDashboardPage() {
 
     if (isCheckingAuth) {
         return (
-            <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#00b4d8]"></div>
+            <div className="min-h-screen bg-[#05070A] flex items-center justify-center">
+                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-cyan-300"></div>
             </div>
         );
     }
 
     if (!isLoggedIn) {
         return (
-            <div className="min-h-screen bg-[#f0f7ff] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-                <div className="max-w-md w-full space-y-8 bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+            <div className="min-h-screen bg-[#05070A] relative overflow-hidden flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 text-white">
+                <div className="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-[520px] h-[260px] rounded-full bg-cyan-400/15 blur-3xl" />
+                <div className="relative max-w-md w-full space-y-7 bg-[#05070A]/90 backdrop-blur-2xl p-8 rounded-3xl shadow-[0_24px_80px_rgba(0,0,0,0.8)] border border-white/12">
                     <div>
-                        <div className="mx-auto h-12 w-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center">
-                            <Lock className="w-6 h-6" />
+                        <div className="mx-auto h-12 w-12 bg-cyan-300/15 border border-cyan-300/35 text-cyan-300 rounded-2xl flex items-center justify-center">
+                            <Lock className="w-5 h-5" />
                         </div>
-                        <h2 className="mt-6 text-center text-2xl font-extrabold text-gray-900">
+                        <h2 className="mt-5 text-center font-serif text-3xl font-normal text-white">
                             Đăng nhập đối tác
                         </h2>
-                        <p className="mt-2 text-center text-sm text-gray-600">
+                        <p className="mt-2 text-center text-xs text-slate-400">
                             Liên hệ Admin để được cấp tài khoản và mật khẩu
                         </p>
                     </div>
-                    <form className="mt-8 space-y-6" onSubmit={handleLogin}>
+                    <form className="mt-6 space-y-5" onSubmit={handleLogin}>
                         {loginError && (
-                            <div className="bg-red-50 text-red-500 p-3 rounded-lg text-sm text-center border border-red-100">
+                            <div className="bg-rose-500/15 text-rose-200 p-3 rounded-xl text-xs text-center border border-rose-400/30">
                                 {loginError}
                             </div>
                         )}
-                        <div className="space-y-4 rounded-md shadow-sm">
+                        <div className="space-y-3.5">
                             <div>
-                                <label htmlFor="phone" className="sr-only">Số điện thoại</label>
+                                <label htmlFor="phone" className="block text-[11px] font-medium text-slate-300 mb-1.5">Số điện thoại</label>
                                 <input
                                     id="phone"
                                     name="phone"
@@ -208,12 +209,12 @@ export default function AffiliateDashboardPage() {
                                     required
                                     value={phone}
                                     onChange={(e) => setPhone(e.target.value)}
-                                    className="appearance-none rounded-lg relative block w-full px-4 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#00b4d8] focus:border-[#00b4d8] focus:z-10 sm:text-sm"
-                                    placeholder="Số điện thoại"
+                                    className="appearance-none rounded-xl relative block w-full px-4 py-3 bg-white/[0.05] border border-white/12 placeholder-slate-500 text-white focus:outline-none focus:border-cyan-300/70 sm:text-sm transition"
+                                    placeholder="Nhập số điện thoại"
                                 />
                             </div>
                             <div>
-                                <label htmlFor="password" className="sr-only">Mật khẩu</label>
+                                <label htmlFor="password" className="block text-[11px] font-medium text-slate-300 mb-1.5">Mật khẩu</label>
                                 <input
                                     id="password"
                                     name="password"
@@ -221,8 +222,8 @@ export default function AffiliateDashboardPage() {
                                     required
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
-                                    className="appearance-none rounded-lg relative block w-full px-4 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#00b4d8] focus:border-[#00b4d8] focus:z-10 sm:text-sm"
-                                    placeholder="Mật khẩu"
+                                    className="appearance-none rounded-xl relative block w-full px-4 py-3 bg-white/[0.05] border border-white/12 placeholder-slate-500 text-white focus:outline-none focus:border-cyan-300/70 sm:text-sm transition"
+                                    placeholder="••••••••"
                                 />
                             </div>
                         </div>
@@ -231,16 +232,16 @@ export default function AffiliateDashboardPage() {
                             <button
                                 type="submit"
                                 disabled={isLoading}
-                                className="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-lg text-white bg-[#00b4d8] hover:bg-[#0096c7] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#00b4d8] disabled:opacity-70 transition-colors"
+                                className="group relative w-full flex justify-center py-3 px-4 rounded-xl text-sm font-semibold text-[#05070A] bg-cyan-300 hover:bg-cyan-200 focus:outline-none disabled:opacity-60 transition cursor-pointer shadow-[0_0_25px_rgba(103,232,249,0.25)]"
                             >
                                 {isLoading ? "Đang đăng nhập..." : "Đăng nhập"}
                             </button>
                         </div>
-                        
+
                         <div className="text-center mt-4">
-                            <p className="text-sm text-gray-500">
+                            <p className="text-xs text-slate-400">
                                 Chưa có tài khoản?{" "}
-                                <a href={config.social.zalo} target="_blank" rel="noopener noreferrer" className="font-medium text-[#00b4d8] hover:underline">
+                                <a href={config.social.zalo} target="_blank" rel="noopener noreferrer" className="font-medium text-cyan-300 hover:underline">
                                     Nhắn Zalo Admin
                                 </a>
                             </p>

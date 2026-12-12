@@ -1,9 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useCart } from "@/contexts/CartContext";
 import { useSiteConfig } from "@/hooks/use-site-config";
 import { ALL_CATEGORY, useCatalog } from "./data";
 import { useZenin } from "./ui";
@@ -12,48 +11,79 @@ import LechLogoMascot from "./LechLogoMascot";
 export function ZeninHeader() {
     const pathname = usePathname();
     const isHome = pathname === "/";
-    const { totalItems } = useCart();
+    const config = useSiteConfig();
     const {
-        openCart,
         openLookup,
         introStage,
         currency,
         setCurrency,
         language,
         setLanguage,
+        formatPrice,
+        user,
+        openAuth,
+        logout,
         showToast,
     } = useZenin();
     const [menuOpen, setMenuOpen] = useState(false);
+    const [openDropdown, setOpenDropdown] = useState<"currency" | "language" | "account" | null>(null);
+    const rightRef = useRef<HTMLDivElement>(null);
 
     const anchor = (hash: string) => (isHome ? hash : `/${hash}`);
     const navVisible = !isHome || introStage === "fly" || introStage === "done";
     const logoVisible = !isHome || introStage === "done";
     const isEn = language === "EN";
 
-    const toggleCurrency = () => {
-        const next = currency === "VND" ? "USD" : "VND";
+    useEffect(() => {
+        const handleOutside = (e: MouseEvent) => {
+            if (rightRef.current && !rightRef.current.contains(e.target as Node)) {
+                setOpenDropdown(null);
+            }
+        };
+        const handleEsc = (e: KeyboardEvent) => {
+            if (e.key === "Escape") setOpenDropdown(null);
+        };
+        document.addEventListener("mousedown", handleOutside);
+        document.addEventListener("keydown", handleEsc);
+        return () => {
+            document.removeEventListener("mousedown", handleOutside);
+            document.removeEventListener("keydown", handleEsc);
+        };
+    }, []);
+
+    const selectCurrency = (next: "VND" | "USD") => {
         setCurrency(next);
+        setOpenDropdown(null);
         showToast(
             next === "USD"
                 ? isEn
-                    ? "Switched display currency to USD ($)"
-                    : "Đã chuyển hiển thị giá sang USD ($)"
+                    ? "Currency set to USD ($)"
+                    : "Đã chuyển tiền tệ sang USD ($)"
                 : isEn
-                  ? "Switched display currency to VND (₫)"
-                  : "Đã chuyển hiển thị giá sang VND (₫)"
+                  ? "Currency set to VND (₫)"
+                  : "Đã chuyển tiền tệ sang VND (₫)"
         );
     };
 
-    const toggleLanguage = () => {
-        const next = language === "VI" ? "EN" : "VI";
+    const selectLanguage = (next: "VI" | "EN") => {
         setLanguage(next);
+        setOpenDropdown(null);
         showToast(next === "EN" ? "Language switched to English" : "Đã chuyển ngôn ngữ sang Tiếng Việt");
     };
+
+    const initials = user?.fullName
+        ? user.fullName
+              .trim()
+              .split(/\s+/)
+              .slice(-2)
+              .map((w) => w[0]?.toUpperCase())
+              .join("")
+        : "LS";
 
     return (
         <header
             className={`relative z-40 w-full text-white ${
-                isHome ? "bg-transparent" : "bg-[#05070A]/95 backdrop-blur-md border-b border-white/[0.12]"
+                isHome ? "bg-transparent" : "bg-[#05070A]/95 backdrop-blur-md border-b border-white/12"
             }`}
         >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between gap-2 lg:grid lg:grid-cols-[1fr_auto_1fr]">
@@ -106,87 +136,257 @@ export function ZeninHeader() {
                     <span className="font-sans font-bold text-base sm:text-lg tracking-[0.14em] text-white">LECHSHOP</span>
                 </Link>
 
-                {/* Right pill cluster: Currency + Language + Login + Cart */}
+                {/* Right pill cluster: Currency + Language + Login / Account Avatar (NO Cart) */}
                 <div
-                    className={`justify-self-end flex items-center gap-2 sm:gap-2.5 whitespace-nowrap transition-all duration-[800ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    ref={rightRef}
+                    className={`relative justify-self-end flex items-center gap-2 sm:gap-2.5 whitespace-nowrap transition-all duration-[800ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
                         navVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2 pointer-events-none"
                     }`}
                 >
-                    {/* Currency Pill */}
-                    <button
-                        type="button"
-                        onClick={toggleCurrency}
-                        title={isEn ? "Switch currency" : "Đổi đơn vị tiền tệ"}
-                        className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/12 text-[12px] font-medium text-slate-200 whitespace-nowrap transition cursor-pointer"
-                    >
-                        <span className="text-[13px] leading-none">{currency === "VND" ? "🇻🇳" : "🇺🇸"}</span>
-                        <span className="font-mono tracking-tight">
-                            {currency === "VND" ? "VND (₫)" : "USD ($)"}
-                        </span>
-                    </button>
+                    {/* Currency Dropdown */}
+                    <div className="relative hidden sm:block">
+                        <button
+                            type="button"
+                            onClick={() => setOpenDropdown((v) => (v === "currency" ? null : "currency"))}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/12 text-[12px] font-medium text-slate-200 whitespace-nowrap transition cursor-pointer backdrop-blur-md"
+                        >
+                            <span className="text-[13px] leading-none">{currency === "VND" ? "🇻🇳" : "🇺🇸"}</span>
+                            <span className="font-mono tracking-tight">{currency === "VND" ? "VND (₫)" : "USD ($)"}</span>
+                            <svg className="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        {openDropdown === "currency" && (
+                            <div className="absolute right-0 mt-2 w-48 rounded-2xl bg-[#05070A]/92 backdrop-blur-xl border border-white/12 shadow-[0_20px_50px_rgba(0,0,0,0.8)] p-1.5 z-50">
+                                {[
+                                    { code: "VND" as const, flag: "🇻🇳", label: "VND (₫)", sub: "Việt Nam Đồng" },
+                                    { code: "USD" as const, flag: "🇺🇸", label: "USD ($)", sub: "US Dollar" },
+                                ].map((item) => (
+                                    <button
+                                        key={item.code}
+                                        type="button"
+                                        onClick={() => selectCurrency(item.code)}
+                                        className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-left text-xs transition cursor-pointer ${
+                                            currency === item.code
+                                                ? "bg-white/[0.1] text-cyan-300 border border-white/12"
+                                                : "text-slate-300 hover:bg-white/[0.06] hover:text-white"
+                                        }`}
+                                    >
+                                        <span className="flex items-center gap-2">
+                                            <span>{item.flag}</span>
+                                            <span className="font-mono font-semibold">{item.label}</span>
+                                        </span>
+                                        <span className="text-[10px] text-slate-400">{item.sub}</span>
+                                    </button>
+                                ))}
+                            </div>
+                        )}
+                    </div>
 
-                    {/* Language Pill */}
-                    <button
-                        type="button"
-                        onClick={toggleLanguage}
-                        title={isEn ? "Switch language" : "Đổi ngôn ngữ"}
-                        className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/12 text-[12px] font-medium text-slate-200 whitespace-nowrap transition cursor-pointer"
-                    >
-                        <span className="text-[13px] leading-none">{language === "VI" ? "🇻🇳" : "🇬🇧"}</span>
-                        <span className="font-mono tracking-tight">{language}</span>
-                    </button>
+                    {/* Language Dropdown */}
+                    <div className="relative hidden md:block">
+                        <button
+                            type="button"
+                            onClick={() => setOpenDropdown((v) => (v === "language" ? null : "language"))}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/12 text-[12px] font-medium text-slate-200 whitespace-nowrap transition cursor-pointer backdrop-blur-md"
+                        >
+                            <span className="text-[13px] leading-none">{language === "VI" ? "🇻🇳" : "🇬🇧"}</span>
+                            <span className="font-mono tracking-tight">{language}</span>
+                            <svg className="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        {openDropdown === "language" && (
+                            <div className="absolute right-0 mt-2 w-44 rounded-2xl bg-[#05070A]/92 backdrop-blur-xl border border-white/12 shadow-[0_20px_50px_rgba(0,0,0,0.8)] p-1.5 z-50">
+                                {[
+                                    { code: "VI" as const, flag: "🇻🇳", label: "Tiếng Việt (VI)" },
+                                    { code: "EN" as const, flag: "🇬🇧", label: "English (EN)" },
+                                ].map((item) => (
+                                    <button
+                                        key={item.code}
+                                        type="button"
+                                        onClick={() => selectLanguage(item.code)}
+                                        className={`w-full flex items-center gap-2 px-3 py-2 rounded-xl text-left text-xs transition cursor-pointer ${
+                                            language === item.code
+                                                ? "bg-white/[0.1] text-cyan-300 border border-white/12"
+                                                : "text-slate-300 hover:bg-white/[0.06] hover:text-white"
+                                        }`}
+                                    >
+                                        <span>{item.flag}</span>
+                                        <span className="font-medium">{item.label}</span>
+                                    </button>
+                                ))}
+                            </div>
+                        )}
+                    </div>
 
-                    {/* Login Pill */}
-                    <Link
-                        href="/gioi-thieu-ban-be"
-                        className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-[#05070A] hover:bg-cyan-200 border border-white/20 text-[12px] font-semibold whitespace-nowrap transition shadow-[0_0_20px_rgba(255,255,255,0.12)]"
-                    >
-                        <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.25a7.5 7.5 0 0115 0" />
-                        </svg>
-                        <span>{isEn ? "Sign in" : "Đăng nhập"}</span>
-                    </Link>
+                    {/* Login Pill OR Account Avatar + Popover */}
+                    {!user ? (
+                        <button
+                            type="button"
+                            onClick={openAuth}
+                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.08] hover:bg-white/[0.15] border border-white/12 text-[12px] font-semibold text-white whitespace-nowrap transition cursor-pointer backdrop-blur-md"
+                        >
+                            <svg className="w-3.5 h-3.5 text-cyan-300" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.25a7.5 7.5 0 0115 0" />
+                            </svg>
+                            <span>{isEn ? "Sign in" : "Đăng nhập"}</span>
+                        </button>
+                    ) : (
+                        <div className="relative">
+                            <button
+                                type="button"
+                                onClick={() => setOpenDropdown((v) => (v === "account" ? null : "account"))}
+                                className="inline-flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-white/[0.08] hover:bg-white/[0.14] border border-white/12 text-[12px] font-medium text-white whitespace-nowrap transition cursor-pointer backdrop-blur-md"
+                            >
+                                <span className="w-6 h-6 rounded-full bg-cyan-300/20 border border-cyan-300/50 text-cyan-200 font-mono text-[10px] font-bold flex items-center justify-center">
+                                    {initials}
+                                </span>
+                                <span className="hidden sm:inline max-w-[110px] truncate">{user.fullName}</span>
+                                <svg className="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
 
-                    {/* Cart Pill */}
-                    <button
-                        onClick={openCart}
-                        className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-white/[0.08] hover:bg-white/[0.15] border border-white/12 text-[12px] font-semibold text-white whitespace-nowrap transition cursor-pointer"
-                    >
-                        <span>{isEn ? "Cart" : "Giỏ hàng"}</span>
-                        <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-cyan-300 text-void-950 font-mono text-[11px] font-bold">
-                            {totalItems}
-                        </span>
-                    </button>
+                            {openDropdown === "account" && (
+                                <div className="absolute right-0 mt-2.5 w-72 rounded-2xl bg-[#05070A]/95 backdrop-blur-2xl border border-white/12 shadow-[0_24px_70px_rgba(0,0,0,0.85)] p-4 z-50 text-white">
+                                    {/* Account Info Header */}
+                                    <div className="flex items-center gap-3 pb-3.5 border-b border-white/10">
+                                        <div className="w-10 h-10 rounded-full bg-cyan-300/15 border border-cyan-300/40 text-cyan-200 font-mono text-xs font-bold flex items-center justify-center shrink-0">
+                                            {initials}
+                                        </div>
+                                        <div className="min-w-0 flex-1">
+                                            <div className="flex items-center gap-1.5">
+                                                <span className="text-sm font-semibold text-white truncate">{user.fullName}</span>
+                                                <span className="px-1.5 py-0.5 rounded-full bg-cyan-300/15 border border-cyan-300/30 font-mono text-[9px] font-semibold text-cyan-300 shrink-0">
+                                                    VIP
+                                                </span>
+                                            </div>
+                                            <div className="text-[11px] text-slate-400 font-mono truncate">{user.phone}</div>
+                                        </div>
+                                    </div>
+
+                                    {/* Balance & Level */}
+                                    <div className="grid grid-cols-2 gap-2 my-3">
+                                        <div className="rounded-xl bg-white/[0.04] border border-white/10 px-3 py-2">
+                                            <div className="text-[9px] font-mono uppercase tracking-wider text-slate-400">
+                                                {isEn ? "BALANCE" : "SỐ DƯ"}
+                                            </div>
+                                            <div className="font-mono text-sm font-bold text-cyan-300 mt-0.5">
+                                                {formatPrice(user.balance || 0)}
+                                            </div>
+                                        </div>
+                                        <div className="rounded-xl bg-white/[0.04] border border-white/10 px-3 py-2">
+                                            <div className="text-[9px] font-mono uppercase tracking-wider text-slate-400">
+                                                {isEn ? "LEVEL" : "CẤP ĐỘ"}
+                                            </div>
+                                            <div className="font-mono text-sm font-bold text-emerald-300 mt-0.5">
+                                                {user.level || "Partner"}
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {/* 6-Button Grid */}
+                                    <div className="grid grid-cols-2 gap-1.5 text-xs">
+                                        <Link
+                                            href="/gioi-thieu-ban-be"
+                                            onClick={() => setOpenDropdown(null)}
+                                            className="px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 text-slate-200 transition text-left"
+                                        >
+                                            {isEn ? "Profile" : "Trang cá nhân"}
+                                        </Link>
+                                        <Link
+                                            href="/gioi-thieu-ban-be"
+                                            onClick={() => setOpenDropdown(null)}
+                                            className="px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 text-slate-200 transition text-left"
+                                        >
+                                            {isEn ? "Settings" : "Cài đặt"}
+                                        </Link>
+                                        <a
+                                            href={config.social?.zalo || "/lien-he"}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            onClick={() => setOpenDropdown(null)}
+                                            className="px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 text-slate-200 transition text-left"
+                                        >
+                                            {isEn ? "Top up" : "Nạp tiền"}
+                                        </a>
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                setOpenDropdown(null);
+                                                openLookup();
+                                            }}
+                                            className="px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 text-slate-200 transition text-left cursor-pointer"
+                                        >
+                                            {isEn ? "History" : "Nhật ký"}
+                                        </button>
+                                        <Link
+                                            href="/gioi-thieu-ban-be"
+                                            onClick={() => setOpenDropdown(null)}
+                                            className="px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 text-cyan-300 transition text-left"
+                                        >
+                                            {isEn ? "Affiliate" : "Kiếm tiền Affiliate"}
+                                        </Link>
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                setOpenDropdown(null);
+                                                logout();
+                                                showToast(isEn ? "Signed out." : "Đã đăng xuất.");
+                                            }}
+                                            className="px-3 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-400/25 text-rose-200 transition text-left cursor-pointer"
+                                        >
+                                            {isEn ? "Sign out" : "Đăng xuất"}
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+                    )}
                 </div>
             </div>
 
             {/* Mobile & Tablet menu panel */}
             {menuOpen && (
-                <div className="lg:hidden absolute left-4 right-4 top-[76px] zenin-glass border border-white/12 rounded-2xl p-3 z-50 shadow-2xl">
+                <div className="lg:hidden absolute left-4 right-4 top-[76px] bg-[#05070A]/95 backdrop-blur-2xl border border-white/12 rounded-2xl p-3 z-50 shadow-2xl">
                     <div className="flex flex-wrap items-center gap-2 px-2 pb-3 mb-2 border-b border-white/10">
                         <button
                             type="button"
-                            onClick={toggleCurrency}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.08] border border-white/12 text-xs font-medium text-slate-200"
+                            onClick={() => selectCurrency(currency === "VND" ? "USD" : "VND")}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.06] border border-white/12 text-xs font-medium text-slate-200"
                         >
                             <span>{currency === "VND" ? "🇻🇳" : "🇺🇸"}</span>
                             <span className="font-mono">{currency === "VND" ? "VND (₫)" : "USD ($)"}</span>
                         </button>
                         <button
                             type="button"
-                            onClick={toggleLanguage}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.08] border border-white/12 text-xs font-medium text-slate-200"
+                            onClick={() => selectLanguage(language === "VI" ? "EN" : "VI")}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.06] border border-white/12 text-xs font-medium text-slate-200"
                         >
                             <span>{language === "VI" ? "🇻🇳" : "🇬🇧"}</span>
                             <span className="font-mono">{language}</span>
                         </button>
-                        <Link
-                            href="/gioi-thieu-ban-be"
-                            onClick={() => setMenuOpen(false)}
-                            className="ml-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-[#05070A] text-xs font-semibold"
-                        >
-                            {isEn ? "Sign in" : "Đăng nhập"}
-                        </Link>
+                        {!user ? (
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setMenuOpen(false);
+                                    openAuth();
+                                }}
+                                className="ml-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.1] border border-white/12 text-white text-xs font-semibold"
+                            >
+                                {isEn ? "Sign in" : "Đăng nhập"}
+                            </button>
+                        ) : (
+                            <Link
+                                href="/gioi-thieu-ban-be"
+                                onClick={() => setMenuOpen(false)}
+                                className="ml-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cyan-300/15 border border-cyan-300/35 text-cyan-200 text-xs font-semibold"
+                            >
+                                {user.fullName}
+                            </Link>
+                        )}
                     </div>
                     {[
                         { label: isEn ? "Home" : "Trang chủ", href: "/" },

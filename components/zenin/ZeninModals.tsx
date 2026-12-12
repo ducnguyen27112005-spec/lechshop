@@ -7,6 +7,7 @@ import { createCustomerRequest } from "@/lib/strapi";
 import { useSiteConfig } from "@/hooks/use-site-config";
 import { AppliedCoupon, useZenin } from "./ui";
 import { formatVND, loadProductDetail, ProductDetail, ZPlan } from "./data";
+import ZeninAuthModal from "./ZeninAuthModal";
 
 /* -------------------------------------------------------------------------- */
 /*  Helpers                                                                   */
@@ -942,8 +943,19 @@ function LookupModal() {
 /* -------------------------------------------------------------------------- */
 
 export default function ZeninModals() {
-    const { toast, closeProduct, closeCart, closeCheckout, closeLookup, productSlug, cartOpen, checkout, lookupOpen } =
-        useZenin();
+    const {
+        toast,
+        closeProduct,
+        closeCart,
+        closeCheckout,
+        closeLookup,
+        closeAuth,
+        productSlug,
+        cartOpen,
+        checkout,
+        lookupOpen,
+        authOpen,
+    } = useZenin();
 
     useEffect(() => {
         const onKey = (e: KeyboardEvent) => {
@@ -952,20 +964,21 @@ export default function ZeninModals() {
                 closeCart();
                 closeCheckout();
                 closeLookup();
+                closeAuth();
             }
         };
         document.addEventListener("keydown", onKey);
         return () => document.removeEventListener("keydown", onKey);
-    }, [closeProduct, closeCart, closeCheckout, closeLookup]);
+    }, [closeProduct, closeCart, closeCheckout, closeLookup, closeAuth]);
 
     // lock body scroll when any overlay is open
     useEffect(() => {
-        const anyOpen = !!productSlug || cartOpen || !!checkout || lookupOpen;
+        const anyOpen = !!productSlug || cartOpen || !!checkout || lookupOpen || authOpen;
         document.body.style.overflow = anyOpen ? "hidden" : "";
         return () => {
             document.body.style.overflow = "";
         };
-    }, [productSlug, cartOpen, checkout, lookupOpen]);
+    }, [productSlug, cartOpen, checkout, lookupOpen, authOpen]);
 
     return (
         <>
@@ -973,6 +986,7 @@ export default function ZeninModals() {
             <CartDrawer />
             <CheckoutModal />
             <LookupModal />
+            <ZeninAuthModal />
             <div className="fixed top-6 left-1/2 -translate-x-1/2 z-[110] pointer-events-none">
                 {toast && (
                     <div className="px-5 py-2.5 rounded-full bg-void-800/95 border border-cyan-300/45 text-xs sm:text-sm text-white shadow-2xl backdrop-blur-xl flex items-center gap-2">
