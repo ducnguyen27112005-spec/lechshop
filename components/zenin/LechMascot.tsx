@@ -232,7 +232,7 @@ function drawProductIconCard(
     zNorm: number,
     isHovered: boolean
 ) {
-    const cardSize = prod.compact ? size * 0.72 : size;
+    const cardSize = prod.compact ? size * 0.74 : size;
     const half = cardSize / 2;
     const radius = cardSize * 0.26;
 
@@ -241,19 +241,19 @@ function drawProductIconCard(
     const hoverScale = isHovered ? 1.14 : 1.0;
     ctx.scale(hoverScale, hoverScale);
 
-    const alpha = zNorm < 0 ? 0.55 + (zNorm + 1) * 0.35 : 1.0;
+    const alpha = zNorm < 0 ? 0.58 + (zNorm + 1) * 0.34 : 1.0;
     ctx.globalAlpha = alpha;
 
     ctx.shadowColor = isHovered ? "#67E8F9" : prod.glow;
     ctx.shadowBlur = isHovered ? 20 : zNorm >= 0 ? 12 : 5;
     ctx.shadowOffsetY = zNorm >= 0 ? 4 : 1;
 
-    // Dark luxury glassmorphism card
+    // Dark luxury glassmorphism card attached to ring
     ctx.beginPath();
     ctx.roundRect(-half, -half, cardSize, cardSize, radius);
     const bgGrad = ctx.createLinearGradient(-half, -half, half, half);
-    bgGrad.addColorStop(0, "rgba(22, 30, 46, 0.92)");
-    bgGrad.addColorStop(1, "rgba(7, 11, 18, 0.94)");
+    bgGrad.addColorStop(0, "rgba(22, 30, 46, 0.94)");
+    bgGrad.addColorStop(1, "rgba(7, 11, 18, 0.96)");
     ctx.fillStyle = bgGrad;
     ctx.fill();
 
@@ -274,33 +274,37 @@ function drawProductIconCard(
     ctx.fillStyle = sheen;
     ctx.fillRect(-half, -half, cardSize, cardSize * 0.45);
 
-    const iconY = prod.compact ? 0 : -cardSize * 0.1;
-    const s = cardSize * 0.25;
+    const iconY = prod.compact ? 0 : -cardSize * 0.11;
+    const s = cardSize * 0.24;
     ctx.save();
     ctx.translate(0, iconY);
 
     if (prod.id === "chatgpt") {
-        ctx.strokeStyle = "#67E8F9";
-        ctx.lineWidth = Math.max(1.5, cardSize * 0.048);
+        ctx.fillStyle = "rgba(16, 185, 129, 0.16)";
+        ctx.beginPath();
+        ctx.roundRect(-s * 1.15, -s * 1.15, s * 2.3, s * 2.3, s * 0.55);
+        ctx.fill();
+        ctx.strokeStyle = "#6EE7B7";
+        ctx.lineWidth = Math.max(1.4, cardSize * 0.045);
         for (let i = 0; i < 6; i++) {
             ctx.save();
             ctx.rotate((i * Math.PI) / 3);
             ctx.beginPath();
-            ctx.arc(s * 0.4, 0, s * 0.42, -Math.PI * 0.3, Math.PI * 0.75);
+            ctx.arc(s * 0.38, 0, s * 0.4, -Math.PI * 0.3, Math.PI * 0.75);
             ctx.stroke();
             ctx.restore();
         }
         ctx.fillStyle = "#FFFFFF";
         ctx.beginPath();
-        ctx.arc(0, 0, s * 0.2, 0, Math.PI * 2);
+        ctx.arc(0, 0, s * 0.18, 0, Math.PI * 2);
         ctx.fill();
     } else if (prod.id === "spotify") {
         ctx.fillStyle = "#22C55E";
         ctx.beginPath();
-        ctx.arc(0, 0, s * 0.95, 0, Math.PI * 2);
+        ctx.arc(0, 0, s * 0.98, 0, Math.PI * 2);
         ctx.fill();
         ctx.strokeStyle = "#05070A";
-        ctx.lineWidth = Math.max(1.6, cardSize * 0.055);
+        ctx.lineWidth = Math.max(1.5, cardSize * 0.055);
         ctx.lineCap = "round";
         [-0.28, 0.05, 0.38].forEach((offset, i) => {
             ctx.beginPath();
@@ -309,7 +313,7 @@ function drawProductIconCard(
         });
     } else if (prod.id === "claude") {
         ctx.strokeStyle = "#FB923C";
-        ctx.lineWidth = Math.max(1.6, cardSize * 0.06);
+        ctx.lineWidth = Math.max(1.5, cardSize * 0.06);
         ctx.lineCap = "round";
         for (let i = 0; i < 8; i++) {
             const ang = (i * Math.PI) / 4;
@@ -321,46 +325,54 @@ function drawProductIconCard(
     } else if (prod.id === "youtube") {
         ctx.fillStyle = "#EF4444";
         ctx.beginPath();
-        ctx.roundRect(-s * 1.1, -s * 0.75, s * 2.2, s * 1.5, s * 0.38);
+        ctx.roundRect(-s * 1.12, -s * 0.76, s * 2.24, s * 1.52, s * 0.4);
         ctx.fill();
         ctx.fillStyle = "#FFFFFF";
         ctx.beginPath();
-        ctx.moveTo(-s * 0.28, -s * 0.38);
-        ctx.lineTo(s * 0.48, 0);
-        ctx.lineTo(-s * 0.28, s * 0.38);
+        ctx.moveTo(-s * 0.26, -s * 0.38);
+        ctx.lineTo(s * 0.5, 0);
+        ctx.lineTo(-s * 0.26, s * 0.38);
         ctx.closePath();
         ctx.fill();
     } else if (prod.id === "capcut") {
-        ctx.strokeStyle = "#FFFFFF";
-        ctx.lineWidth = Math.max(1.8, cardSize * 0.07);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.beginPath();
+        ctx.roundRect(-s * 1.1, -s * 1.1, s * 2.2, s * 2.2, s * 0.52);
+        ctx.fill();
+        ctx.strokeStyle = "#05070A";
+        ctx.lineWidth = Math.max(1.7, cardSize * 0.065);
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
         ctx.beginPath();
-        ctx.moveTo(-s * 0.78, -s * 0.52);
-        ctx.lineTo(s * 0.78, s * 0.52);
-        ctx.moveTo(-s * 0.78, s * 0.52);
-        ctx.lineTo(s * 0.78, -s * 0.52);
+        ctx.moveTo(-s * 0.62, -s * 0.44);
+        ctx.lineTo(s * 0.62, s * 0.44);
+        ctx.moveTo(-s * 0.62, s * 0.44);
+        ctx.lineTo(s * 0.62, -s * 0.44);
         ctx.stroke();
     } else if (prod.id === "netflix") {
-        ctx.fillStyle = "#E50914";
-        const nw = s * 0.38;
-        const nh = s * 1.05;
-        ctx.fillRect(-s * 0.72, -nh, nw, nh * 2);
-        ctx.fillRect(s * 0.34, -nh, nw, nh * 2);
-        ctx.fillStyle = "#FF2A36";
+        ctx.fillStyle = "#05070A";
         ctx.beginPath();
-        ctx.moveTo(-s * 0.72, -nh);
-        ctx.lineTo(-s * 0.34, -nh);
-        ctx.lineTo(s * 0.72, nh);
-        ctx.lineTo(s * 0.34, nh);
+        ctx.roundRect(-s * 1.1, -s * 1.1, s * 2.2, s * 2.2, s * 0.5);
+        ctx.fill();
+        ctx.fillStyle = "#B91C1C";
+        const nw = s * 0.34;
+        const nh = s * 0.88;
+        ctx.fillRect(-s * 0.62, -nh, nw, nh * 2);
+        ctx.fillRect(s * 0.28, -nh, nw, nh * 2);
+        ctx.fillStyle = "#EF4444";
+        ctx.beginPath();
+        ctx.moveTo(-s * 0.62, -nh);
+        ctx.lineTo(-s * 0.28, -nh);
+        ctx.lineTo(s * 0.62, nh);
+        ctx.lineTo(s * 0.28, nh);
         ctx.closePath();
         ctx.fill();
     }
     ctx.restore();
 
-    if (!prod.compact && cardSize > 34) {
+    if (!prod.compact && cardSize > 30) {
         ctx.fillStyle = "#E2E8F0";
-        ctx.font = `600 ${Math.max(8, Math.round(cardSize * 0.16))}px "Plus Jakarta Sans", sans-serif`;
+        ctx.font = `600 ${Math.max(8, Math.round(cardSize * 0.165))}px "Plus Jakarta Sans", sans-serif`;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText(prod.shortLabel, 0, half * 0.66);
@@ -369,20 +381,20 @@ function drawProductIconCard(
     ctx.restore();
 
     // Small pill badge on top edge (e.g. 4.9★, Sẵn hàng, 1 Đổi 1)
-    if (prod.badge && cardSize > 36) {
-        const bw = Math.max(30, prod.badge.length * 5.6 + 10);
-        const bh = 14;
+    if (prod.badge && cardSize > 32) {
+        const bw = Math.max(28, prod.badge.length * 5.2 + 9);
+        const bh = 13;
         ctx.save();
         ctx.translate(half * 0.45, -half);
-        ctx.fillStyle = "rgba(15, 23, 42, 0.95)";
+        ctx.fillStyle = "rgba(9, 17, 29, 0.96)";
         ctx.strokeStyle = prod.badge.includes("★") ? "rgba(251, 191, 36, 0.55)" : "rgba(103, 232, 249, 0.45)";
         ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.roundRect(-bw / 2, -bh / 2, bw, bh, 7);
+        ctx.roundRect(-bw / 2, -bh / 2, bw, bh, 6.5);
         ctx.fill();
         ctx.stroke();
         ctx.fillStyle = prod.badge.includes("★") ? "#FCD34D" : "#E2E8F0";
-        ctx.font = '700 8px "JetBrains Mono", monospace';
+        ctx.font = '700 7.5px "JetBrains Mono", monospace';
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText(prod.badge, 0, 0.5);
@@ -644,12 +656,21 @@ export default function LechMascot({
             ctx.shadowBlur = isFront ? 14 : 6;
             ctx.stroke();
 
-            // Second outer subtle cyan ring
+            // Second outer thin cyan ring
             ctx.beginPath();
-            ctx.ellipse(0, 0, rx * 1.07, ry * 1.14, 0, isFront ? 0 : Math.PI, isFront ? Math.PI : Math.PI * 2);
+            ctx.ellipse(0, 0, rx * 1.06, ry * 1.12, 0, isFront ? 0 : Math.PI, isFront ? Math.PI : Math.PI * 2);
             ctx.lineWidth = 1;
-            ctx.globalAlpha = isFront ? 0.28 : 0.12;
+            ctx.globalAlpha = isFront ? 0.3 : 0.14;
             ctx.stroke();
+
+            // Subtle dotted outer cyan track
+            ctx.setLineDash([2, 7]);
+            ctx.beginPath();
+            ctx.ellipse(0, 0, rx * 1.12, ry * 1.18, 0, isFront ? 0 : Math.PI, isFront ? Math.PI : Math.PI * 2);
+            ctx.lineWidth = 1;
+            ctx.globalAlpha = isFront ? 0.34 : 0.16;
+            ctx.stroke();
+            ctx.setLineDash([]);
             ctx.restore();
         };
 
@@ -829,8 +850,8 @@ export default function LechMascot({
             }
             if (blinkAmount > 0) blinkAmount = Math.max(0, blinkAmount - dt * 8.5);
 
-            const hoverSlow = hoveredProdId ? 0.35 : 1.0;
-            orbitAngle += dt * 0.62 * oSpd * hoverSlow;
+            const hoverSlow = hoveredProdId ? 0.3 : 1.0;
+            orbitAngle += dt * 0.48 * oSpd * hoverSlow;
 
             for (let i = particles.length - 1; i >= 0; i--) {
                 const p = particles[i];
@@ -850,13 +871,13 @@ export default function LechMascot({
             const cx = W / 2;
             const cy = H * 0.54 + levitateY + happyHop;
 
-            const orbitCy = cy + R * 0.06;
-            const orbitRx = Math.min(W * 0.44, R * 2.85);
-            const orbitRy = R * 0.72;
+            const orbitCy = cy + R * 0.22;
+            const orbitRx = Math.min(W * 0.43, R * 2.75);
+            const orbitRy = R * 0.62;
             const tiltRad = (tDeg * Math.PI) / 180 + look.x * 0.05;
             const cosT = Math.cos(tiltRad);
             const sinT = Math.sin(tiltRad);
-            const baseCardSize = R * 0.48;
+            const baseCardSize = R * 0.50;
 
             iconHitboxes = [];
             const allItems = orbitOn && cardsOn
@@ -870,7 +891,7 @@ export default function LechMascot({
                           x: cx + ox * cosT - oy * sinT,
                           y: orbitCy + ox * sinT + oy * cosT,
                           z: oz,
-                          size: baseCardSize * (0.74 + ((oz + 1) / 2) * 0.42),
+                          size: baseCardSize * (0.76 + ((oz + 1) / 2) * 0.30),
                       };
                   })
                 : [];

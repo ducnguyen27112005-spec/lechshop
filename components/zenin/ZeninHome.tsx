@@ -387,123 +387,12 @@ export default function ZeninHome() {
                                     theme={mascot.theme}
                                     expression={mascot.expression}
                                     showOrbit={mascot.showOrbit ?? true}
-                                    renderOrbitCards={false}
-                                    tiltDeg={-8}
+                                    renderOrbitCards={true}
+                                    tiltDeg={-6}
                                     orbitSpeed={mascot.orbitSpeed ?? 1.0}
                                     lookUpWoa={true}
                                     onOrbitProductClick={(orb) => openItem(findProduct(orb.match))}
                                 />
-
-                                {/* 6 Crisp HTML Glassmorphism Orbit Cards */}
-                                {/* 1. Claude (far left compact) */}
-                                <button
-                                    type="button"
-                                    onClick={() => openItem(findProduct(/claude/i))}
-                                    aria-label="Claude AI Pro"
-                                    style={{ animationDelay: "0.4s" }}
-                                    className="hero-card-float hidden sm:flex absolute left-[2%] top-[44%] w-11 h-11 rounded-xl bg-[#0B121D]/90 backdrop-blur-xl border border-white/12 hover:border-cyan-300/60 hover:scale-110 transition-all items-center justify-center shadow-[0_12px_30px_rgba(0,0,0,0.65)] cursor-pointer z-20"
-                                >
-                                    <svg className="w-5 h-5 text-orange-400" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" viewBox="0 0 24 24">
-                                        <path d="M12 3v18M3 12h18M5.64 5.64l12.72 12.72M18.36 5.64L5.64 18.36" />
-                                    </svg>
-                                </button>
-
-                                {/* 2. Netflix (upper left) */}
-                                <button
-                                    type="button"
-                                    onClick={() => openItem(findProduct(/netflix/i))}
-                                    style={{ animationDelay: "0s" }}
-                                    className="hero-card-float absolute left-[4%] sm:left-[11%] top-[6%] sm:top-[8%] cursor-pointer z-20 group"
-                                >
-                                    <div className="relative -rotate-[6deg] w-[76px] sm:w-[92px] rounded-2xl bg-[#0B121D]/90 backdrop-blur-xl border border-white/12 group-hover:border-cyan-300/60 group-hover:scale-105 transition-all px-2.5 py-2.5 flex flex-col items-center gap-1.5 shadow-[0_16px_38px_rgba(0,0,0,0.75)]">
-                                        <span className="absolute -top-2 right-1.5 px-1.5 py-0.5 rounded-full bg-[#09111D] border border-amber-400/45 font-mono text-[9px] font-bold text-amber-300">
-                                            4.9★
-                                        </span>
-                                        <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-black/80 flex items-center justify-center">
-                                            <svg className="w-5 h-5" viewBox="0 0 24 24">
-                                                <path fill="#B91C1C" d="M6 3h3.2v18H6zM14.8 3H18v18h-3.2z" />
-                                                <path fill="#EF4444" d="M6 3h3.2l8.8 18h-3.2z" />
-                                            </svg>
-                                        </div>
-                                        <span className="text-[11px] font-semibold text-slate-200 leading-none">Netflix</span>
-                                    </div>
-                                </button>
-
-                                {/* 3. YouTube Premium (lower left) */}
-                                <button
-                                    type="button"
-                                    onClick={() => openItem(findProduct(/youtube/i))}
-                                    style={{ animationDelay: "1.1s" }}
-                                    className="hero-card-float absolute left-[2%] sm:left-[7%] bottom-[4%] sm:bottom-[5%] cursor-pointer z-20 group"
-                                >
-                                    <div className="relative -rotate-[4deg] w-[84px] sm:w-[100px] rounded-2xl bg-[#0B121D]/90 backdrop-blur-xl border border-white/12 group-hover:border-cyan-300/60 group-hover:scale-105 transition-all px-2.5 py-2.5 flex flex-col items-center gap-1 shadow-[0_16px_38px_rgba(0,0,0,0.75)]">
-                                        <span className="absolute -top-2 right-1.5 px-2 py-0.5 rounded-full bg-[#09111D] border border-emerald-400/40 font-mono text-[9px] font-semibold text-emerald-300 whitespace-nowrap">
-                                            Sẵn hàng
-                                        </span>
-                                        <div className="w-9 h-7 rounded-lg bg-[#EF4444] flex items-center justify-center shadow-[0_0_12px_rgba(239,68,68,0.45)]">
-                                            <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
-                                                <path d="M8 5v14l11-7z" />
-                                            </svg>
-                                        </div>
-                                        <span className="text-[10px] sm:text-[11px] font-semibold text-slate-100 leading-tight text-center">
-                                            YouTube
-                                            <br />
-                                            <span className="text-[9px] font-normal text-slate-400">Premium</span>
-                                        </span>
-                                    </div>
-                                </button>
-
-                                {/* 4. ChatGPT (upper right) */}
-                                <button
-                                    type="button"
-                                    onClick={() => openItem(findProduct(/chatgpt/i))}
-                                    style={{ animationDelay: "0.7s" }}
-                                    className="hero-card-float absolute right-[4%] sm:right-[11%] top-[5%] sm:top-[6%] cursor-pointer z-20 group"
-                                >
-                                    <div className="relative rotate-[6deg] w-[78px] sm:w-[94px] rounded-2xl bg-[#0B121D]/90 backdrop-blur-xl border border-cyan-300/25 group-hover:border-cyan-300/70 group-hover:scale-105 transition-all px-2.5 py-2.5 flex flex-col items-center gap-1.5 shadow-[0_16px_38px_rgba(0,0,0,0.75)]">
-                                        <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-emerald-500/15 border border-emerald-400/35 flex items-center justify-center">
-                                            <svg className="w-5 h-5 text-emerald-300" fill="none" stroke="currentColor" strokeWidth="1.7" viewBox="0 0 24 24">
-                                                <path d="M12 2a4.5 4.5 0 00-4.1 2.65A4.5 4.5 0 004.5 11.1a4.5 4.5 0 002.65 7.4A4.5 4.5 0 0012 22a4.5 4.5 0 004.1-2.65 4.5 4.5 0 003.4-6.45 4.5 4.5 0 00-2.65-7.4A4.5 4.5 0 0012 2z" />
-                                                <circle cx="12" cy="12" r="2.2" fill="currentColor" />
-                                            </svg>
-                                        </div>
-                                        <span className="text-[11px] font-semibold text-slate-200 leading-none">ChatGPT</span>
-                                    </div>
-                                </button>
-
-                                {/* 5. CapCut (lower right) */}
-                                <button
-                                    type="button"
-                                    onClick={() => openItem(findProduct(/capcut/i))}
-                                    style={{ animationDelay: "1.6s" }}
-                                    className="hero-card-float absolute right-[3%] sm:right-[8%] bottom-[4%] sm:bottom-[5%] cursor-pointer z-20 group"
-                                >
-                                    <div className="relative rotate-[5deg] w-[78px] sm:w-[94px] rounded-2xl bg-[#0B121D]/90 backdrop-blur-xl border border-white/12 group-hover:border-cyan-300/60 group-hover:scale-105 transition-all px-2.5 py-2.5 flex flex-col items-center gap-1.5 shadow-[0_16px_38px_rgba(0,0,0,0.75)]">
-                                        <span className="absolute -top-2 right-1.5 px-2 py-0.5 rounded-full bg-[#09111D] border border-cyan-300/40 font-mono text-[9px] font-semibold text-cyan-200 whitespace-nowrap">
-                                            1 Đổi 1
-                                        </span>
-                                        <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white text-[#05070A] flex items-center justify-center shadow">
-                                            <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
-                                                <path d="M5 7l14 10M5 17L19 7" />
-                                            </svg>
-                                        </div>
-                                        <span className="text-[11px] font-semibold text-slate-200 leading-none">CapCut</span>
-                                    </div>
-                                </button>
-
-                                {/* 6. Spotify (far right compact) */}
-                                <button
-                                    type="button"
-                                    onClick={() => openItem(findProduct(/spotify/i))}
-                                    aria-label="Spotify Premium"
-                                    style={{ animationDelay: "2.1s" }}
-                                    className="hero-card-float hidden sm:flex absolute right-[2%] top-[34%] w-11 h-11 rounded-xl bg-[#0B121D]/90 backdrop-blur-xl border border-white/12 hover:border-emerald-400/60 hover:scale-110 transition-all items-center justify-center shadow-[0_12px_30px_rgba(0,0,0,0.65)] cursor-pointer z-20"
-                                >
-                                    <svg className="w-6 h-6" viewBox="0 0 24 24">
-                                        <circle cx="12" cy="12" r="10" fill="#22C55E" />
-                                        <path d="M7.5 9.8c2.9-.9 6.4-.6 9.1.9M8.3 12.7c2.4-.7 5.2-.5 7.4.7M9 15.4c1.9-.5 4-.3 5.7.6" stroke="#05070A" strokeWidth="1.7" strokeLinecap="round" fill="none" />
-                                    </svg>
-                                </button>
                             </div>
 
                             {/* Beat 6: Floating Product Callout Card right below Mascot */}
