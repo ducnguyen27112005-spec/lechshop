@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { ALL_CATEGORY, formatVND, SOCIAL_CATEGORY, useCatalog, ZProduct } from "./data";
 import { useZenin } from "./ui";
 import LechLogoMascot from "./LechLogoMascot";
-import HeroLiquidWaves from "./HeroLiquidWaves";
+import SilkWaveCanvas from "@/components/SilkWaveCanvas";
 import LechMascot, { defaultMascotConfig } from "./LechMascot";
 import { useSiteConfig } from "@/hooks/use-site-config";
 
@@ -334,7 +334,7 @@ export default function ZeninHome() {
                 {/* Breathing Top Aurora */}
                 <div className="hero-top-aurora hero-aurora-breathe absolute inset-0 pointer-events-none" />
 
-                <div className="relative flex-1 flex flex-col items-center justify-between max-w-7xl w-full mx-auto px-4 sm:px-8 pt-2 pb-4 sm:pb-6">
+                <div className="relative z-10 flex-1 flex flex-col items-center justify-between max-w-7xl w-full mx-auto px-4 sm:px-8 pt-2 pb-4 sm:pb-6">
                     <div className="w-full flex-1 flex flex-col items-center justify-center">
                         <div
                             className={`relative z-20 mb-2 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[11px] font-medium tracking-wider uppercase text-cyan-200 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
@@ -640,16 +640,16 @@ export default function ZeninHome() {
                     </div>
                 </div>
 
-                {/* Beat 4: 60fps Animated Dark Liquid Terrain Waves */}
+                {/* Beat 4: 60fps WebGL 3D Dark Silk Waves */}
                 <div
-                    className="absolute bottom-0 inset-x-0 w-full h-56 sm:h-64 lg:h-72 pointer-events-none z-10 transition-all duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
+                    className="absolute bottom-0 inset-x-0 w-full h-[46%] pointer-events-none z-0 transition-all duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
                     style={{
                         willChange: !detailsRevealed ? "transform, opacity" : "auto",
                         opacity: waveAndMascot ? 1 : 0,
                         transform: waveAndMascot ? "translate3d(0, 0, 0)" : "translate3d(0, 56px, 0)",
                     }}
                 >
-                    <HeroLiquidWaves />
+                    <SilkWaveCanvas />
                 </div>
             </section>
 
