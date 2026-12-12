@@ -7,6 +7,16 @@
 
   --color-primary: #0056b3;
   /* Corporate blue similar to THACO */
+
+  /* Zenin Cinematic (Dark Luxury Tech) palette */
+  --color-void-950: #040608;
+  --color-void-900: #070a0f;
+  --color-void-800: #0d121b;
+  --color-void-700: #151d2b;
+  --color-ice-200: #cffafe;
+  --color-ice-300: #67e8f9;
+  --color-ice-400: #22d3ee;
+  --color-ice-500: #06b6d4;
 }
 
 :root {

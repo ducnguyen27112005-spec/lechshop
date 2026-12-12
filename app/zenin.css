@@ -1,0 +1,175 @@
+/* ==========================================================
+   LECHSHOP — Zenin Cinematic Edition (Dark Luxury Tech)
+   Scoped to .zenin-root so other public / admin pages are untouched.
+   ========================================================== */
+
+.zenin-root {
+  --bg-void: #05070a;
+  --ice-cyan: #67e8f9;
+  --emerald-glow: #34d399;
+  --neon-lime: #a3e635;
+
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--bg-void);
+  color: #f8fafc;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  overflow-x: hidden;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.zenin-root * { box-sizing: border-box; }
+.zenin-root .font-sans { font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+.zenin-root .font-serif { font-family: "Playfair Display", Georgia, serif; }
+.zenin-root .font-mono { font-family: "JetBrains Mono", monospace; }
+.zenin-root ::selection { background: rgba(103, 232, 249, 0.3); color: #cffafe; }
+
+/* ---------- 0. PRELOADER ---------- */
+.zenin-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background:
+    radial-gradient(ellipse 65% 42% at 50% -6%, rgba(125, 211, 252, 0.34) 0%, rgba(14, 116, 144, 0.12) 45%, rgba(5, 7, 10, 0.98) 78%),
+    #05070a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.65s;
+}
+.zenin-preloader.done { opacity: 0; visibility: hidden; pointer-events: none; }
+@keyframes zLogoReveal {
+  0% { opacity: 0; transform: scale(0.84) translateY(8px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes zWordSlide {
+  0% { opacity: 0; max-width: 0; transform: translateX(-12px); }
+  100% { opacity: 1; max-width: 240px; transform: translateX(0); }
+}
+.zenin-preloader-mark { animation: zLogoReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.zenin-preloader-word {
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0;
+  animation: zWordSlide 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.42s forwards;
+}
+
+/* ---------- 1. HERO ---------- */
+.hero-top-aurora {
+  background: radial-gradient(ellipse 75% 46% at 50% -8%, rgba(165, 243, 252, 0.28) 0%, rgba(34, 211, 238, 0.11) 42%, rgba(5, 7, 10, 0) 76%);
+}
+.serif-giant-title {
+  font-family: "Playfair Display", Georgia, serif;
+  background: linear-gradient(180deg, #ffffff 0%, rgba(226, 232, 240, 0.85) 55%, rgba(148, 163, 184, 0.28) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.03em;
+}
+.zenin-glass {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(15, 23, 42, 0.62) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+@keyframes zHotspotRipple {
+  0% { transform: scale(0.85); opacity: 0.9; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+.hotspot-ring::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  animation: zHotspotRipple 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+@keyframes zFloatCylinder {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+.core-cylinder-float { animation: zFloatCylinder 5.5s ease-in-out infinite; }
+
+/* ---------- 2. ADVANTAGES ---------- */
+.adv-card-emerald {
+  background: radial-gradient(ellipse 95% 75% at 30% 105%, rgba(45, 212, 191, 0.42) 0%, rgba(16, 185, 129, 0.16) 45%, rgba(12, 17, 26, 0.96) 82%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.adv-card-violet {
+  background: radial-gradient(ellipse 85% 70% at 75% 15%, rgba(129, 140, 248, 0.28) 0%, rgba(30, 27, 75, 0.18) 48%, rgba(12, 17, 26, 0.96) 85%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* ---------- 3. REVIEWS ---------- */
+.depth-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+.review-card {
+  background: rgba(14, 18, 26, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(14px);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.review-card:hover,
+.review-card.active-glow {
+  border-color: rgba(52, 211, 153, 0.85);
+  box-shadow: 0 0 36px rgba(16, 185, 129, 0.24), inset 0 0 22px rgba(52, 211, 153, 0.08);
+  transform: translateY(-4px);
+}
+
+/* ---------- 4. NEON LIME + CATALOG ---------- */
+.neon-duo-stage {
+  background: radial-gradient(ellipse 85% 60% at 50% 105%, rgba(163, 230, 53, 0.68) 0%, rgba(101, 163, 13, 0.28) 44%, rgba(6, 9, 13, 0.98) 80%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.product-card {
+  position: relative;
+  background: rgba(12, 16, 24, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.25s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.product-card:hover {
+  border-color: rgba(103, 232, 249, 0.55);
+  box-shadow: 0 18px 44px -15px rgba(34, 211, 238, 0.22);
+  transform: translateY(-4px);
+}
+
+/* ---------- 5. MONOLITH ---------- */
+.monolith-tower {
+  background: linear-gradient(125deg, #0d121b 0%, #161e2e 48%, #070a0f 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset -24px 0 48px rgba(0, 0, 0, 0.75), 0 30px 70px rgba(0, 0, 0, 0.8);
+}
+.monolith-led-strip { transition: background 0.45s ease, box-shadow 0.45s ease; }
+
+/* ---------- 6. FOOTER ---------- */
+.footer-aurora-bottom {
+  background: radial-gradient(ellipse 92% 62% at 50% 104%, rgba(165, 243, 252, 0.82) 0%, rgba(34, 211, 238, 0.38) 36%, rgba(8, 145, 178, 0.12) 60%, rgba(5, 7, 10, 0) 80%);
+}
+.footer-wordmark {
+  font-family: "Playfair Display", Georgia, serif;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(207, 250, 254, 0.52) 58%, rgba(34, 211, 238, 0.12) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.03em;
+}
+
+/* ---------- Scroll reveal ---------- */
+.zenin-root .reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.zenin-root .reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ---------- Scrollbar (inside zenin containers) ---------- */
+.zenin-scroll::-webkit-scrollbar { width: 6px; }
+.zenin-scroll::-webkit-scrollbar-track { background: transparent; }
+.zenin-scroll::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 999px; }
+.zenin-scroll::-webkit-scrollbar-thumb:hover { background: #67e8f9; }

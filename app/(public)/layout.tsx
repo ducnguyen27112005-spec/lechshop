@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import TopBar from "@/components/layout/TopBar";
-import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
 
-import FloatingContactBar from "@/components/shared/FloatingContactBar";
+import PublicShell from "@/components/layout/PublicShell";
+
+
+
 
 export const metadata: Metadata = {
     title: "LechShop - Mua Netflix, ChatGPT Plus, Canva Pro, Gemini Pro Giá Rẻ",
@@ -16,11 +16,6 @@ export default function PublicLayout({
     children: React.ReactNode;
 }) {
     return (
-        <>
-            <Header />
-            <main className="min-h-screen">{children}</main>
-            <FloatingContactBar />
-            <Footer />
-        </>
+        <PublicShell>{children}</PublicShell>
     );
 }
