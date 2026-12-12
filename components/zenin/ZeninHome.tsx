@@ -301,12 +301,12 @@ export default function ZeninHome() {
                         Kho Tài Khoản AI &amp; Dịch Vụ Số Chính Hãng
                     </div>
 
-                    {/* Beat 5: Staggered Character-by-Character "Amplified" */}
+                    {/* Beat 5: Staggered Character-by-Character "Lechshop" */}
                     <h1
-                        aria-label="Amplified"
+                        aria-label="Lechshop"
                         className="relative z-10 text-[19vw] sm:text-[148px] lg:text-[215px] leading-[0.88] font-normal text-center tracking-[-0.03em] select-none pointer-events-none whitespace-nowrap"
                     >
-                        {"Amplified".split("").map((ch, idx) => (
+                        {"Lechshop".split("").map((ch, idx) => (
                             <span
                                 key={idx}
                                 className="serif-giant-char"
