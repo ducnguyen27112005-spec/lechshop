@@ -1,7 +1,9 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import Link from "next/link";
 import Container from "@/components/shared/Container";
+import LechLogoMascot from "@/components/zenin/LechLogoMascot";
 import {
     MousePointerClick,
     UserPlus,
@@ -33,6 +35,8 @@ export default function AffiliateDashboardPage() {
     const [user, setUser] = useState<{ id: string; phone: string; fullName: string; referralCode: string } | null>(null);
     const [phone, setPhone] = useState("");
     const [password, setPassword] = useState("");
+    const [showPassword, setShowPassword] = useState(false);
+    const [authMode, setAuthMode] = useState<"login" | "register" | "forgot">("login");
     const [loginError, setLoginError] = useState("");
     const [isLoading, setIsLoading] = useState(false);
     const [isCheckingAuth, setIsCheckingAuth] = useState(true);
@@ -179,74 +183,182 @@ export default function AffiliateDashboardPage() {
 
     if (!isLoggedIn) {
         return (
-            <div className="min-h-screen bg-[#05070A] relative overflow-hidden flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 text-white">
-                <div className="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-[520px] h-[260px] rounded-full bg-cyan-400/15 blur-3xl" />
-                <div className="relative max-w-md w-full space-y-7 bg-[#05070A]/90 backdrop-blur-2xl p-8 rounded-3xl shadow-[0_24px_80px_rgba(0,0,0,0.8)] border border-white/12">
-                    <div>
-                        <div className="mx-auto h-12 w-12 bg-cyan-300/15 border border-cyan-300/35 text-cyan-300 rounded-2xl flex items-center justify-center">
-                            <Lock className="w-5 h-5" />
-                        </div>
-                        <h2 className="mt-5 text-center font-serif text-3xl font-normal text-white">
-                            Đăng nhập đối tác
-                        </h2>
-                        <p className="mt-2 text-center text-xs text-slate-400">
-                            Liên hệ Admin để được cấp tài khoản và mật khẩu
-                        </p>
-                    </div>
-                    <form className="mt-6 space-y-5" onSubmit={handleLogin}>
-                        {loginError && (
-                            <div className="bg-rose-500/15 text-rose-200 p-3 rounded-xl text-xs text-center border border-rose-400/30">
-                                {loginError}
+            <div className="min-h-screen bg-[#05070A] relative overflow-hidden flex items-center justify-center py-8 px-4 sm:px-6 lg:px-8 text-white">
+                <div className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[560px] h-[280px] rounded-full bg-cyan-400/15 blur-3xl" />
+                <div className="relative w-full max-w-4xl rounded-3xl bg-[#05070A] border border-white/12 shadow-[0_30px_100px_rgba(0,0,0,0.9)] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+                    {/* Left Column */}
+                    <div className="relative lg:col-span-6 p-7 sm:p-10 flex flex-col justify-between bg-[#05070A] border-b lg:border-b-0 lg:border-r border-white/12 overflow-hidden">
+                        <div className="pointer-events-none absolute -bottom-24 -left-24 w-96 h-96 rounded-full border border-white/[0.05]" />
+                        <div className="pointer-events-none absolute -bottom-10 -left-10 w-64 h-64 rounded-full border border-white/[0.06]" />
+                        <div className="relative z-10">
+                            <div className="flex items-center gap-2.5 mb-7">
+                                <LechLogoMascot size={36} />
+                                <span className="font-sans font-bold text-base tracking-[0.14em] text-white">LECHSHOP</span>
                             </div>
-                        )}
-                        <div className="space-y-3.5">
-                            <div>
-                                <label htmlFor="phone" className="block text-[11px] font-medium text-slate-300 mb-1.5">Số điện thoại</label>
-                                <input
-                                    id="phone"
-                                    name="phone"
-                                    type="text"
-                                    required
-                                    value={phone}
-                                    onChange={(e) => setPhone(e.target.value)}
-                                    className="appearance-none rounded-xl relative block w-full px-4 py-3 bg-white/[0.05] border border-white/12 placeholder-slate-500 text-white focus:outline-none focus:border-cyan-300/70 sm:text-sm transition"
-                                    placeholder="Nhập số điện thoại"
-                                />
-                            </div>
-                            <div>
-                                <label htmlFor="password" className="block text-[11px] font-medium text-slate-300 mb-1.5">Mật khẩu</label>
-                                <input
-                                    id="password"
-                                    name="password"
-                                    type="password"
-                                    required
-                                    value={password}
-                                    onChange={(e) => setPassword(e.target.value)}
-                                    className="appearance-none rounded-xl relative block w-full px-4 py-3 bg-white/[0.05] border border-white/12 placeholder-slate-500 text-white focus:outline-none focus:border-cyan-300/70 sm:text-sm transition"
-                                    placeholder="••••••••"
-                                />
-                            </div>
-                        </div>
-
-                        <div>
-                            <button
-                                type="submit"
-                                disabled={isLoading}
-                                className="group relative w-full flex justify-center py-3 px-4 rounded-xl text-sm font-semibold text-[#05070A] bg-cyan-300 hover:bg-cyan-200 focus:outline-none disabled:opacity-60 transition cursor-pointer shadow-[0_0_25px_rgba(103,232,249,0.25)]"
-                            >
-                                {isLoading ? "Đang đăng nhập..." : "Đăng nhập"}
-                            </button>
-                        </div>
-
-                        <div className="text-center mt-4">
-                            <p className="text-xs text-slate-400">
-                                Chưa có tài khoản?{" "}
-                                <a href={config.social.zalo} target="_blank" rel="noopener noreferrer" className="font-medium text-cyan-300 hover:underline">
-                                    Nhắn Zalo Admin
-                                </a>
+                            <h1 className="font-serif text-3xl sm:text-[36px] leading-[1.15] font-normal text-white">
+                                Một tài khoản, mọi dịch vụ số.
+                            </h1>
+                            <p className="mt-3 text-sm text-slate-400 leading-relaxed">
+                                Quản lý đơn hàng, số dư ví và hoa hồng Affiliate trên một tài khoản LECHSHOP duy nhất.
                             </p>
                         </div>
-                    </form>
+                        <div className="relative z-10 mt-8 space-y-4">
+                            <div className="flex items-start gap-3.5">
+                                <div className="w-9 h-9 rounded-xl bg-white/[0.05] border border-white/12 text-cyan-300 flex items-center justify-center shrink-0">
+                                    <Lock className="w-4 h-4" />
+                                </div>
+                                <div>
+                                    <div className="text-sm font-semibold text-white">Tài khoản &amp; dịch vụ AI chính hãng</div>
+                                    <div className="text-xs text-slate-400 mt-0.5">Kích hoạt nhanh, bảo hành rõ ràng</div>
+                                </div>
+                            </div>
+                            <div className="flex items-start gap-3.5">
+                                <div className="w-9 h-9 rounded-xl bg-white/[0.05] border border-white/12 text-cyan-300 flex items-center justify-center shrink-0">
+                                    <Wallet className="w-4 h-4" />
+                                </div>
+                                <div>
+                                    <div className="text-sm font-semibold text-white">Nạp ví &amp; thanh toán linh hoạt</div>
+                                    <div className="text-xs text-slate-400 mt-0.5">Quản lý số dư, lịch sử đơn và nhận hoa hồng Affiliate</div>
+                                </div>
+                            </div>
+                            <div className="flex items-start gap-3.5">
+                                <div className="w-9 h-9 rounded-xl bg-white/[0.05] border border-white/12 text-cyan-300 flex items-center justify-center shrink-0">
+                                    <UserPlus className="w-4 h-4" />
+                                </div>
+                                <div>
+                                    <div className="text-sm font-semibold text-white">Hỗ trợ tiếng Việt 1:1</div>
+                                    <div className="text-xs text-slate-400 mt-0.5">Đồng hành cài đặt và xử lý sự cố nhanh chóng</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Right Column */}
+                    <div className="relative lg:col-span-6 p-7 sm:p-10 bg-white/[0.02] backdrop-blur-2xl flex flex-col justify-center">
+                        <div className="flex justify-end mb-5">
+                            <Link href="/" className="text-xs font-medium text-slate-400 hover:text-cyan-300 transition">
+                                Trang chủ
+                            </Link>
+                        </div>
+                        <div className="w-full max-w-sm mx-auto">
+                            <h2 className="font-serif text-2xl sm:text-3xl font-normal text-white">
+                                {authMode === "login" ? "Đăng nhập" : authMode === "register" ? "Đăng ký miễn phí" : "Quên mật khẩu"}
+                            </h2>
+                            <p className="mt-1.5 mb-6 text-xs text-slate-400">
+                                Đăng nhập để quản lý đơn hàng, số dư và hoa hồng Affiliate.
+                            </p>
+
+                            {authMode === "login" && (
+                                <>
+                                    <div className="space-y-2.5 mb-5">
+                                        <button
+                                            type="button"
+                                            onClick={() => setLoginError("Đăng nhập nhanh bằng Passkey đang được kích hoạt. Vui lòng dùng Email/SĐT.")}
+                                            className="w-full py-2.5 px-4 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/12 text-xs font-medium text-slate-100 transition cursor-pointer"
+                                        >
+                                            Đăng nhập bằng Passkey
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={() => setLoginError("Đăng nhập nhanh với Google đang được kích hoạt. Vui lòng dùng Email/SĐT.")}
+                                            className="w-full py-2.5 px-4 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/12 text-xs font-medium text-slate-100 transition cursor-pointer"
+                                        >
+                                            Tiếp tục với Google
+                                        </button>
+                                    </div>
+                                    <div className="relative flex items-center gap-3 my-4">
+                                        <div className="h-px flex-1 bg-white/10" />
+                                        <span className="text-[11px] text-slate-400">hoặc dùng email</span>
+                                        <div className="h-px flex-1 bg-white/10" />
+                                    </div>
+                                    <form className="space-y-4" onSubmit={handleLogin}>
+                                        {loginError && (
+                                            <div className="bg-rose-500/15 text-rose-200 p-3 rounded-xl text-xs text-center border border-rose-400/30">
+                                                {loginError}
+                                            </div>
+                                        )}
+                                        <div>
+                                            <label htmlFor="phone" className="block text-[11px] font-medium text-slate-300 mb-1.5">Email</label>
+                                            <input
+                                                id="phone"
+                                                name="phone"
+                                                type="text"
+                                                required
+                                                value={phone}
+                                                onChange={(e) => setPhone(e.target.value)}
+                                                className="appearance-none rounded-xl block w-full px-3.5 py-2.5 bg-white/[0.05] border border-white/12 placeholder-slate-500 text-white focus:outline-none focus:border-cyan-300/70 text-sm transition"
+                                                placeholder="Email hoặc số điện thoại"
+                                            />
+                                        </div>
+                                        <div>
+                                            <div className="flex items-center justify-between mb-1.5">
+                                                <label htmlFor="password" className="text-[11px] font-medium text-slate-300">Mật khẩu</label>
+                                                <button type="button" onClick={() => setAuthMode("forgot")} className="text-[11px] text-cyan-300 hover:text-cyan-200 cursor-pointer">
+                                                    Quên mật khẩu?
+                                                </button>
+                                            </div>
+                                            <div className="relative">
+                                                <input
+                                                    id="password"
+                                                    name="password"
+                                                    type={showPassword ? "text" : "password"}
+                                                    required
+                                                    value={password}
+                                                    onChange={(e) => setPassword(e.target.value)}
+                                                    className="appearance-none rounded-xl block w-full px-3.5 py-2.5 pr-16 bg-white/[0.05] border border-white/12 placeholder-slate-500 text-white focus:outline-none focus:border-cyan-300/70 text-sm transition"
+                                                    placeholder="••••••••"
+                                                />
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setShowPassword((v) => !v)}
+                                                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] text-slate-400 hover:text-white cursor-pointer"
+                                                >
+                                                    {showPassword ? "Ẩn" : "Hiện"}
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <button
+                                            type="submit"
+                                            disabled={isLoading}
+                                            className="w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-[#05070A] bg-cyan-300 hover:bg-cyan-200 disabled:opacity-60 transition cursor-pointer shadow-[0_0_24px_rgba(103,232,249,0.28)]"
+                                        >
+                                            {isLoading ? "Đang đăng nhập..." : "Đăng nhập"}
+                                        </button>
+                                    </form>
+                                    <p className="mt-5 text-center text-xs text-slate-400">
+                                        Chưa có tài khoản?{" "}
+                                        <button type="button" onClick={() => setAuthMode("register")} className="font-medium text-cyan-300 hover:underline cursor-pointer">
+                                            Đăng ký miễn phí
+                                        </button>
+                                    </p>
+                                </>
+                            )}
+
+                            {authMode !== "login" && (
+                                <div className="space-y-4">
+                                    <p className="text-xs text-slate-300 leading-relaxed bg-white/[0.04] border border-white/12 rounded-2xl p-4">
+                                        {authMode === "register"
+                                            ? "Liên hệ Zalo Admin để được cấp tài khoản đối tác & thành viên LECHSHOP miễn phí trong 1–3 phút."
+                                            : "Để bảo vệ số dư và hoa hồng Affiliate, vui lòng nhắn Zalo Admin để xác minh cấp lại mật khẩu."}
+                                    </p>
+                                    <a
+                                        href={config.social.zalo}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="block w-full text-center py-2.5 rounded-xl bg-cyan-300 hover:bg-cyan-200 text-[#05070A] font-semibold text-sm transition"
+                                    >
+                                        Nhắn Zalo Admin ngay
+                                    </a>
+                                    <button type="button" onClick={() => setAuthMode("login")} className="w-full text-center text-xs text-slate-400 hover:text-white cursor-pointer">
+                                        ← Quay lại đăng nhập
+                                    </button>
+                                </div>
+                            )}
+                            <p className="mt-5 text-[11px] text-center text-slate-500">
+                                Bảo mật bởi hệ thống LECHSHOP · Hỗ trợ 24/7.
+                            </p>
+                        </div>
+                    </div>
                 </div>
             </div>
         );
