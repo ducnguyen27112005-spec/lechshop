@@ -144,8 +144,8 @@ export default function ZeninHome() {
                         Amplified
                     </h1>
 
-                    <div className="relative z-20 -mt-10 sm:-mt-20 lg:-mt-28 flex flex-col items-center">
-                        <div className="relative w-[320px] h-[320px] sm:w-[400px] sm:h-[400px] flex items-center justify-center">
+                    <div className="relative z-20 -mt-20 sm:-mt-32 lg:-mt-40 flex flex-col items-center">
+                        <div className="relative w-[260px] h-[260px] sm:w-[360px] sm:h-[360px] lg:w-[400px] lg:h-[400px] flex items-center justify-center">
                             <div className="absolute inset-8 rounded-full bg-cyan-400/15 blur-3xl pointer-events-none" />
                             <LechMascot
                                 theme={mascot.theme}
@@ -156,7 +156,50 @@ export default function ZeninHome() {
                                 lookUpWoa={true}
                                 onOrbitProductClick={(orb) => openItem(findProduct(orb.match))}
                             />
+
+                            {/* Hotspot + Dashed Connector + Glass Callout (Bottom-Right near foot shadow) */}
+                            {(() => {
+                                const chatgpt = findProduct(/chatgpt/i);
+                                const priceLabel = chatgpt && chatgpt.price > 0 ? chatgpt.priceText : "148.500đ";
+                                return (
+                                    <div className="hidden md:flex items-center absolute bottom-1 lg:bottom-2 left-[51%] z-30">
+                                        <button
+                                            onClick={() => openItem(chatgpt)}
+                                            aria-label="Xem gói ChatGPT Plus"
+                                            className="hotspot-ring relative w-7 h-7 rounded-full bg-[#09111E]/85 border border-cyan-300/80 shadow-[0_0_16px_rgba(103,232,249,0.55)] flex items-center justify-center shrink-0 cursor-pointer group"
+                                        >
+                                            <span className="w-2 h-2 rounded-full bg-white group-hover:bg-cyan-300 transition" />
+                                        </button>
+                                        <svg className="w-12 h-10 -ml-1 text-white/55 shrink-0" viewBox="0 0 48 40" fill="none">
+                                            <path d="M2 18 H14 V34 H46" stroke="currentColor" strokeWidth="1.2" strokeDasharray="3 3" />
+                                        </svg>
+                                        <div
+                                            onClick={() => openItem(chatgpt)}
+                                            className="zenin-glass rounded-2xl px-3.5 py-2.5 w-60 flex items-center gap-3 cursor-pointer hover:border-cyan-300/60 transition group"
+                                        >
+                                            <div className="w-10 h-10 rounded-xl bg-black/90 border border-emerald-400/40 flex items-center justify-center shrink-0">
+                                                <span className="font-mono text-xs font-bold text-emerald-300">AI</span>
+                                            </div>
+                                            <div className="min-w-0 flex-1">
+                                                <div className="flex items-center justify-between gap-2">
+                                                    <span className="font-mono text-base font-bold text-white">{priceLabel}</span>
+                                                    <span className="text-xs text-cyan-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition">↗</span>
+                                                </div>
+                                                <p className="text-[11px] text-slate-300 truncate mt-0.5">
+                                                    {chatgpt?.name ? chatgpt.name.replace(/^Tài khoản\s+/i, "") : "ChatGPT Plus"} · 1 Đổi 1
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                );
+                            })()}
                         </div>
+
+                        <p className="relative z-30 mt-2 text-[11px] sm:text-xs text-slate-400/90 text-center px-3">
+                            Rê chuột để mắt xoay 3D • Bấm vào{" "}
+                            <span className="text-cyan-300 font-medium">thẻ sản phẩm đang quay</span> hoặc{" "}
+                            <span className="text-cyan-300 font-medium">Mascot</span> để tương tác
+                        </p>
                     </div>
 
                     {/* Social proof */}

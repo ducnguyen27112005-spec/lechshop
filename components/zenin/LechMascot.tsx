@@ -421,6 +421,21 @@ export default function LechMascot({
             isHeart: boolean;
         }> = [];
 
+        // Pre-bake Las Vegas Sphere micro LED dot-matrix pattern
+        const ledCanvas = document.createElement("canvas");
+        ledCanvas.width = 6;
+        ledCanvas.height = 6;
+        const lctx = ledCanvas.getContext("2d");
+        if (lctx) {
+            lctx.fillStyle = "rgba(0, 0, 0, 0.08)";
+            lctx.fillRect(0, 0, 6, 6);
+            lctx.fillStyle = "rgba(255, 255, 255, 0.16)";
+            lctx.beginPath();
+            lctx.arc(3, 3, 1.15, 0, Math.PI * 2);
+            lctx.fill();
+        }
+        const ledPattern = ctx.createPattern(ledCanvas, "repeat");
+
         const getHitProduct = (lx: number, ly: number): OrbitProductDef | null => {
             if (!propsRef.current.showOrbit) return null;
             for (let i = iconHitboxes.length - 1; i >= 0; i--) {
@@ -556,22 +571,38 @@ export default function LechMascot({
         };
 
         const drawEars = (R: number, pal: (typeof THEMES)[MascotTheme]) => {
-            const earOffset = R * 0.98;
-            const earBounce = Math.sin(t * 3.2) * 2.2;
+            const earOffset = R * 0.96;
+            const earBounce = Math.sin(t * 3.2) * 2.0;
             const sideShift = -look.x * 5;
             [-1, 1].forEach((dir) => {
                 ctx.save();
-                ctx.translate(dir * earOffset + sideShift, -R * 0.04 + earBounce);
-                ctx.rotate(dir * 0.08 + cur.tilt * 0.3);
-                ctx.fillStyle = pal.earColor;
-                ctx.beginPath();
-                ctx.roundRect(-7.5, -20, 15, 40, 7.5);
-                ctx.fill();
-                ctx.fillStyle = activeExpr === "pouty" ? "#FB7185" : pal.earGlow;
-                ctx.shadowColor = pal.earGlow;
+                ctx.translate(dir * earOffset + sideShift, -R * 0.02 + earBounce);
+                ctx.rotate(dir * 0.07 + cur.tilt * 0.3);
+
+                // Metallic silver-cyan 3D ear pod housing
+                const earGrad = ctx.createLinearGradient(-10, -24, 10, 24);
+                if (propsRef.current.theme === "obsidian") {
+                    earGrad.addColorStop(0, "#334155");
+                    earGrad.addColorStop(0.5, "#0F172A");
+                    earGrad.addColorStop(1, "#1E293B");
+                } else {
+                    earGrad.addColorStop(0, "#F8FAFC");
+                    earGrad.addColorStop(0.5, "#CBD5E1");
+                    earGrad.addColorStop(1, "#64748B");
+                }
+                ctx.fillStyle = earGrad;
+                ctx.shadowColor = "rgba(0,0,0,0.45)";
                 ctx.shadowBlur = 10;
                 ctx.beginPath();
-                ctx.roundRect(dir > 0 ? 1 : -4.5, -12, 3.5, 24, 2);
+                ctx.roundRect(-8.5, -23, 17, 46, 8.5);
+                ctx.fill();
+
+                // Inner glowing cyan LED ring/strip
+                ctx.fillStyle = activeExpr === "pouty" ? "#FB7185" : pal.earGlow;
+                ctx.shadowColor = pal.earGlow;
+                ctx.shadowBlur = 12;
+                ctx.beginPath();
+                ctx.roundRect(dir > 0 ? 1.5 : -5, -14, 3.5, 28, 2);
                 ctx.fill();
                 ctx.restore();
             });
@@ -783,13 +814,22 @@ export default function LechMascot({
             ctx.clip();
 
             const specGrad = ctx.createRadialGradient(-R * 0.3, -R * 0.55, 2, -R * 0.25, -R * 0.48, R * 0.65);
-            specGrad.addColorStop(0, "rgba(255, 255, 255, 0.62)");
-            specGrad.addColorStop(0.5, "rgba(255, 255, 255, 0.12)");
+            specGrad.addColorStop(0, "rgba(255, 255, 255, 0.72)");
+            specGrad.addColorStop(0.45, "rgba(255, 255, 255, 0.16)");
             specGrad.addColorStop(1, "rgba(255, 255, 255, 0)");
             ctx.fillStyle = specGrad;
             ctx.beginPath();
             ctx.ellipse(-R * 0.22, -R * 0.52, R * 0.52, R * 0.3, -0.35, 0, Math.PI * 2);
             ctx.fill();
+
+            // Las Vegas Sphere micro LED dot-matrix texture
+            if (ledPattern) {
+                ctx.save();
+                ctx.globalAlpha = tKey === "obsidian" ? 0.32 : 0.45;
+                ctx.fillStyle = ledPattern;
+                ctx.fillRect(-R, -R, R * 2, R * 2);
+                ctx.restore();
+            }
 
             const fx = look.x * R * 0.26;
             const fy = look.y * R * 0.2;
@@ -932,7 +972,7 @@ export default function LechMascot({
             drawBrow(1, cur.rBrowY, cur.rBrowRot);
 
             ctx.save();
-            ctx.translate(0, R * 0.25);
+            ctx.translate(0, R * 0.24);
             ctx.strokeStyle = pal.mouthColor;
             ctx.fillStyle = pal.mouthColor;
             ctx.lineWidth = R * 0.052;
@@ -945,6 +985,25 @@ export default function LechMascot({
                 ctx.beginPath();
                 ctx.ellipse(0, 2, R * 0.075, R * 0.095, 0, 0, Math.PI * 2);
                 ctx.fill();
+            } else if (cur.mouthCurve > 0.55 && cur.mouthOpen >= 0.1 && !pal.ledEye) {
+                // Cute 3D open smile with soft pink tongue
+                const mw = R * 0.145;
+                const mh = R * 0.125;
+                ctx.save();
+                ctx.beginPath();
+                ctx.moveTo(-mw, -2);
+                ctx.quadraticCurveTo(0, -2 + mh * 0.15, mw, -2);
+                ctx.quadraticCurveTo(mw * 0.9, mh * 1.45, 0, mh * 1.45);
+                ctx.quadraticCurveTo(-mw * 0.9, mh * 1.45, -mw, -2);
+                ctx.closePath();
+                ctx.fillStyle = "#4A1812";
+                ctx.fill();
+                ctx.clip();
+                ctx.fillStyle = "#F472B6";
+                ctx.beginPath();
+                ctx.ellipse(0, mh * 1.28, mw * 0.68, mh * 0.62, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
             } else {
                 const mw = R * 0.15;
                 ctx.beginPath();
