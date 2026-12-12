@@ -156,6 +156,7 @@ export interface LechMascotProps {
     theme?: MascotTheme;
     expression?: MascotExpression;
     showHalo?: boolean;
+    lookUpWoa?: boolean;
     className?: string;
     onClick?: () => void;
 }
@@ -164,12 +165,13 @@ export default function LechMascot({
     theme = "solar",
     expression = "auto",
     showHalo = true,
+    lookUpWoa = false,
     className = "",
     onClick,
 }: LechMascotProps) {
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
-    const propsRef = useRef({ theme, expression, showHalo, onClick });
-    propsRef.current = { theme, expression, showHalo, onClick };
+    const propsRef = useRef({ theme, expression, showHalo, lookUpWoa, onClick });
+    propsRef.current = { theme, expression, showHalo, lookUpWoa, onClick };
 
     useEffect(() => {
         const canvas = canvasRef.current;
@@ -208,6 +210,8 @@ export default function LechMascot({
         let autoTimer = 2.5;
         let autoIdx = 0;
         let clickOverride = 0;
+        let woaTimer = 4.5;
+        let woaActive = 0;
         let rafId = 0;
         let lastFrame = performance.now();
 
@@ -390,7 +394,28 @@ export default function LechMascot({
                 }
             }
 
-            if (mode === "auto" && clickOverride <= 0) {
+            // Periodic "look up at the orbiting products & go Woa!"
+            if (propsRef.current.lookUpWoa && clickOverride <= 0) {
+                if (woaActive > 0) {
+                    woaActive -= dt;
+                    activeExpr = "surprised";
+                    target = { ...EXPR_TARGETS.surprised, tilt: Math.sin(t * 2.5) * 0.06 };
+                    look.tx = Math.sin(t * 1.4) * 0.35;
+                    look.ty = -0.95;
+                    if (woaActive <= 0 && mode !== "auto") {
+                        activeExpr = mode;
+                        target = { ...EXPR_TARGETS[mode] };
+                    }
+                } else {
+                    woaTimer -= dt;
+                    if (woaTimer <= 0) {
+                        woaActive = 2.3;
+                        woaTimer = 7.5 + Math.random() * 3.5;
+                    }
+                }
+            }
+
+            if (mode === "auto" && clickOverride <= 0 && woaActive <= 0) {
                 autoTimer -= dt;
                 if (autoTimer <= 0) {
                     activeExpr = AUTO_POOL[autoIdx++ % AUTO_POOL.length];
@@ -399,7 +424,7 @@ export default function LechMascot({
                 }
             }
 
-            if (performance.now() - lastMouseTime > 2200) {
+            if (woaActive <= 0 && performance.now() - lastMouseTime > 2200) {
                 if (activeExpr === "thinking") {
                     look.tx = 0.55;
                     look.ty = -0.65;
