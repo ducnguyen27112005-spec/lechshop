@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useSiteConfig } from "@/hooks/use-site-config";
 import { ALL_CATEGORY, useCatalog, ZProduct } from "./data";
 import { useZenin } from "./ui";
+import Hero3DStage from "./Hero3DStage";
 
 const SAMPLE_ORDERS = [
     {
@@ -36,9 +37,6 @@ export default function ZeninHome() {
     const [search, setSearch] = useState<string>("");
     const [simIndex, setSimIndex] = useState<number>(0);
 
-    const stageRef = useRef<HTMLDivElement>(null);
-    const rigRef = useRef<HTMLDivElement>(null);
-
     // Live Auto-Delivery simulation cycle
     useEffect(() => {
         const timer = setInterval(() => {
@@ -46,33 +44,6 @@ export default function ZeninHome() {
         }, 3800);
         return () => clearInterval(timer);
     }, []);
-
-    // Mouse Parallax 3D stage
-    const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-        const stage = stageRef.current;
-        const rig = rigRef.current;
-        if (!stage || !rig) return;
-        const rect = stage.getBoundingClientRect();
-        const normX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-        const normY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-        rig.style.transform = `perspective(1000px) rotateY(${normX * 6}deg) rotateX(${-normY * 6}deg)`;
-    };
-
-    const handleMouseLeave = () => {
-        if (rigRef.current) {
-            rigRef.current.style.transform = "perspective(1000px) rotateY(0deg) rotateX(0deg)";
-        }
-    };
-
-    const quickOpenByKeyword = (keyword: string) => {
-        const kw = keyword.toLowerCase();
-        const found = products.find((p) => p.name.toLowerCase().includes(kw));
-        if (found) {
-            openProduct(found.slug, { name: found.name, image: found.image });
-        } else {
-            document.getElementById("san-pham")?.scrollIntoView({ behavior: "smooth" });
-        }
-    };
 
     const filteredProducts = useMemo(() => {
         const q = search.trim().toLowerCase();
@@ -101,261 +72,43 @@ export default function ZeninHome() {
 
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-                        {/* Left Column */}
+                        {/* Left Column (Minimalist) */}
                         <div className="lg:col-span-6 space-y-6 text-left z-10">
-                            <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-[58px] leading-[1.08] tracking-[-0.03em] bg-gradient-to-b from-white via-white to-zinc-400 bg-clip-text text-transparent">
-                                Hệ sinh thái dịch vụ số tối ưu
+                            <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-[58px] leading-[1.08] tracking-tight text-white">
+                                <span className="block">Hệ sinh thái dịch vụ số</span>
+                                <span className="block">tối ưu</span>
                             </h1>
 
                             <p className="text-base sm:text-lg text-zinc-400 max-w-xl leading-relaxed font-normal">
-                                Kho tài khoản AI &amp; dịch vụ số chính hãng. Kích hoạt tự động 24/7. Hỗ trợ 1:1.
+                                Kho tài khoản AI &amp; phần mềm bản quyền. Kích hoạt tự động 24/7
                             </p>
 
-                            <div className="pt-2 flex flex-wrap items-center gap-3.5">
+                            <div className="pt-2">
                                 <button
                                     type="button"
                                     onClick={openDeposit}
-                                    className="px-7 py-3.5 rounded-xl bg-white text-[#070709] hover:bg-zinc-200 active:scale-[0.98] transition-all font-semibold text-sm sm:text-base shadow-[0_10px_30px_-10px_rgba(255,255,255,0.35)] cursor-pointer"
+                                    className="px-8 py-3.5 rounded-xl bg-white text-black hover:bg-zinc-200 active:scale-[0.98] transition-all font-semibold text-sm sm:text-base shadow-[0_10px_30px_-10px_rgba(255,255,255,0.35)] cursor-pointer"
                                 >
                                     Bắt đầu ngay
                                 </button>
-                                <a
-                                    href="#san-pham"
-                                    className="px-7 py-3.5 rounded-xl bg-[#14151A] hover:bg-[#1C1E26] text-white border border-white/12 hover:border-white/25 active:scale-[0.98] transition-all font-semibold text-sm sm:text-base"
-                                >
-                                    Khám phá sản phẩm →
-                                </a>
-                            </div>
-
-                            <div className="pt-1 flex items-center gap-2 text-xs sm:text-sm text-zinc-400">
-                                <span className="text-zinc-300">★</span>
-                                <span>18.521+ thành viên tin dùng • Đánh giá 4.9/5</span>
                             </div>
                         </div>
 
-                        {/* Right Column: Interactive 3D Isometric Metallic Cube & Floating Glass Product Tiles */}
-                        <div
-                            ref={stageRef}
-                            onMouseMove={handleMouseMove}
-                            onMouseLeave={handleMouseLeave}
-                            className="lg:col-span-6 relative h-[390px] sm:h-[460px] flex items-center justify-center select-none"
-                        >
-                            <div
-                                ref={rigRef}
-                                className="relative w-full h-full flex items-center justify-center transition-transform duration-200 ease-out"
-                                style={{ transformStyle: "preserve-3d" }}
-                            >
-                                {/* Centerpiece: Hollow Isometric Metallic Cube */}
-                                <div className="relative w-52 h-52 sm:w-64 sm:h-64 flex items-center justify-center animate-float-a">
-                                    <svg
-                                        className="w-full h-full drop-shadow-[0_35px_55px_rgba(0,0,0,0.95)]"
-                                        viewBox="0 0 260 260"
-                                        fill="none"
-                                    >
-                                        <defs>
-                                            <linearGradient
-                                                id="metalTop"
-                                                x1="30"
-                                                y1="20"
-                                                x2="220"
-                                                y2="140"
-                                                gradientUnits="userSpaceOnUse"
-                                            >
-                                                <stop offset="0%" stopColor="#FFFFFF" />
-                                                <stop offset="45%" stopColor="#B4B8C5" />
-                                                <stop offset="100%" stopColor="#3F424E" />
-                                            </linearGradient>
-                                            <linearGradient
-                                                id="metalLeft"
-                                                x1="35"
-                                                y1="80"
-                                                x2="130"
-                                                y2="235"
-                                                gradientUnits="userSpaceOnUse"
-                                            >
-                                                <stop offset="0%" stopColor="#8E93A2" />
-                                                <stop offset="60%" stopColor="#272932" />
-                                                <stop offset="100%" stopColor="#111216" />
-                                            </linearGradient>
-                                            <linearGradient
-                                                id="metalRight"
-                                                x1="225"
-                                                y1="80"
-                                                x2="130"
-                                                y2="235"
-                                                gradientUnits="userSpaceOnUse"
-                                            >
-                                                <stop offset="0%" stopColor="#D4D7E0" />
-                                                <stop offset="55%" stopColor="#525665" />
-                                                <stop offset="100%" stopColor="#181920" />
-                                            </linearGradient>
-                                            <linearGradient
-                                                id="innerCore"
-                                                x1="80"
-                                                y1="80"
-                                                x2="180"
-                                                y2="180"
-                                                gradientUnits="userSpaceOnUse"
-                                            >
-                                                <stop offset="0%" stopColor="#1F2129" />
-                                                <stop offset="100%" stopColor="#090A0D" />
-                                            </linearGradient>
-                                        </defs>
-                                        <polygon
-                                            points="130,24 224,78 224,184 130,238 36,184 36,78"
-                                            fill="url(#innerCore)"
-                                            stroke="rgba(255,255,255,0.22)"
-                                            strokeWidth="1.5"
-                                        />
-                                        <polygon
-                                            points="130,24 224,78 196,94 130,56 64,94 36,78"
-                                            fill="url(#metalTop)"
-                                        />
-                                        <polygon
-                                            points="36,78 64,94 64,168 130,206 130,238 36,184"
-                                            fill="url(#metalLeft)"
-                                        />
-                                        <polygon
-                                            points="224,78 196,94 196,168 130,206 130,238 224,184"
-                                            fill="url(#metalRight)"
-                                        />
-                                        <line
-                                            x1="130"
-                                            y1="56"
-                                            x2="130"
-                                            y2="132"
-                                            stroke="rgba(255,255,255,0.25)"
-                                            strokeWidth="2"
-                                        />
-                                        <line
-                                            x1="64"
-                                            y1="168"
-                                            x2="130"
-                                            y2="132"
-                                            stroke="rgba(255,255,255,0.16)"
-                                            strokeWidth="2"
-                                        />
-                                        <line
-                                            x1="196"
-                                            y1="168"
-                                            x2="130"
-                                            y2="132"
-                                            stroke="rgba(255,255,255,0.2)"
-                                            strokeWidth="2"
-                                        />
-                                    </svg>
-                                </div>
-
-                                {/* Floating Tile 1: ChatGPT */}
-                                <button
-                                    type="button"
-                                    onClick={() => quickOpenByKeyword("ChatGPT")}
-                                    className="absolute bottom-6 left-4 sm:left-10 w-28 h-28 sm:w-32 sm:h-32 rounded-[26px] glass-tile-3d p-4 flex flex-col justify-between text-left -rotate-12 animate-float-b cursor-pointer hover:border-white/40"
-                                >
-                                    <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white">
-                                        <svg
-                                            className="w-6 h-6"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            strokeWidth="1.8"
-                                        >
-                                            <path d="M12 3a4.5 4.5 0 0 0-4.16 2.8A4.5 4.5 0 0 0 4.5 10.2a4.5 4.5 0 0 0 1.66 6.16A4.5 4.5 0 0 0 10.5 21a4.5 4.5 0 0 0 4.16-2.8 4.5 4.5 0 0 0 3.34-4.4 4.5 4.5 0 0 0-1.66-6.16A4.5 4.5 0 0 0 12 3Z" />
-                                            <circle cx="12" cy="12" r="2.5" />
-                                        </svg>
-                                    </div>
-                                    <div>
-                                        <div className="text-xs font-bold text-white tracking-tight">ChatGPT</div>
-                                        <div className="text-[11px] text-zinc-400">234.000đ</div>
-                                    </div>
-                                </button>
-
-                                {/* Floating Tile 2: Claude AI */}
-                                <button
-                                    type="button"
-                                    onClick={() => quickOpenByKeyword("Claude")}
-                                    className="absolute bottom-8 right-4 sm:right-10 w-24 h-24 sm:w-28 sm:h-28 rounded-[24px] glass-tile-3d p-3.5 flex flex-col justify-between text-left rotate-12 animate-float-c cursor-pointer hover:border-amber-300/50"
-                                    style={{ borderTopColor: "rgba(251, 191, 36, 0.45)" }}
-                                >
-                                    <div className="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-300">
-                                        <svg
-                                            className="w-5 h-5"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            strokeWidth="2"
-                                        >
-                                            <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07" />
-                                        </svg>
-                                    </div>
-                                    <div>
-                                        <div className="text-xs font-bold text-white">Claude AI</div>
-                                        <div className="text-[11px] text-amber-300/90">69.600đ</div>
-                                    </div>
-                                </button>
-
-                                {/* Floating Tile 3: Canva Pro */}
-                                <button
-                                    type="button"
-                                    onClick={() => quickOpenByKeyword("Canva")}
-                                    className="absolute top-8 left-10 sm:left-16 w-20 h-20 sm:w-24 sm:h-24 rounded-2xl glass-tile-3d p-3 flex flex-col justify-between text-left -rotate-6 animate-float-c cursor-pointer"
-                                >
-                                    <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center font-display font-extrabold text-sm text-white">
-                                        Ca
-                                    </div>
-                                    <div>
-                                        <div className="text-[11px] font-bold text-white">Canva Pro</div>
-                                        <div className="text-[10px] text-zinc-400">94.800đ</div>
-                                    </div>
-                                </button>
-
-                                {/* Floating Tile 4: CapCut */}
-                                <button
-                                    type="button"
-                                    onClick={() => quickOpenByKeyword("CapCut")}
-                                    className="absolute top-1/2 -translate-y-1/2 right-2 sm:right-4 w-20 h-20 sm:w-24 sm:h-24 rounded-2xl glass-tile-3d p-3 flex flex-col justify-between text-left rotate-6 animate-float-a cursor-pointer"
-                                >
-                                    <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-white">
-                                        <svg
-                                            className="w-4 h-4"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            strokeWidth="2.2"
-                                        >
-                                            <path d="M4 7l16 10M20 7L4 17" />
-                                        </svg>
-                                    </div>
-                                    <div>
-                                        <div className="text-[11px] font-bold text-white">CapCut</div>
-                                        <div className="text-[10px] text-zinc-400">103.500đ</div>
-                                    </div>
-                                </button>
-
-                                {/* Floating Tile 5: Netflix 4K */}
-                                <button
-                                    type="button"
-                                    onClick={() => quickOpenByKeyword("Netflix")}
-                                    className="absolute top-6 right-12 sm:right-20 w-16 h-16 sm:w-20 sm:h-20 rounded-2xl glass-tile-3d p-2.5 flex flex-col justify-between text-left rotate-12 animate-float-b opacity-90 cursor-pointer"
-                                >
-                                    <span className="font-display font-extrabold text-sm text-red-500">N</span>
-                                    <span className="text-[10px] font-semibold text-zinc-300">Netflix 4K</span>
-                                </button>
-                            </div>
+                        {/* Right Column: Three.js / WebGL 3D Studio Scene */}
+                        <div className="lg:col-span-6 relative flex items-center justify-center select-none">
+                            <Hero3DStage />
                         </div>
                     </div>
                 </div>
 
-                {/* 2. BOTTOM PARTNER / BRAND STRIP */}
+                {/* 2. BOTTOM MONOCHROME WHITE BRAND STRIP */}
                 <div className="w-full border-t border-white/[0.06] bg-white/[0.015] py-5 mt-8 overflow-hidden">
-                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-center sm:justify-between gap-6 sm:gap-10 text-zinc-400 text-sm sm:text-base font-display font-semibold tracking-tight">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-center sm:justify-between gap-8 sm:gap-12 text-white/80 text-sm sm:text-base font-display font-semibold tracking-tight">
                         <span className="hover:text-white transition-colors">ChatGPT</span>
-                        <span className="hover:text-white transition-colors">Midjourney</span>
                         <span className="italic hover:text-white transition-colors">Canva</span>
-                        <span className="hover:text-white transition-colors">CapCut</span>
                         <span className="tracking-wider font-extrabold hover:text-white transition-colors">NETFLIX</span>
                         <span className="hover:text-white transition-colors">Spotify</span>
-                        <span className="hover:text-white transition-colors">SePay</span>
+                        <span className="hover:text-white transition-colors">CapCut</span>
                     </div>
                 </div>
             </section>
@@ -812,6 +565,36 @@ export default function ZeninHome() {
                     </div>
                 </div>
             </section>
+
+            {/* FLOATING SUPPORT WIDGET (BOTTOM RIGHT) */}
+            <a
+                href={zaloUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="fixed bottom-5 right-5 z-40 flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#111216]/90 backdrop-blur-xl border border-white/15 hover:border-white/30 shadow-2xl transition-all group"
+            >
+                <div className="w-8 h-8 rounded-xl bg-white text-[#070709] flex items-center justify-center shrink-0">
+                    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M12 2L20.5 7V17L12 22L3.5 17V7L12 2Z" />
+                    </svg>
+                </div>
+                <div className="text-left">
+                    <div className="text-xs font-semibold text-white">Support</div>
+                    <div className="flex items-center gap-1.5 text-[10px] text-zinc-400">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                        <span>AI online · Instant reply</span>
+                    </div>
+                </div>
+                <svg
+                    className="w-4 h-4 text-zinc-400 group-hover:text-white transition-colors ml-1"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    viewBox="0 0 24 24"
+                >
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+            </a>
         </div>
     );
 }
