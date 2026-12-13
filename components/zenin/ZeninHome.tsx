@@ -336,14 +336,14 @@ export default function ZeninHome() {
             </div>
 
             {/* ==================== 1. HERO ==================== */}
-            <section id="trang-chu" className="relative -mt-20 sm:-mt-24 pt-20 sm:pt-24 min-h-[100svh] flex flex-col justify-between overflow-hidden">
+            <section id="trang-chu" className="relative -mt-[68px] sm:-mt-[80px] pt-[68px] sm:pt-[80px] min-h-[100dvh] lg:h-[100dvh] flex flex-col justify-between overflow-hidden">
                 {/* Breathing Top Aurora */}
                 <div className="hero-top-aurora hero-aurora-breathe absolute inset-0 pointer-events-none" />
 
-                <div className="relative z-10 flex-1 flex flex-col items-center justify-between max-w-7xl w-full mx-auto px-4 sm:px-8 pt-2 pb-4 sm:pb-6">
+                <div className="relative z-10 flex-1 flex flex-col items-center justify-between max-w-7xl w-full mx-auto px-4 sm:px-8 pt-3 pb-4">
                     <div className="w-full flex-1 flex flex-col items-center justify-center">
                         <div
-                            className={`relative z-20 mb-2 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[11px] font-medium tracking-wider uppercase text-cyan-200 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                            className={`relative z-20 mb-1.5 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[11px] font-medium tracking-wider uppercase text-cyan-200 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                                 titleRevealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
                             }`}
                         >
@@ -354,7 +354,7 @@ export default function ZeninHome() {
                         {/* Beat 5: Staggered Character-by-Character "Lechshop" */}
                         <h1
                             aria-label="Lechshop"
-                            className="relative z-10 text-[18vw] sm:text-[138px] lg:text-[196px] leading-[0.86] font-normal text-center tracking-[-0.03em] select-none pointer-events-none whitespace-nowrap"
+                            className="relative z-10 text-[clamp(4.5rem,10vw,8.5rem)] leading-none font-normal text-center tracking-[-0.03em] select-none pointer-events-none whitespace-nowrap"
                         >
                             {"Lechshop".split("").map((ch, idx) => (
                                 <span
@@ -374,14 +374,14 @@ export default function ZeninHome() {
 
                         {/* Beat 4: Wide Mascot + Orbit Stage */}
                         <div
-                            className="relative z-20 -mt-12 sm:-mt-20 lg:-mt-24 flex flex-col items-center w-full transition-all duration-[1300ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
+                            className="relative z-20 -mt-8 sm:-mt-12 lg:-mt-16 flex flex-col items-center w-full transition-all duration-[1300ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
                             style={{
                                 willChange: !detailsRevealed ? "transform, opacity" : "auto",
                                 opacity: waveAndMascot ? 1 : 0,
                                 transform: waveAndMascot ? "translate3d(0, 0, 0) scale(1)" : "translate3d(0, 64px, 0) scale(0.92)",
                             }}
                         >
-                            <div className="relative w-full max-w-[760px] h-[260px] sm:h-[310px] lg:h-[330px] flex items-center justify-center">
+                            <div className="relative w-full max-w-[740px] h-[230px] sm:h-[260px] lg:h-[275px] flex items-center justify-center">
                                 <div className="absolute w-64 h-64 rounded-full bg-cyan-400/15 blur-3xl pointer-events-none" />
                                 <LechMascot
                                     theme={mascot.theme}
@@ -405,7 +405,7 @@ export default function ZeninHome() {
                                     <div
                                         onMouseEnter={() => setCalloutPaused(true)}
                                         onMouseLeave={() => setCalloutPaused(false)}
-                                        className={`relative z-30 -mt-4 sm:-mt-5 transition-all duration-500 ${
+                                        className={`relative z-30 -mt-3 sm:-mt-4 transition-all duration-500 ${
                                             detailsRevealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"
                                         }`}
                                     >
@@ -446,7 +446,7 @@ export default function ZeninHome() {
 
                         {/* 2 CTA buttons centered over the silk waves + guide text */}
                         <div
-                            className={`relative z-30 mt-5 flex flex-col items-center gap-2.5 transition-all duration-700 ${
+                            className={`relative z-30 mt-3 flex flex-col items-center gap-2 transition-all duration-700 ${
                                 detailsRevealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"
                             }`}
                         >
@@ -476,7 +476,7 @@ export default function ZeninHome() {
 
                     {/* Beat 6: Bottom-Left Social Proof Glass Card & Bottom-Right Badges */}
                     <div
-                        className={`relative z-30 mt-auto pt-4 pb-2 w-full flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 transition-opacity duration-500 ${
+                        className={`relative z-30 mt-auto pt-2 pb-1 w-full flex flex-col sm:flex-row items-start sm:items-end justify-between gap-3 transition-opacity duration-500 ${
                             detailsRevealed ? "opacity-100" : "opacity-0"
                         }`}
                     >
