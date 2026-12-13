@@ -336,7 +336,7 @@ export default function ZeninHome() {
             </div>
 
             {/* ==================== 1. HERO ==================== */}
-            <section id="trang-chu" className="relative -mt-[68px] sm:-mt-[80px] pt-[68px] sm:pt-[80px] min-h-[100dvh] lg:h-[100dvh] flex flex-col justify-between overflow-hidden">
+            <section id="trang-chu" className="relative -mt-[68px] sm:-mt-[80px] pt-[68px] sm:pt-[80px] min-h-[100dvh] flex flex-col justify-between overflow-hidden">
                 {/* Breathing Top Aurora */}
                 <div className="hero-top-aurora hero-aurora-breathe absolute inset-0 pointer-events-none" />
 
@@ -444,91 +444,91 @@ export default function ZeninHome() {
                             })()}
                         </div>
 
-                        {/* 2 CTA buttons centered over the silk waves + guide text */}
+                        {/* 3-Part Horizontal Row: Left Social Proof + Center CTAs + Right Status Badges */}
                         <div
-                            className={`relative z-30 mt-3 flex flex-col items-center gap-2 transition-all duration-700 ${
+                            className={`relative z-30 mt-4 w-full grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] items-center gap-4 transition-all duration-700 ${
                                 detailsRevealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"
                             }`}
                         >
-                            <div className="flex flex-wrap items-center justify-center gap-3">
-                                <a
-                                    href="#cua-hang"
-                                    className="inline-flex items-center gap-2 px-6 py-2.5 sm:py-3 rounded-full bg-gradient-to-r from-[#67E8F9] via-[#5EEAD4] to-[#67E8F9] hover:brightness-110 text-[#05070A] text-xs sm:text-sm font-bold transition shadow-[0_0_32px_rgba(103,232,249,0.45)]"
-                                >
-                                    <span>Khám phá sản phẩm</span>
-                                    <span>↗</span>
-                                </a>
-                                <a
-                                    href="#cua-hang"
-                                    className="inline-flex items-center gap-2 px-6 py-2.5 sm:py-3 rounded-full bg-[#0C131E]/85 hover:bg-white/[0.12] border border-white/15 backdrop-blur-xl text-white text-xs sm:text-sm font-semibold transition"
-                                >
-                                    <span>Bảng giá dịch vụ</span>
-                                    <span className="text-slate-400">⌄</span>
-                                </a>
-                            </div>
-                            <p className="text-[11px] sm:text-xs text-slate-400/90 text-center px-3">
-                                Rê chuột để mắt xoay 3D • Bấm vào{" "}
-                                <span className="text-cyan-300 font-medium">thẻ sản phẩm</span> hoặc{" "}
-                                <span className="text-cyan-300 font-medium">Mascot</span> để tương tác
-                            </p>
-                        </div>
-                    </div>
-
-                    {/* Beat 6: Bottom-Left Social Proof Glass Card & Bottom-Right Badges */}
-                    <div
-                        className={`relative z-30 mt-auto pt-2 pb-1 w-full flex flex-col sm:flex-row items-start sm:items-end justify-between gap-3 transition-opacity duration-500 ${
-                            detailsRevealed ? "opacity-100" : "opacity-0"
-                        }`}
-                    >
-                        <div className="rounded-full bg-[#0A111A]/85 backdrop-blur-xl border border-white/12 px-3.5 py-2 flex items-center gap-3 shadow-xl">
-                            <div className="flex -space-x-2">
-                                {[
-                                    { label: "HN", cls: "from-cyan-400 to-blue-600", delay: "0ms" },
-                                    { label: "MQ", cls: "from-emerald-400 to-teal-700", delay: "120ms" },
-                                    { label: "TV", cls: "from-amber-400 to-orange-600", delay: "240ms" },
-                                    { label: "KA", cls: "from-fuchsia-400 to-purple-600", delay: "360ms" },
-                                ].map((av) => (
-                                    <div
-                                        key={av.label}
-                                        style={{ animationDelay: av.delay }}
-                                        className={`${
-                                            detailsRevealed ? "proof-avatar-pop" : "opacity-0"
-                                        } w-7 h-7 rounded-full border-2 border-[#05070A] bg-gradient-to-br ${av.cls} flex items-center justify-center text-[9px] font-bold text-white`}
-                                    >
-                                        {av.label}
+                            {/* Left: Social Proof Pill */}
+                            <div className="order-2 lg:order-1 flex justify-center lg:justify-start">
+                                <div className="rounded-full bg-[#0A111A]/85 backdrop-blur-xl border border-white/12 px-3.5 py-2 flex items-center gap-3 shadow-xl">
+                                    <div className="flex -space-x-2">
+                                        {[
+                                            { label: "HN", cls: "from-cyan-400 to-blue-600", delay: "0ms" },
+                                            { label: "MQ", cls: "from-emerald-400 to-teal-700", delay: "120ms" },
+                                            { label: "TV", cls: "from-amber-400 to-orange-600", delay: "240ms" },
+                                            { label: "KA", cls: "from-fuchsia-400 to-purple-600", delay: "360ms" },
+                                        ].map((av) => (
+                                            <div
+                                                key={av.label}
+                                                style={{ animationDelay: av.delay }}
+                                                className={`${
+                                                    detailsRevealed ? "proof-avatar-pop" : "opacity-0"
+                                                } w-7 h-7 rounded-full border-2 border-[#05070A] bg-gradient-to-br ${av.cls} flex items-center justify-center text-[9px] font-bold text-white`}
+                                            >
+                                                {av.label}
+                                            </div>
+                                        ))}
                                     </div>
-                                ))}
-                            </div>
-                            <div>
-                                <div className="text-xs text-white font-semibold flex items-center gap-1.5 whitespace-nowrap">
-                                    <span className="text-amber-400">★</span>
-                                    <span>18.521+ thành viên tin dùng</span>
+                                    <div>
+                                        <div className="text-xs text-white font-semibold flex items-center gap-1.5 whitespace-nowrap">
+                                            <span className="text-amber-400">★</span>
+                                            <span>18.521+ thành viên tin dùng</span>
+                                        </div>
+                                        <div className="text-[10px] text-slate-400">4.9/5 (3.2k đánh giá)</div>
+                                    </div>
                                 </div>
-                                <div className="text-[10px] text-slate-400">4.9/5 (3.2k đánh giá)</div>
                             </div>
-                        </div>
 
-                        <div className="flex flex-col sm:items-end gap-2">
-                            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0B121D]/85 border border-white/12 backdrop-blur-xl text-[11px] font-medium text-slate-200">
-                                <span className="text-amber-300">⚡</span>
-                                <span>Kích hoạt tự động 24/7 • Hỗ trợ 1:1</span>
+                            {/* Center: 2 CTA buttons + guide text */}
+                            <div className="order-1 lg:order-2 flex flex-col items-center gap-2">
+                                <div className="flex flex-wrap items-center justify-center gap-3">
+                                    <a
+                                        href="#cua-hang"
+                                        className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-gradient-to-r from-[#67E8F9] via-[#5EEAD4] to-[#67E8F9] hover:brightness-110 text-[#05070A] text-xs sm:text-sm font-bold transition shadow-[0_0_32px_rgba(103,232,249,0.45)] whitespace-nowrap"
+                                    >
+                                        <span>Khám phá sản phẩm</span>
+                                        <span>↗</span>
+                                    </a>
+                                    <a
+                                        href="#cua-hang"
+                                        className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-[#0C131E]/85 hover:bg-white/[0.12] border border-white/15 backdrop-blur-xl text-white text-xs sm:text-sm font-semibold transition whitespace-nowrap"
+                                    >
+                                        <span>Bảng giá dịch vụ</span>
+                                        <span className="text-slate-400">⌄</span>
+                                    </a>
+                                </div>
+                                <p className="text-[11px] text-slate-400/90 text-center px-2">
+                                    Rê chuột để mắt xoay 3D • Bấm vào{" "}
+                                    <span className="text-cyan-300 font-medium">thẻ sản phẩm</span> hoặc{" "}
+                                    <span className="text-cyan-300 font-medium">Mascot</span> để tương tác
+                                </p>
                             </div>
-                            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-                                <button
-                                    onClick={startIntroChoreography}
-                                    className="text-[11px] font-mono text-slate-500 hover:text-cyan-300 transition cursor-pointer"
-                                    title="Xem lại hiệu ứng mở màn"
-                                >
-                                    ↺ Xem intro
-                                </button>
-                                <a href="#cua-hang" className="text-[11px] font-mono uppercase tracking-[0.18em] text-slate-400 hover:text-cyan-300 transition">
-                                    CUỘN ĐỂ KHÁM PHÁ ↓
-                                </a>
-                                <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0B121D]/90 border border-white/12 backdrop-blur-xl text-[11px] font-medium text-slate-200">
-                                    <svg className="w-3.5 h-3.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
-                                    </svg>
-                                    <span>Hệ thống bảo mật 256-bit</span>
+
+                            {/* Right: Status Badges */}
+                            <div className="order-3 flex flex-col items-center lg:items-end gap-2">
+                                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0B121D]/85 border border-white/12 backdrop-blur-xl text-[11px] font-medium text-slate-200 whitespace-nowrap">
+                                    <span className="text-amber-300">⚡</span>
+                                    <span>Kích hoạt tự động 24/7 • Hỗ trợ 1:1</span>
+                                </div>
+                                <div className="flex flex-wrap items-center justify-center lg:justify-end gap-3">
+                                    <button
+                                        onClick={startIntroChoreography}
+                                        className="text-[11px] font-mono text-slate-500 hover:text-cyan-300 transition cursor-pointer"
+                                        title="Xem lại hiệu ứng mở màn"
+                                    >
+                                        ↺ Xem intro
+                                    </button>
+                                    <a href="#cua-hang" className="text-[11px] font-mono uppercase tracking-[0.16em] text-slate-400 hover:text-cyan-300 transition whitespace-nowrap">
+                                        CUỘN ĐỂ KHÁM PHÁ ↓
+                                    </a>
+                                    <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0B121D]/90 border border-white/12 backdrop-blur-xl text-[11px] font-medium text-slate-200 whitespace-nowrap">
+                                        <svg className="w-3.5 h-3.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                                            <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                                        </svg>
+                                        <span>Hệ thống bảo mật 256-bit</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
