@@ -57,11 +57,26 @@ export function ZeninHeader() {
     return (
         <header className="sticky top-0 z-40 w-full bg-[#070709]/80 backdrop-blur-xl border-b border-white/[0.07] text-white">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
-                {/* Left: Isometric Cube Logo + Nav */}
-                <div className="flex items-center gap-8">
+                {/* Left: Hamburger + Isometric Cube Logo + LECHSHOP + Nav */}
+                <div className="flex items-center gap-6 lg:gap-8">
+                    <button
+                        type="button"
+                        onClick={() => setMenuOpen((v) => !v)}
+                        aria-label="Menu"
+                        className="w-9 h-9 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/12 flex items-center justify-center text-zinc-300 hover:text-white transition cursor-pointer shrink-0"
+                    >
+                        <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                            {menuOpen ? (
+                                <path strokeLinecap="round" d="M6 6l12 12M18 6L6 18" />
+                            ) : (
+                                <path strokeLinecap="round" d="M4 7h16M4 12h16M4 17h16" />
+                            )}
+                        </svg>
+                    </button>
+
                     <Link href="/" className="flex items-center gap-2.5 group shrink-0">
-                        <div className="w-9 h-9 rounded-xl bg-white/[0.06] border border-white/15 flex items-center justify-center group-hover:border-white/35 transition-colors">
-                            <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none">
+                        <div className="w-8 h-8 rounded-lg bg-white/[0.06] border border-white/15 flex items-center justify-center group-hover:border-white/35 transition-colors">
+                            <svg className="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none">
                                 <path
                                     d="M12 2L20.5 7V17L12 22L3.5 17V7L12 2Z"
                                     stroke="currentColor"
@@ -76,93 +91,62 @@ export function ZeninHeader() {
                                 />
                             </svg>
                         </div>
-                        <span className="font-display font-bold text-lg sm:text-xl tracking-tight text-white">
-                            lechshop
+                        <span className="font-display font-bold text-base sm:text-lg tracking-wider text-white">
+                            LECHSHOP
                         </span>
                     </Link>
 
-                    <nav className="hidden md:flex items-center gap-1">
-                        <Link
-                            href={anchor("#san-pham")}
-                            className="px-3.5 py-2 rounded-full text-sm font-medium text-white bg-white/[0.08] border border-white/10"
-                        >
+                    <nav className="hidden lg:flex items-center gap-5 text-[13px] font-medium text-zinc-400">
+                        <Link href={anchor("#san-pham")} className="text-white hover:text-white transition-colors">
                             {isEn ? "Store" : "Cửa hàng"}
                         </Link>
-                        <Link
-                            href={anchor("#san-pham")}
-                            className="px-3.5 py-2 rounded-full text-sm font-medium text-zinc-400 hover:text-white transition-colors"
-                        >
+                        <Link href={anchor("#san-pham")} className="hover:text-white transition-colors">
                             {isEn ? "Products" : "Sản phẩm"}
                         </Link>
-                        <Link
-                            href={anchor("#dac-quyen")}
-                            className="px-3.5 py-2 rounded-full text-sm font-medium text-zinc-400 hover:text-white transition-colors"
-                        >
-                            {isEn ? "Perks" : "Đặc quyền"}
+                        <Link href="/bang-gia" className="hover:text-white transition-colors">
+                            {isEn ? "Pricing" : "Bảng giá"}
                         </Link>
-                        <Link
-                            href={anchor("#thanh-toan")}
-                            className="px-3.5 py-2 rounded-full text-sm font-medium text-zinc-400 hover:text-white transition-colors"
-                        >
-                            {isEn ? "Guarantee" : "Cam kết"}
+                        <Link href={anchor("#dac-quyen")} className="hover:text-white transition-colors">
+                            {isEn ? "Services" : "Dịch vụ"}
+                        </Link>
+                        <Link href={anchor("#thanh-toan")} className="hover:text-white transition-colors">
+                            API
+                        </Link>
+                        <Link href="/tin-tuc" className="hover:text-white transition-colors">
+                            Blog
                         </Link>
                     </nav>
                 </div>
 
-                {/* Right: Currency + White Deposit Pill + Avatar/Login + Mobile Hamburger */}
-                <div ref={rightRef} className="relative flex items-center gap-2.5 sm:gap-3">
-                    {/* Currency Dropdown */}
-                    <div className="relative hidden sm:block">
-                        <button
-                            type="button"
-                            onClick={() => setOpenDropdown((v) => (v === "currency" ? null : "currency"))}
-                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs font-medium text-zinc-300 transition cursor-pointer"
-                        >
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                            <span>{currency === "VND" ? "VND ₫" : "USD $"}</span>
-                        </button>
-                        {openDropdown === "currency" && (
-                            <div className="absolute right-0 mt-2 w-44 rounded-2xl bg-[#111216] border border-white/15 shadow-2xl p-1.5 z-50">
-                                {[
-                                    { code: "VND" as const, label: "VND (₫) — Việt Nam" },
-                                    { code: "USD" as const, label: "USD ($) — Global" },
-                                ].map((item) => (
-                                    <button
-                                        key={item.code}
-                                        type="button"
-                                        onClick={() => selectCurrency(item.code)}
-                                        className={`w-full px-3 py-2 rounded-xl text-left text-xs transition cursor-pointer ${
-                                            currency === item.code
-                                                ? "bg-white text-[#070709] font-semibold"
-                                                : "text-zinc-300 hover:bg-white/[0.06] hover:text-white"
-                                        }`}
-                                    >
-                                        {item.label}
-                                    </button>
-                                ))}
-                            </div>
-                        )}
-                    </div>
-
-                    {/* Primary White Pill Deposit Button */}
+                {/* Right: + Nạp tiền + Mua ngay + Avatar/Login + Bell + Support */}
+                <div ref={rightRef} className="relative flex items-center gap-2 sm:gap-2.5">
                     <button
                         type="button"
                         onClick={openDeposit}
-                        className="flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full bg-white text-[#070709] hover:bg-zinc-200 active:scale-[0.98] transition-all text-xs sm:text-sm font-semibold shadow-sm cursor-pointer"
+                        className="flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl bg-white text-[#070709] hover:bg-zinc-200 active:scale-[0.98] transition-all text-xs sm:text-[13px] font-semibold shadow-sm cursor-pointer"
                     >
-                        <span className="font-bold">{formatPrice(user?.balance ?? 0)}</span>
-                        <span className="w-[1px] h-3.5 bg-black/20" />
-                        <span>{isEn ? "+ Top up" : "+ Nạp"}</span>
+                        <span>+</span>
+                        <span>{isEn ? "Top up" : "Nạp tiền"}</span>
                     </button>
+
+                    <Link
+                        href={anchor("#san-pham")}
+                        className="hidden sm:inline-flex items-center px-3.5 py-2 rounded-xl bg-[#14151A] hover:bg-[#1C1E26] border border-white/12 text-xs sm:text-[13px] font-semibold text-white transition"
+                    >
+                        {isEn ? "Buy now" : "Mua ngay"}
+                    </Link>
 
                     {/* Login Button OR User Avatar Pill */}
                     {!user ? (
                         <button
                             type="button"
                             onClick={openAuth}
-                            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#14151A] hover:bg-[#1C1E26] border border-white/12 text-xs sm:text-sm font-semibold text-white transition cursor-pointer"
+                            className="w-9 h-9 rounded-full bg-[#14151A] hover:bg-[#1C1E26] border border-white/15 text-xs font-bold text-white flex items-center justify-center transition cursor-pointer"
+                            title={isEn ? "Sign in" : "Đăng nhập"}
                         >
-                            <span>{isEn ? "Sign in" : "Đăng nhập"}</span>
+                            <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.25a7.5 7.5 0 0115 0" />
+                            </svg>
                         </button>
                     ) : (
                         <div className="relative">
@@ -247,21 +231,26 @@ export function ZeninHeader() {
                         </div>
                     )}
 
-                    {/* Mobile Hamburger */}
+                    {/* Bell & Support Circles */}
                     <button
                         type="button"
-                        onClick={() => setMenuOpen((v) => !v)}
-                        aria-label="Menu"
-                        className="md:hidden w-9 h-9 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center text-white"
+                        onClick={() => openLookup()}
+                        aria-label="Tra cứu đơn"
+                        className="hidden sm:flex w-9 h-9 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/12 items-center justify-center text-zinc-300 hover:text-white transition cursor-pointer"
                     >
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                            {menuOpen ? (
-                                <path strokeLinecap="round" d="M6 6l12 12M18 6L6 18" />
-                            ) : (
-                                <path strokeLinecap="round" d="M4 7h16M4 12h16M4 17h16" />
-                            )}
+                        <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
                         </svg>
                     </button>
+                    <Link
+                        href="/ho-tro"
+                        aria-label="Hỗ trợ"
+                        className="hidden sm:flex w-9 h-9 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/12 items-center justify-center text-zinc-300 hover:text-white transition"
+                    >
+                        <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
+                        </svg>
+                    </Link>
                 </div>
             </div>
 

@@ -103,33 +103,33 @@ export default function ZeninHome() {
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
                         {/* Left Column */}
                         <div className="lg:col-span-6 space-y-6 text-left z-10">
-                            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-zinc-300">
-                                <span className="w-1.5 h-1.5 rounded-full bg-white" />
-                                <span>Kho tài khoản AI &amp; dịch vụ số chính hãng</span>
-                            </div>
-
-                            <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-[56px] leading-[1.08] tracking-[-0.03em] text-white">
-                                Hệ sinh thái tài khoản AI &amp; dịch vụ số tối ưu
+                            <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-[58px] leading-[1.08] tracking-[-0.03em] bg-gradient-to-b from-white via-white to-zinc-400 bg-clip-text text-transparent">
+                                Hệ sinh thái dịch vụ số tối ưu
                             </h1>
 
                             <p className="text-base sm:text-lg text-zinc-400 max-w-xl leading-relaxed font-normal">
-                                Kích hoạt tự động 30 giây. Bảo hành 1 đổi 1 minh bạch, tiết kiệm đến 70% chi phí cho công việc và sáng tạo.
+                                Kho tài khoản AI &amp; dịch vụ số chính hãng. Kích hoạt tự động 24/7. Hỗ trợ 1:1.
                             </p>
 
                             <div className="pt-2 flex flex-wrap items-center gap-3.5">
-                                <a
-                                    href="#san-pham"
-                                    className="px-7 py-3.5 rounded-xl bg-white text-[#070709] hover:bg-zinc-200 active:scale-[0.98] transition-all font-semibold text-sm sm:text-base shadow-[0_10px_30px_-10px_rgba(255,255,255,0.35)]"
-                                >
-                                    Khám phá sản phẩm
-                                </a>
                                 <button
                                     type="button"
                                     onClick={openDeposit}
-                                    className="px-7 py-3.5 rounded-xl bg-[#14151A] hover:bg-[#1C1E26] text-white border border-white/12 hover:border-white/25 active:scale-[0.98] transition-all font-semibold text-sm sm:text-base cursor-pointer"
+                                    className="px-7 py-3.5 rounded-xl bg-white text-[#070709] hover:bg-zinc-200 active:scale-[0.98] transition-all font-semibold text-sm sm:text-base shadow-[0_10px_30px_-10px_rgba(255,255,255,0.35)] cursor-pointer"
                                 >
-                                    Nạp tiền ngay
+                                    Bắt đầu ngay
                                 </button>
+                                <a
+                                    href="#san-pham"
+                                    className="px-7 py-3.5 rounded-xl bg-[#14151A] hover:bg-[#1C1E26] text-white border border-white/12 hover:border-white/25 active:scale-[0.98] transition-all font-semibold text-sm sm:text-base"
+                                >
+                                    Khám phá sản phẩm →
+                                </a>
+                            </div>
+
+                            <div className="pt-1 flex items-center gap-2 text-xs sm:text-sm text-zinc-400">
+                                <span className="text-zinc-300">★</span>
+                                <span>18.521+ thành viên tin dùng • Đánh giá 4.9/5</span>
                             </div>
                         </div>
 
@@ -346,55 +346,16 @@ export default function ZeninHome() {
                     </div>
                 </div>
 
-                {/* 2. INFINITE SMOOTH MARQUEE BAR */}
-                <div className="w-full border-t border-white/[0.06] bg-white/[0.015] py-4 mt-8 overflow-hidden">
-                    <div className="marquee-track flex items-center gap-12 sm:gap-16 text-zinc-400 text-sm font-medium">
-                        {[0, 1].map((dup) => (
-                            <div key={dup} className="flex items-center gap-12 sm:gap-16">
-                                <div className="flex items-center gap-2.5">
-                                    <span className="text-white font-display font-bold">18.521+</span>
-                                    <span>Thành viên tin dùng</span>
-                                </div>
-                                <span className="text-zinc-700">•</span>
-                                <div className="flex items-center gap-2">
-                                    <span className="text-amber-400">★ 4.9/5</span>
-                                    <span>Đánh giá thực tế (3.2k+)</span>
-                                </div>
-                                <span className="text-zinc-700">•</span>
-                                <div className="flex items-center gap-2">
-                                    <svg
-                                        className="w-4 h-4 text-white"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="2"
-                                        viewBox="0 0 24 24"
-                                    >
-                                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
-                                    </svg>
-                                    <span>Kích hoạt tự động 30 giây</span>
-                                </div>
-                                <span className="text-zinc-700">•</span>
-                                <div className="flex items-center gap-2">
-                                    <svg
-                                        className="w-4 h-4 text-white"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="2"
-                                        viewBox="0 0 24 24"
-                                    >
-                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                                    </svg>
-                                    <span>Bảo hành 1 đổi 1 trọn gói</span>
-                                </div>
-                                <span className="text-zinc-700">•</span>
-                                <div className="flex items-center gap-2">
-                                    <span className="text-white font-semibold">VietQR • PayPal • USDT</span>
-                                    <span>Nạp tự động 24/7</span>
-                                </div>
-                                <span className="text-zinc-700">•</span>
-                                <div>Bảo mật SSL 256-bit</div>
-                            </div>
-                        ))}
+                {/* 2. BOTTOM PARTNER / BRAND STRIP */}
+                <div className="w-full border-t border-white/[0.06] bg-white/[0.015] py-5 mt-8 overflow-hidden">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-center sm:justify-between gap-6 sm:gap-10 text-zinc-400 text-sm sm:text-base font-display font-semibold tracking-tight">
+                        <span className="hover:text-white transition-colors">ChatGPT</span>
+                        <span className="hover:text-white transition-colors">Midjourney</span>
+                        <span className="italic hover:text-white transition-colors">Canva</span>
+                        <span className="hover:text-white transition-colors">CapCut</span>
+                        <span className="tracking-wider font-extrabold hover:text-white transition-colors">NETFLIX</span>
+                        <span className="hover:text-white transition-colors">Spotify</span>
+                        <span className="hover:text-white transition-colors">SePay</span>
                     </div>
                 </div>
             </section>
