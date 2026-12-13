@@ -4,8 +4,9 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = "file:./dev.db"
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 model AdminUser {
@@ -31,6 +32,8 @@ model PremiumProduct {
   isFeatured       Boolean  @default(false)
   createdAt        DateTime @default(now())
   updatedAt        DateTime @updatedAt
+
+  relatedPosts Post[] @relation("PostRelatedProducts")
 }
 
 enum SocialPlatform {
@@ -271,19 +274,52 @@ model Order {
 enum PostStatus {
   DRAFT
   PUBLISHED
+  HIDDEN
 }
 
 model Post {
-  id          String     @id @default(cuid())
-  title       String
-  slug        String     @unique
-  excerpt     String?
-  content     String
-  thumbnail   String?
-  status      PostStatus @default(DRAFT)
+  id           String     @id @default(cuid())
+  title        String
+  slug         String     @unique
+  excerpt      String?
+  content      String
+  thumbnail    String? // Original image link
+  thumbnailUrl String? // Processed/Resized image link
+  status       PostStatus @default(DRAFT)
+  viewCount    Int        @default(0)
+  isFeatured   Boolean    @default(false)
+
+  metaTitle       String?
+  metaDescription String?
+  ogImage         String?
+
+  categoryId      String
+  category        Category         @relation(fields: [categoryId], references: [id])
+  tags            Tag[]            @relation("PostTags")
+  relatedProducts PremiumProduct[] @relation("PostRelatedProducts")
+
   publishedAt DateTime?
-  createdAt   DateTime   @default(now())
-  updatedAt   DateTime   @updatedAt
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Category {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  status    String   @default("active") // active | inactive
+  posts     Post[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Tag {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  posts     Post[]   @relation("PostTags")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model FAQ {
@@ -366,6 +402,7 @@ model DiscountCode {
   applyTo           String   @default("all") // "all" | "specific_products"
   isPublic          Boolean  @default(false)
   createdByAdminId  String?
+  productId         String? // Gắn với 1 SP duy nhất cho loại student
   isActive          Boolean  @default(true)
   expiresAt         DateTime
   createdAt         DateTime @default(now())
@@ -420,6 +457,48 @@ model ReferralCode {
   updatedAt DateTime       @updatedAt
 
   clicks ReferralClick[]
+}
+
+model AffiliateUser {
+  id           String   @id @default(cuid())
+  phone        String   @unique // Số điện thoại = tài khoản đăng nhập
+  password     String // Mật khẩu hash (bcrypt)
+  fullName     String?
+  referralCode String   @unique // Mã giới thiệu cá nhân (VD: LECH39568)
+  balance      Int      @default(0) // Số dư ví (VNĐ)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([phone])
+  @@index([referralCode])
+}
+
+model DepositOrder {
+  id             String   @id @default(cuid())
+  orderCode      String   @unique
+  userId         String?
+  userPhone      String?
+  gateway        String // BANK | PAYPAL | CRYPTO
+  network        String? // TRC20 | BEP20
+  amountOriginal Float
+  currency       String // VND | USD
+  amountVnd      Int
+  bonusPercent   Int      @default(0)
+  bonusVnd       Int      @default(0)
+  totalVnd       Int
+  promoCode      String?
+  status         String   @default("PENDING") // PENDING | SUCCESS | FAILED | EXPIRED
+  externalId     String?
+  payUrl         String?
+  walletAddress  String?
+  qrUrl          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([orderCode])
+  @@index([userId])
+  @@index([externalId])
 }
 
 model ReferralClick {

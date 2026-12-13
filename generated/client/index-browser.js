@@ -115,6 +115,9 @@ Prisma.NullTypes = {
  */
 
 exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
+  ReadUncommitted: 'ReadUncommitted',
+  ReadCommitted: 'ReadCommitted',
+  RepeatableRead: 'RepeatableRead',
   Serializable: 'Serializable'
 });
 
@@ -410,7 +413,31 @@ exports.Prisma.AffiliateUserScalarFieldEnum = {
   password: 'password',
   fullName: 'fullName',
   referralCode: 'referralCode',
+  balance: 'balance',
   isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.DepositOrderScalarFieldEnum = {
+  id: 'id',
+  orderCode: 'orderCode',
+  userId: 'userId',
+  userPhone: 'userPhone',
+  gateway: 'gateway',
+  network: 'network',
+  amountOriginal: 'amountOriginal',
+  currency: 'currency',
+  amountVnd: 'amountVnd',
+  bonusPercent: 'bonusPercent',
+  bonusVnd: 'bonusVnd',
+  totalVnd: 'totalVnd',
+  promoCode: 'promoCode',
+  status: 'status',
+  externalId: 'externalId',
+  payUrl: 'payUrl',
+  walletAddress: 'walletAddress',
+  qrUrl: 'qrUrl',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -521,6 +548,11 @@ exports.Prisma.NullableJsonNullValueInput = {
   JsonNull: Prisma.JsonNull
 };
 
+exports.Prisma.QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+};
+
 exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
@@ -530,11 +562,6 @@ exports.Prisma.JsonNullValueFilter = {
   DbNull: Prisma.DbNull,
   JsonNull: Prisma.JsonNull,
   AnyNull: Prisma.AnyNull
-};
-
-exports.Prisma.QueryMode = {
-  default: 'default',
-  insensitive: 'insensitive'
 };
 exports.FulfillmentAction = exports.$Enums.FulfillmentAction = {
   DELIVER: 'DELIVER',
@@ -634,6 +661,7 @@ exports.Prisma.ModelName = {
   CouponUsageLog: 'CouponUsageLog',
   ReferralCode: 'ReferralCode',
   AffiliateUser: 'AffiliateUser',
+  DepositOrder: 'DepositOrder',
   ReferralClick: 'ReferralClick',
   ReferralAttribution: 'ReferralAttribution',
   Commission: 'Commission',

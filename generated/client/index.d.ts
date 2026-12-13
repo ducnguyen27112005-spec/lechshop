@@ -129,6 +129,11 @@ export type ReferralCode = $Result.DefaultSelection<Prisma.$ReferralCodePayload>
  */
 export type AffiliateUser = $Result.DefaultSelection<Prisma.$AffiliateUserPayload>
 /**
+ * Model DepositOrder
+ * 
+ */
+export type DepositOrder = $Result.DefaultSelection<Prisma.$DepositOrderPayload>
+/**
  * Model ReferralClick
  * 
  */
@@ -705,6 +710,16 @@ export class PrismaClient<
   get affiliateUser(): Prisma.AffiliateUserDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.depositOrder`: Exposes CRUD operations for the **DepositOrder** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more DepositOrders
+    * const depositOrders = await prisma.depositOrder.findMany()
+    * ```
+    */
+  get depositOrder(): Prisma.DepositOrderDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.referralClick`: Exposes CRUD operations for the **ReferralClick** model.
     * Example usage:
     * ```ts
@@ -1257,6 +1272,7 @@ export namespace Prisma {
     CouponUsageLog: 'CouponUsageLog',
     ReferralCode: 'ReferralCode',
     AffiliateUser: 'AffiliateUser',
+    DepositOrder: 'DepositOrder',
     ReferralClick: 'ReferralClick',
     ReferralAttribution: 'ReferralAttribution',
     Commission: 'Commission',
@@ -1284,7 +1300,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "adminUser" | "premiumProduct" | "socialCategory" | "socialService" | "socialPlan" | "socialOrder" | "socialOrderEvent" | "socialOrderFulfillment" | "supplier" | "orderFulfillment" | "inventoryItem" | "order" | "post" | "category" | "tag" | "fAQ" | "setting" | "banner" | "transaction" | "discountCode" | "couponUsageLog" | "referralCode" | "affiliateUser" | "referralClick" | "referralAttribution" | "commission" | "affiliateLog" | "wallet" | "withdrawRequest" | "studentRequest" | "studentBenefit" | "studentDiscountConfig"
+      modelProps: "adminUser" | "premiumProduct" | "socialCategory" | "socialService" | "socialPlan" | "socialOrder" | "socialOrderEvent" | "socialOrderFulfillment" | "supplier" | "orderFulfillment" | "inventoryItem" | "order" | "post" | "category" | "tag" | "fAQ" | "setting" | "banner" | "transaction" | "discountCode" | "couponUsageLog" | "referralCode" | "affiliateUser" | "depositOrder" | "referralClick" | "referralAttribution" | "commission" | "affiliateLog" | "wallet" | "withdrawRequest" | "studentRequest" | "studentBenefit" | "studentDiscountConfig"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2990,6 +3006,80 @@ export namespace Prisma {
           }
         }
       }
+      DepositOrder: {
+        payload: Prisma.$DepositOrderPayload<ExtArgs>
+        fields: Prisma.DepositOrderFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.DepositOrderFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DepositOrderPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.DepositOrderFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DepositOrderPayload>
+          }
+          findFirst: {
+            args: Prisma.DepositOrderFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DepositOrderPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.DepositOrderFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DepositOrderPayload>
+          }
+          findMany: {
+            args: Prisma.DepositOrderFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DepositOrderPayload>[]
+          }
+          create: {
+            args: Prisma.DepositOrderCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DepositOrderPayload>
+          }
+          createMany: {
+            args: Prisma.DepositOrderCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.DepositOrderCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DepositOrderPayload>[]
+          }
+          delete: {
+            args: Prisma.DepositOrderDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DepositOrderPayload>
+          }
+          update: {
+            args: Prisma.DepositOrderUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DepositOrderPayload>
+          }
+          deleteMany: {
+            args: Prisma.DepositOrderDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.DepositOrderUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.DepositOrderUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DepositOrderPayload>[]
+          }
+          upsert: {
+            args: Prisma.DepositOrderUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DepositOrderPayload>
+          }
+          aggregate: {
+            args: Prisma.DepositOrderAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateDepositOrder>
+          }
+          groupBy: {
+            args: Prisma.DepositOrderGroupByArgs<ExtArgs>
+            result: $Utils.Optional<DepositOrderGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.DepositOrderCountArgs<ExtArgs>
+            result: $Utils.Optional<DepositOrderCountAggregateOutputType> | number
+          }
+        }
+      }
       ReferralClick: {
         payload: Prisma.$ReferralClickPayload<ExtArgs>
         fields: Prisma.ReferralClickFieldRefs
@@ -3775,6 +3865,7 @@ export namespace Prisma {
     couponUsageLog?: CouponUsageLogOmit
     referralCode?: ReferralCodeOmit
     affiliateUser?: AffiliateUserOmit
+    depositOrder?: DepositOrderOmit
     referralClick?: ReferralClickOmit
     referralAttribution?: ReferralAttributionOmit
     commission?: CommissionOmit
@@ -5122,6 +5213,7 @@ export namespace Prisma {
      * The data used to create many AdminUsers.
      */
     data: AdminUserCreateManyInput | AdminUserCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -5140,6 +5232,7 @@ export namespace Prisma {
      * The data used to create many AdminUsers.
      */
     data: AdminUserCreateManyInput | AdminUserCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -6279,6 +6372,7 @@ export namespace Prisma {
      * The data used to create many PremiumProducts.
      */
     data: PremiumProductCreateManyInput | PremiumProductCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -6297,6 +6391,7 @@ export namespace Prisma {
      * The data used to create many PremiumProducts.
      */
     data: PremiumProductCreateManyInput | PremiumProductCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -7420,6 +7515,7 @@ export namespace Prisma {
      * The data used to create many SocialCategories.
      */
     data: SocialCategoryCreateManyInput | SocialCategoryCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -7438,6 +7534,7 @@ export namespace Prisma {
      * The data used to create many SocialCategories.
      */
     data: SocialCategoryCreateManyInput | SocialCategoryCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -8627,6 +8724,7 @@ export namespace Prisma {
      * The data used to create many SocialServices.
      */
     data: SocialServiceCreateManyInput | SocialServiceCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -8645,6 +8743,7 @@ export namespace Prisma {
      * The data used to create many SocialServices.
      */
     data: SocialServiceCreateManyInput | SocialServiceCreateManyInput[]
+    skipDuplicates?: boolean
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -9877,6 +9976,7 @@ export namespace Prisma {
      * The data used to create many SocialPlans.
      */
     data: SocialPlanCreateManyInput | SocialPlanCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -9895,6 +9995,7 @@ export namespace Prisma {
      * The data used to create many SocialPlans.
      */
     data: SocialPlanCreateManyInput | SocialPlanCreateManyInput[]
+    skipDuplicates?: boolean
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -11184,6 +11285,7 @@ export namespace Prisma {
      * The data used to create many SocialOrders.
      */
     data: SocialOrderCreateManyInput | SocialOrderCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -11202,6 +11304,7 @@ export namespace Prisma {
      * The data used to create many SocialOrders.
      */
     data: SocialOrderCreateManyInput | SocialOrderCreateManyInput[]
+    skipDuplicates?: boolean
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -12302,6 +12405,7 @@ export namespace Prisma {
      * The data used to create many SocialOrderEvents.
      */
     data: SocialOrderEventCreateManyInput | SocialOrderEventCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -12320,6 +12424,7 @@ export namespace Prisma {
      * The data used to create many SocialOrderEvents.
      */
     data: SocialOrderEventCreateManyInput | SocialOrderEventCreateManyInput[]
+    skipDuplicates?: boolean
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -13397,6 +13502,7 @@ export namespace Prisma {
      * The data used to create many SocialOrderFulfillments.
      */
     data: SocialOrderFulfillmentCreateManyInput | SocialOrderFulfillmentCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -13415,6 +13521,7 @@ export namespace Prisma {
      * The data used to create many SocialOrderFulfillments.
      */
     data: SocialOrderFulfillmentCreateManyInput | SocialOrderFulfillmentCreateManyInput[]
+    skipDuplicates?: boolean
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -14479,6 +14586,7 @@ export namespace Prisma {
      * The data used to create many Suppliers.
      */
     data: SupplierCreateManyInput | SupplierCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -14497,6 +14605,7 @@ export namespace Prisma {
      * The data used to create many Suppliers.
      */
     data: SupplierCreateManyInput | SupplierCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -15661,6 +15770,7 @@ export namespace Prisma {
      * The data used to create many OrderFulfillments.
      */
     data: OrderFulfillmentCreateManyInput | OrderFulfillmentCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -15679,6 +15789,7 @@ export namespace Prisma {
      * The data used to create many OrderFulfillments.
      */
     data: OrderFulfillmentCreateManyInput | OrderFulfillmentCreateManyInput[]
+    skipDuplicates?: boolean
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -16827,6 +16938,7 @@ export namespace Prisma {
      * The data used to create many InventoryItems.
      */
     data: InventoryItemCreateManyInput | InventoryItemCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -16845,6 +16957,7 @@ export namespace Prisma {
      * The data used to create many InventoryItems.
      */
     data: InventoryItemCreateManyInput | InventoryItemCreateManyInput[]
+    skipDuplicates?: boolean
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -18036,6 +18149,7 @@ export namespace Prisma {
      * The data used to create many Orders.
      */
     data: OrderCreateManyInput | OrderCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -18054,6 +18168,7 @@ export namespace Prisma {
      * The data used to create many Orders.
      */
     data: OrderCreateManyInput | OrderCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -19308,6 +19423,7 @@ export namespace Prisma {
      * The data used to create many Posts.
      */
     data: PostCreateManyInput | PostCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -19326,6 +19442,7 @@ export namespace Prisma {
      * The data used to create many Posts.
      */
     data: PostCreateManyInput | PostCreateManyInput[]
+    skipDuplicates?: boolean
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -20421,6 +20538,7 @@ export namespace Prisma {
      * The data used to create many Categories.
      */
     data: CategoryCreateManyInput | CategoryCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -20439,6 +20557,7 @@ export namespace Prisma {
      * The data used to create many Categories.
      */
     data: CategoryCreateManyInput | CategoryCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -21489,6 +21608,7 @@ export namespace Prisma {
      * The data used to create many Tags.
      */
     data: TagCreateManyInput | TagCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -21507,6 +21627,7 @@ export namespace Prisma {
      * The data used to create many Tags.
      */
     data: TagCreateManyInput | TagCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -22582,6 +22703,7 @@ export namespace Prisma {
      * The data used to create many FAQS.
      */
     data: FAQCreateManyInput | FAQCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -22600,6 +22722,7 @@ export namespace Prisma {
      * The data used to create many FAQS.
      */
     data: FAQCreateManyInput | FAQCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -23606,6 +23729,7 @@ export namespace Prisma {
      * The data used to create many Settings.
      */
     data: SettingCreateManyInput | SettingCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -23624,6 +23748,7 @@ export namespace Prisma {
      * The data used to create many Settings.
      */
     data: SettingCreateManyInput | SettingCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -24672,6 +24797,7 @@ export namespace Prisma {
      * The data used to create many Banners.
      */
     data: BannerCreateManyInput | BannerCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -24690,6 +24816,7 @@ export namespace Prisma {
      * The data used to create many Banners.
      */
     data: BannerCreateManyInput | BannerCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -25794,6 +25921,7 @@ export namespace Prisma {
      * The data used to create many Transactions.
      */
     data: TransactionCreateManyInput | TransactionCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -25812,6 +25940,7 @@ export namespace Prisma {
      * The data used to create many Transactions.
      */
     data: TransactionCreateManyInput | TransactionCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -27011,6 +27140,7 @@ export namespace Prisma {
      * The data used to create many DiscountCodes.
      */
     data: DiscountCodeCreateManyInput | DiscountCodeCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -27029,6 +27159,7 @@ export namespace Prisma {
      * The data used to create many DiscountCodes.
      */
     data: DiscountCodeCreateManyInput | DiscountCodeCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -28143,6 +28274,7 @@ export namespace Prisma {
      * The data used to create many CouponUsageLogs.
      */
     data: CouponUsageLogCreateManyInput | CouponUsageLogCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -28161,6 +28293,7 @@ export namespace Prisma {
      * The data used to create many CouponUsageLogs.
      */
     data: CouponUsageLogCreateManyInput | CouponUsageLogCreateManyInput[]
+    skipDuplicates?: boolean
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -29208,6 +29341,7 @@ export namespace Prisma {
      * The data used to create many ReferralCodes.
      */
     data: ReferralCodeCreateManyInput | ReferralCodeCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -29226,6 +29360,7 @@ export namespace Prisma {
      * The data used to create many ReferralCodes.
      */
     data: ReferralCodeCreateManyInput | ReferralCodeCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -29413,8 +29548,18 @@ export namespace Prisma {
 
   export type AggregateAffiliateUser = {
     _count: AffiliateUserCountAggregateOutputType | null
+    _avg: AffiliateUserAvgAggregateOutputType | null
+    _sum: AffiliateUserSumAggregateOutputType | null
     _min: AffiliateUserMinAggregateOutputType | null
     _max: AffiliateUserMaxAggregateOutputType | null
+  }
+
+  export type AffiliateUserAvgAggregateOutputType = {
+    balance: number | null
+  }
+
+  export type AffiliateUserSumAggregateOutputType = {
+    balance: number | null
   }
 
   export type AffiliateUserMinAggregateOutputType = {
@@ -29423,6 +29568,7 @@ export namespace Prisma {
     password: string | null
     fullName: string | null
     referralCode: string | null
+    balance: number | null
     isActive: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -29434,6 +29580,7 @@ export namespace Prisma {
     password: string | null
     fullName: string | null
     referralCode: string | null
+    balance: number | null
     isActive: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -29445,6 +29592,7 @@ export namespace Prisma {
     password: number
     fullName: number
     referralCode: number
+    balance: number
     isActive: number
     createdAt: number
     updatedAt: number
@@ -29452,12 +29600,21 @@ export namespace Prisma {
   }
 
 
+  export type AffiliateUserAvgAggregateInputType = {
+    balance?: true
+  }
+
+  export type AffiliateUserSumAggregateInputType = {
+    balance?: true
+  }
+
   export type AffiliateUserMinAggregateInputType = {
     id?: true
     phone?: true
     password?: true
     fullName?: true
     referralCode?: true
+    balance?: true
     isActive?: true
     createdAt?: true
     updatedAt?: true
@@ -29469,6 +29626,7 @@ export namespace Prisma {
     password?: true
     fullName?: true
     referralCode?: true
+    balance?: true
     isActive?: true
     createdAt?: true
     updatedAt?: true
@@ -29480,6 +29638,7 @@ export namespace Prisma {
     password?: true
     fullName?: true
     referralCode?: true
+    balance?: true
     isActive?: true
     createdAt?: true
     updatedAt?: true
@@ -29524,6 +29683,18 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+     * Select which fields to average
+    **/
+    _avg?: AffiliateUserAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: AffiliateUserSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: AffiliateUserMinAggregateInputType
@@ -29554,6 +29725,8 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: AffiliateUserCountAggregateInputType | true
+    _avg?: AffiliateUserAvgAggregateInputType
+    _sum?: AffiliateUserSumAggregateInputType
     _min?: AffiliateUserMinAggregateInputType
     _max?: AffiliateUserMaxAggregateInputType
   }
@@ -29564,10 +29737,13 @@ export namespace Prisma {
     password: string
     fullName: string | null
     referralCode: string
+    balance: number
     isActive: boolean
     createdAt: Date
     updatedAt: Date
     _count: AffiliateUserCountAggregateOutputType | null
+    _avg: AffiliateUserAvgAggregateOutputType | null
+    _sum: AffiliateUserSumAggregateOutputType | null
     _min: AffiliateUserMinAggregateOutputType | null
     _max: AffiliateUserMaxAggregateOutputType | null
   }
@@ -29592,6 +29768,7 @@ export namespace Prisma {
     password?: boolean
     fullName?: boolean
     referralCode?: boolean
+    balance?: boolean
     isActive?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -29603,6 +29780,7 @@ export namespace Prisma {
     password?: boolean
     fullName?: boolean
     referralCode?: boolean
+    balance?: boolean
     isActive?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -29614,6 +29792,7 @@ export namespace Prisma {
     password?: boolean
     fullName?: boolean
     referralCode?: boolean
+    balance?: boolean
     isActive?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -29625,12 +29804,13 @@ export namespace Prisma {
     password?: boolean
     fullName?: boolean
     referralCode?: boolean
+    balance?: boolean
     isActive?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type AffiliateUserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "phone" | "password" | "fullName" | "referralCode" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["affiliateUser"]>
+  export type AffiliateUserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "phone" | "password" | "fullName" | "referralCode" | "balance" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["affiliateUser"]>
 
   export type $AffiliateUserPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "AffiliateUser"
@@ -29641,6 +29821,7 @@ export namespace Prisma {
       password: string
       fullName: string | null
       referralCode: string
+      balance: number
       isActive: boolean
       createdAt: Date
       updatedAt: Date
@@ -30072,6 +30253,7 @@ export namespace Prisma {
     readonly password: FieldRef<"AffiliateUser", 'String'>
     readonly fullName: FieldRef<"AffiliateUser", 'String'>
     readonly referralCode: FieldRef<"AffiliateUser", 'String'>
+    readonly balance: FieldRef<"AffiliateUser", 'Int'>
     readonly isActive: FieldRef<"AffiliateUser", 'Boolean'>
     readonly createdAt: FieldRef<"AffiliateUser", 'DateTime'>
     readonly updatedAt: FieldRef<"AffiliateUser", 'DateTime'>
@@ -30280,6 +30462,7 @@ export namespace Prisma {
      * The data used to create many AffiliateUsers.
      */
     data: AffiliateUserCreateManyInput | AffiliateUserCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -30298,6 +30481,7 @@ export namespace Prisma {
      * The data used to create many AffiliateUsers.
      */
     data: AffiliateUserCreateManyInput | AffiliateUserCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -30436,6 +30620,1246 @@ export namespace Prisma {
      * Omit specific fields from the AffiliateUser
      */
     omit?: AffiliateUserOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model DepositOrder
+   */
+
+  export type AggregateDepositOrder = {
+    _count: DepositOrderCountAggregateOutputType | null
+    _avg: DepositOrderAvgAggregateOutputType | null
+    _sum: DepositOrderSumAggregateOutputType | null
+    _min: DepositOrderMinAggregateOutputType | null
+    _max: DepositOrderMaxAggregateOutputType | null
+  }
+
+  export type DepositOrderAvgAggregateOutputType = {
+    amountOriginal: number | null
+    amountVnd: number | null
+    bonusPercent: number | null
+    bonusVnd: number | null
+    totalVnd: number | null
+  }
+
+  export type DepositOrderSumAggregateOutputType = {
+    amountOriginal: number | null
+    amountVnd: number | null
+    bonusPercent: number | null
+    bonusVnd: number | null
+    totalVnd: number | null
+  }
+
+  export type DepositOrderMinAggregateOutputType = {
+    id: string | null
+    orderCode: string | null
+    userId: string | null
+    userPhone: string | null
+    gateway: string | null
+    network: string | null
+    amountOriginal: number | null
+    currency: string | null
+    amountVnd: number | null
+    bonusPercent: number | null
+    bonusVnd: number | null
+    totalVnd: number | null
+    promoCode: string | null
+    status: string | null
+    externalId: string | null
+    payUrl: string | null
+    walletAddress: string | null
+    qrUrl: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type DepositOrderMaxAggregateOutputType = {
+    id: string | null
+    orderCode: string | null
+    userId: string | null
+    userPhone: string | null
+    gateway: string | null
+    network: string | null
+    amountOriginal: number | null
+    currency: string | null
+    amountVnd: number | null
+    bonusPercent: number | null
+    bonusVnd: number | null
+    totalVnd: number | null
+    promoCode: string | null
+    status: string | null
+    externalId: string | null
+    payUrl: string | null
+    walletAddress: string | null
+    qrUrl: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type DepositOrderCountAggregateOutputType = {
+    id: number
+    orderCode: number
+    userId: number
+    userPhone: number
+    gateway: number
+    network: number
+    amountOriginal: number
+    currency: number
+    amountVnd: number
+    bonusPercent: number
+    bonusVnd: number
+    totalVnd: number
+    promoCode: number
+    status: number
+    externalId: number
+    payUrl: number
+    walletAddress: number
+    qrUrl: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type DepositOrderAvgAggregateInputType = {
+    amountOriginal?: true
+    amountVnd?: true
+    bonusPercent?: true
+    bonusVnd?: true
+    totalVnd?: true
+  }
+
+  export type DepositOrderSumAggregateInputType = {
+    amountOriginal?: true
+    amountVnd?: true
+    bonusPercent?: true
+    bonusVnd?: true
+    totalVnd?: true
+  }
+
+  export type DepositOrderMinAggregateInputType = {
+    id?: true
+    orderCode?: true
+    userId?: true
+    userPhone?: true
+    gateway?: true
+    network?: true
+    amountOriginal?: true
+    currency?: true
+    amountVnd?: true
+    bonusPercent?: true
+    bonusVnd?: true
+    totalVnd?: true
+    promoCode?: true
+    status?: true
+    externalId?: true
+    payUrl?: true
+    walletAddress?: true
+    qrUrl?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type DepositOrderMaxAggregateInputType = {
+    id?: true
+    orderCode?: true
+    userId?: true
+    userPhone?: true
+    gateway?: true
+    network?: true
+    amountOriginal?: true
+    currency?: true
+    amountVnd?: true
+    bonusPercent?: true
+    bonusVnd?: true
+    totalVnd?: true
+    promoCode?: true
+    status?: true
+    externalId?: true
+    payUrl?: true
+    walletAddress?: true
+    qrUrl?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type DepositOrderCountAggregateInputType = {
+    id?: true
+    orderCode?: true
+    userId?: true
+    userPhone?: true
+    gateway?: true
+    network?: true
+    amountOriginal?: true
+    currency?: true
+    amountVnd?: true
+    bonusPercent?: true
+    bonusVnd?: true
+    totalVnd?: true
+    promoCode?: true
+    status?: true
+    externalId?: true
+    payUrl?: true
+    walletAddress?: true
+    qrUrl?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type DepositOrderAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DepositOrder to aggregate.
+     */
+    where?: DepositOrderWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DepositOrders to fetch.
+     */
+    orderBy?: DepositOrderOrderByWithRelationInput | DepositOrderOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: DepositOrderWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DepositOrders from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DepositOrders.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned DepositOrders
+    **/
+    _count?: true | DepositOrderCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: DepositOrderAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: DepositOrderSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: DepositOrderMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: DepositOrderMaxAggregateInputType
+  }
+
+  export type GetDepositOrderAggregateType<T extends DepositOrderAggregateArgs> = {
+        [P in keyof T & keyof AggregateDepositOrder]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateDepositOrder[P]>
+      : GetScalarType<T[P], AggregateDepositOrder[P]>
+  }
+
+
+
+
+  export type DepositOrderGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DepositOrderWhereInput
+    orderBy?: DepositOrderOrderByWithAggregationInput | DepositOrderOrderByWithAggregationInput[]
+    by: DepositOrderScalarFieldEnum[] | DepositOrderScalarFieldEnum
+    having?: DepositOrderScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: DepositOrderCountAggregateInputType | true
+    _avg?: DepositOrderAvgAggregateInputType
+    _sum?: DepositOrderSumAggregateInputType
+    _min?: DepositOrderMinAggregateInputType
+    _max?: DepositOrderMaxAggregateInputType
+  }
+
+  export type DepositOrderGroupByOutputType = {
+    id: string
+    orderCode: string
+    userId: string | null
+    userPhone: string | null
+    gateway: string
+    network: string | null
+    amountOriginal: number
+    currency: string
+    amountVnd: number
+    bonusPercent: number
+    bonusVnd: number
+    totalVnd: number
+    promoCode: string | null
+    status: string
+    externalId: string | null
+    payUrl: string | null
+    walletAddress: string | null
+    qrUrl: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: DepositOrderCountAggregateOutputType | null
+    _avg: DepositOrderAvgAggregateOutputType | null
+    _sum: DepositOrderSumAggregateOutputType | null
+    _min: DepositOrderMinAggregateOutputType | null
+    _max: DepositOrderMaxAggregateOutputType | null
+  }
+
+  type GetDepositOrderGroupByPayload<T extends DepositOrderGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<DepositOrderGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof DepositOrderGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], DepositOrderGroupByOutputType[P]>
+            : GetScalarType<T[P], DepositOrderGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type DepositOrderSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    orderCode?: boolean
+    userId?: boolean
+    userPhone?: boolean
+    gateway?: boolean
+    network?: boolean
+    amountOriginal?: boolean
+    currency?: boolean
+    amountVnd?: boolean
+    bonusPercent?: boolean
+    bonusVnd?: boolean
+    totalVnd?: boolean
+    promoCode?: boolean
+    status?: boolean
+    externalId?: boolean
+    payUrl?: boolean
+    walletAddress?: boolean
+    qrUrl?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["depositOrder"]>
+
+  export type DepositOrderSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    orderCode?: boolean
+    userId?: boolean
+    userPhone?: boolean
+    gateway?: boolean
+    network?: boolean
+    amountOriginal?: boolean
+    currency?: boolean
+    amountVnd?: boolean
+    bonusPercent?: boolean
+    bonusVnd?: boolean
+    totalVnd?: boolean
+    promoCode?: boolean
+    status?: boolean
+    externalId?: boolean
+    payUrl?: boolean
+    walletAddress?: boolean
+    qrUrl?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["depositOrder"]>
+
+  export type DepositOrderSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    orderCode?: boolean
+    userId?: boolean
+    userPhone?: boolean
+    gateway?: boolean
+    network?: boolean
+    amountOriginal?: boolean
+    currency?: boolean
+    amountVnd?: boolean
+    bonusPercent?: boolean
+    bonusVnd?: boolean
+    totalVnd?: boolean
+    promoCode?: boolean
+    status?: boolean
+    externalId?: boolean
+    payUrl?: boolean
+    walletAddress?: boolean
+    qrUrl?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["depositOrder"]>
+
+  export type DepositOrderSelectScalar = {
+    id?: boolean
+    orderCode?: boolean
+    userId?: boolean
+    userPhone?: boolean
+    gateway?: boolean
+    network?: boolean
+    amountOriginal?: boolean
+    currency?: boolean
+    amountVnd?: boolean
+    bonusPercent?: boolean
+    bonusVnd?: boolean
+    totalVnd?: boolean
+    promoCode?: boolean
+    status?: boolean
+    externalId?: boolean
+    payUrl?: boolean
+    walletAddress?: boolean
+    qrUrl?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type DepositOrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "orderCode" | "userId" | "userPhone" | "gateway" | "network" | "amountOriginal" | "currency" | "amountVnd" | "bonusPercent" | "bonusVnd" | "totalVnd" | "promoCode" | "status" | "externalId" | "payUrl" | "walletAddress" | "qrUrl" | "createdAt" | "updatedAt", ExtArgs["result"]["depositOrder"]>
+
+  export type $DepositOrderPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "DepositOrder"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      orderCode: string
+      userId: string | null
+      userPhone: string | null
+      gateway: string
+      network: string | null
+      amountOriginal: number
+      currency: string
+      amountVnd: number
+      bonusPercent: number
+      bonusVnd: number
+      totalVnd: number
+      promoCode: string | null
+      status: string
+      externalId: string | null
+      payUrl: string | null
+      walletAddress: string | null
+      qrUrl: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["depositOrder"]>
+    composites: {}
+  }
+
+  type DepositOrderGetPayload<S extends boolean | null | undefined | DepositOrderDefaultArgs> = $Result.GetResult<Prisma.$DepositOrderPayload, S>
+
+  type DepositOrderCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<DepositOrderFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: DepositOrderCountAggregateInputType | true
+    }
+
+  export interface DepositOrderDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['DepositOrder'], meta: { name: 'DepositOrder' } }
+    /**
+     * Find zero or one DepositOrder that matches the filter.
+     * @param {DepositOrderFindUniqueArgs} args - Arguments to find a DepositOrder
+     * @example
+     * // Get one DepositOrder
+     * const depositOrder = await prisma.depositOrder.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends DepositOrderFindUniqueArgs>(args: SelectSubset<T, DepositOrderFindUniqueArgs<ExtArgs>>): Prisma__DepositOrderClient<$Result.GetResult<Prisma.$DepositOrderPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one DepositOrder that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {DepositOrderFindUniqueOrThrowArgs} args - Arguments to find a DepositOrder
+     * @example
+     * // Get one DepositOrder
+     * const depositOrder = await prisma.depositOrder.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends DepositOrderFindUniqueOrThrowArgs>(args: SelectSubset<T, DepositOrderFindUniqueOrThrowArgs<ExtArgs>>): Prisma__DepositOrderClient<$Result.GetResult<Prisma.$DepositOrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first DepositOrder that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DepositOrderFindFirstArgs} args - Arguments to find a DepositOrder
+     * @example
+     * // Get one DepositOrder
+     * const depositOrder = await prisma.depositOrder.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends DepositOrderFindFirstArgs>(args?: SelectSubset<T, DepositOrderFindFirstArgs<ExtArgs>>): Prisma__DepositOrderClient<$Result.GetResult<Prisma.$DepositOrderPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first DepositOrder that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DepositOrderFindFirstOrThrowArgs} args - Arguments to find a DepositOrder
+     * @example
+     * // Get one DepositOrder
+     * const depositOrder = await prisma.depositOrder.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends DepositOrderFindFirstOrThrowArgs>(args?: SelectSubset<T, DepositOrderFindFirstOrThrowArgs<ExtArgs>>): Prisma__DepositOrderClient<$Result.GetResult<Prisma.$DepositOrderPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more DepositOrders that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DepositOrderFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all DepositOrders
+     * const depositOrders = await prisma.depositOrder.findMany()
+     * 
+     * // Get first 10 DepositOrders
+     * const depositOrders = await prisma.depositOrder.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const depositOrderWithIdOnly = await prisma.depositOrder.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends DepositOrderFindManyArgs>(args?: SelectSubset<T, DepositOrderFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DepositOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a DepositOrder.
+     * @param {DepositOrderCreateArgs} args - Arguments to create a DepositOrder.
+     * @example
+     * // Create one DepositOrder
+     * const DepositOrder = await prisma.depositOrder.create({
+     *   data: {
+     *     // ... data to create a DepositOrder
+     *   }
+     * })
+     * 
+     */
+    create<T extends DepositOrderCreateArgs>(args: SelectSubset<T, DepositOrderCreateArgs<ExtArgs>>): Prisma__DepositOrderClient<$Result.GetResult<Prisma.$DepositOrderPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many DepositOrders.
+     * @param {DepositOrderCreateManyArgs} args - Arguments to create many DepositOrders.
+     * @example
+     * // Create many DepositOrders
+     * const depositOrder = await prisma.depositOrder.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends DepositOrderCreateManyArgs>(args?: SelectSubset<T, DepositOrderCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many DepositOrders and returns the data saved in the database.
+     * @param {DepositOrderCreateManyAndReturnArgs} args - Arguments to create many DepositOrders.
+     * @example
+     * // Create many DepositOrders
+     * const depositOrder = await prisma.depositOrder.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many DepositOrders and only return the `id`
+     * const depositOrderWithIdOnly = await prisma.depositOrder.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends DepositOrderCreateManyAndReturnArgs>(args?: SelectSubset<T, DepositOrderCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DepositOrderPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a DepositOrder.
+     * @param {DepositOrderDeleteArgs} args - Arguments to delete one DepositOrder.
+     * @example
+     * // Delete one DepositOrder
+     * const DepositOrder = await prisma.depositOrder.delete({
+     *   where: {
+     *     // ... filter to delete one DepositOrder
+     *   }
+     * })
+     * 
+     */
+    delete<T extends DepositOrderDeleteArgs>(args: SelectSubset<T, DepositOrderDeleteArgs<ExtArgs>>): Prisma__DepositOrderClient<$Result.GetResult<Prisma.$DepositOrderPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one DepositOrder.
+     * @param {DepositOrderUpdateArgs} args - Arguments to update one DepositOrder.
+     * @example
+     * // Update one DepositOrder
+     * const depositOrder = await prisma.depositOrder.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends DepositOrderUpdateArgs>(args: SelectSubset<T, DepositOrderUpdateArgs<ExtArgs>>): Prisma__DepositOrderClient<$Result.GetResult<Prisma.$DepositOrderPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more DepositOrders.
+     * @param {DepositOrderDeleteManyArgs} args - Arguments to filter DepositOrders to delete.
+     * @example
+     * // Delete a few DepositOrders
+     * const { count } = await prisma.depositOrder.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends DepositOrderDeleteManyArgs>(args?: SelectSubset<T, DepositOrderDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DepositOrders.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DepositOrderUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many DepositOrders
+     * const depositOrder = await prisma.depositOrder.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends DepositOrderUpdateManyArgs>(args: SelectSubset<T, DepositOrderUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DepositOrders and returns the data updated in the database.
+     * @param {DepositOrderUpdateManyAndReturnArgs} args - Arguments to update many DepositOrders.
+     * @example
+     * // Update many DepositOrders
+     * const depositOrder = await prisma.depositOrder.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more DepositOrders and only return the `id`
+     * const depositOrderWithIdOnly = await prisma.depositOrder.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends DepositOrderUpdateManyAndReturnArgs>(args: SelectSubset<T, DepositOrderUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DepositOrderPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one DepositOrder.
+     * @param {DepositOrderUpsertArgs} args - Arguments to update or create a DepositOrder.
+     * @example
+     * // Update or create a DepositOrder
+     * const depositOrder = await prisma.depositOrder.upsert({
+     *   create: {
+     *     // ... data to create a DepositOrder
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the DepositOrder we want to update
+     *   }
+     * })
+     */
+    upsert<T extends DepositOrderUpsertArgs>(args: SelectSubset<T, DepositOrderUpsertArgs<ExtArgs>>): Prisma__DepositOrderClient<$Result.GetResult<Prisma.$DepositOrderPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of DepositOrders.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DepositOrderCountArgs} args - Arguments to filter DepositOrders to count.
+     * @example
+     * // Count the number of DepositOrders
+     * const count = await prisma.depositOrder.count({
+     *   where: {
+     *     // ... the filter for the DepositOrders we want to count
+     *   }
+     * })
+    **/
+    count<T extends DepositOrderCountArgs>(
+      args?: Subset<T, DepositOrderCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], DepositOrderCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a DepositOrder.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DepositOrderAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends DepositOrderAggregateArgs>(args: Subset<T, DepositOrderAggregateArgs>): Prisma.PrismaPromise<GetDepositOrderAggregateType<T>>
+
+    /**
+     * Group by DepositOrder.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DepositOrderGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends DepositOrderGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: DepositOrderGroupByArgs['orderBy'] }
+        : { orderBy?: DepositOrderGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, DepositOrderGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetDepositOrderGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the DepositOrder model
+   */
+  readonly fields: DepositOrderFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for DepositOrder.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__DepositOrderClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the DepositOrder model
+   */
+  interface DepositOrderFieldRefs {
+    readonly id: FieldRef<"DepositOrder", 'String'>
+    readonly orderCode: FieldRef<"DepositOrder", 'String'>
+    readonly userId: FieldRef<"DepositOrder", 'String'>
+    readonly userPhone: FieldRef<"DepositOrder", 'String'>
+    readonly gateway: FieldRef<"DepositOrder", 'String'>
+    readonly network: FieldRef<"DepositOrder", 'String'>
+    readonly amountOriginal: FieldRef<"DepositOrder", 'Float'>
+    readonly currency: FieldRef<"DepositOrder", 'String'>
+    readonly amountVnd: FieldRef<"DepositOrder", 'Int'>
+    readonly bonusPercent: FieldRef<"DepositOrder", 'Int'>
+    readonly bonusVnd: FieldRef<"DepositOrder", 'Int'>
+    readonly totalVnd: FieldRef<"DepositOrder", 'Int'>
+    readonly promoCode: FieldRef<"DepositOrder", 'String'>
+    readonly status: FieldRef<"DepositOrder", 'String'>
+    readonly externalId: FieldRef<"DepositOrder", 'String'>
+    readonly payUrl: FieldRef<"DepositOrder", 'String'>
+    readonly walletAddress: FieldRef<"DepositOrder", 'String'>
+    readonly qrUrl: FieldRef<"DepositOrder", 'String'>
+    readonly createdAt: FieldRef<"DepositOrder", 'DateTime'>
+    readonly updatedAt: FieldRef<"DepositOrder", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * DepositOrder findUnique
+   */
+  export type DepositOrderFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DepositOrder
+     */
+    select?: DepositOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DepositOrder
+     */
+    omit?: DepositOrderOmit<ExtArgs> | null
+    /**
+     * Filter, which DepositOrder to fetch.
+     */
+    where: DepositOrderWhereUniqueInput
+  }
+
+  /**
+   * DepositOrder findUniqueOrThrow
+   */
+  export type DepositOrderFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DepositOrder
+     */
+    select?: DepositOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DepositOrder
+     */
+    omit?: DepositOrderOmit<ExtArgs> | null
+    /**
+     * Filter, which DepositOrder to fetch.
+     */
+    where: DepositOrderWhereUniqueInput
+  }
+
+  /**
+   * DepositOrder findFirst
+   */
+  export type DepositOrderFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DepositOrder
+     */
+    select?: DepositOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DepositOrder
+     */
+    omit?: DepositOrderOmit<ExtArgs> | null
+    /**
+     * Filter, which DepositOrder to fetch.
+     */
+    where?: DepositOrderWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DepositOrders to fetch.
+     */
+    orderBy?: DepositOrderOrderByWithRelationInput | DepositOrderOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DepositOrders.
+     */
+    cursor?: DepositOrderWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DepositOrders from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DepositOrders.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DepositOrders.
+     */
+    distinct?: DepositOrderScalarFieldEnum | DepositOrderScalarFieldEnum[]
+  }
+
+  /**
+   * DepositOrder findFirstOrThrow
+   */
+  export type DepositOrderFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DepositOrder
+     */
+    select?: DepositOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DepositOrder
+     */
+    omit?: DepositOrderOmit<ExtArgs> | null
+    /**
+     * Filter, which DepositOrder to fetch.
+     */
+    where?: DepositOrderWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DepositOrders to fetch.
+     */
+    orderBy?: DepositOrderOrderByWithRelationInput | DepositOrderOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DepositOrders.
+     */
+    cursor?: DepositOrderWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DepositOrders from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DepositOrders.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DepositOrders.
+     */
+    distinct?: DepositOrderScalarFieldEnum | DepositOrderScalarFieldEnum[]
+  }
+
+  /**
+   * DepositOrder findMany
+   */
+  export type DepositOrderFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DepositOrder
+     */
+    select?: DepositOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DepositOrder
+     */
+    omit?: DepositOrderOmit<ExtArgs> | null
+    /**
+     * Filter, which DepositOrders to fetch.
+     */
+    where?: DepositOrderWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DepositOrders to fetch.
+     */
+    orderBy?: DepositOrderOrderByWithRelationInput | DepositOrderOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing DepositOrders.
+     */
+    cursor?: DepositOrderWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DepositOrders from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DepositOrders.
+     */
+    skip?: number
+    distinct?: DepositOrderScalarFieldEnum | DepositOrderScalarFieldEnum[]
+  }
+
+  /**
+   * DepositOrder create
+   */
+  export type DepositOrderCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DepositOrder
+     */
+    select?: DepositOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DepositOrder
+     */
+    omit?: DepositOrderOmit<ExtArgs> | null
+    /**
+     * The data needed to create a DepositOrder.
+     */
+    data: XOR<DepositOrderCreateInput, DepositOrderUncheckedCreateInput>
+  }
+
+  /**
+   * DepositOrder createMany
+   */
+  export type DepositOrderCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many DepositOrders.
+     */
+    data: DepositOrderCreateManyInput | DepositOrderCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * DepositOrder createManyAndReturn
+   */
+  export type DepositOrderCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DepositOrder
+     */
+    select?: DepositOrderSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the DepositOrder
+     */
+    omit?: DepositOrderOmit<ExtArgs> | null
+    /**
+     * The data used to create many DepositOrders.
+     */
+    data: DepositOrderCreateManyInput | DepositOrderCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * DepositOrder update
+   */
+  export type DepositOrderUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DepositOrder
+     */
+    select?: DepositOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DepositOrder
+     */
+    omit?: DepositOrderOmit<ExtArgs> | null
+    /**
+     * The data needed to update a DepositOrder.
+     */
+    data: XOR<DepositOrderUpdateInput, DepositOrderUncheckedUpdateInput>
+    /**
+     * Choose, which DepositOrder to update.
+     */
+    where: DepositOrderWhereUniqueInput
+  }
+
+  /**
+   * DepositOrder updateMany
+   */
+  export type DepositOrderUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update DepositOrders.
+     */
+    data: XOR<DepositOrderUpdateManyMutationInput, DepositOrderUncheckedUpdateManyInput>
+    /**
+     * Filter which DepositOrders to update
+     */
+    where?: DepositOrderWhereInput
+    /**
+     * Limit how many DepositOrders to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * DepositOrder updateManyAndReturn
+   */
+  export type DepositOrderUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DepositOrder
+     */
+    select?: DepositOrderSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the DepositOrder
+     */
+    omit?: DepositOrderOmit<ExtArgs> | null
+    /**
+     * The data used to update DepositOrders.
+     */
+    data: XOR<DepositOrderUpdateManyMutationInput, DepositOrderUncheckedUpdateManyInput>
+    /**
+     * Filter which DepositOrders to update
+     */
+    where?: DepositOrderWhereInput
+    /**
+     * Limit how many DepositOrders to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * DepositOrder upsert
+   */
+  export type DepositOrderUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DepositOrder
+     */
+    select?: DepositOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DepositOrder
+     */
+    omit?: DepositOrderOmit<ExtArgs> | null
+    /**
+     * The filter to search for the DepositOrder to update in case it exists.
+     */
+    where: DepositOrderWhereUniqueInput
+    /**
+     * In case the DepositOrder found by the `where` argument doesn't exist, create a new DepositOrder with this data.
+     */
+    create: XOR<DepositOrderCreateInput, DepositOrderUncheckedCreateInput>
+    /**
+     * In case the DepositOrder was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<DepositOrderUpdateInput, DepositOrderUncheckedUpdateInput>
+  }
+
+  /**
+   * DepositOrder delete
+   */
+  export type DepositOrderDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DepositOrder
+     */
+    select?: DepositOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DepositOrder
+     */
+    omit?: DepositOrderOmit<ExtArgs> | null
+    /**
+     * Filter which DepositOrder to delete.
+     */
+    where: DepositOrderWhereUniqueInput
+  }
+
+  /**
+   * DepositOrder deleteMany
+   */
+  export type DepositOrderDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DepositOrders to delete
+     */
+    where?: DepositOrderWhereInput
+    /**
+     * Limit how many DepositOrders to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * DepositOrder without action
+   */
+  export type DepositOrderDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DepositOrder
+     */
+    select?: DepositOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DepositOrder
+     */
+    omit?: DepositOrderOmit<ExtArgs> | null
   }
 
 
@@ -31312,6 +32736,7 @@ export namespace Prisma {
      * The data used to create many ReferralClicks.
      */
     data: ReferralClickCreateManyInput | ReferralClickCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -31330,6 +32755,7 @@ export namespace Prisma {
      * The data used to create many ReferralClicks.
      */
     data: ReferralClickCreateManyInput | ReferralClickCreateManyInput[]
+    skipDuplicates?: boolean
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -32316,6 +33742,7 @@ export namespace Prisma {
      * The data used to create many ReferralAttributions.
      */
     data: ReferralAttributionCreateManyInput | ReferralAttributionCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -32334,6 +33761,7 @@ export namespace Prisma {
      * The data used to create many ReferralAttributions.
      */
     data: ReferralAttributionCreateManyInput | ReferralAttributionCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -33529,6 +34957,7 @@ export namespace Prisma {
      * The data used to create many Commissions.
      */
     data: CommissionCreateManyInput | CommissionCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -33547,6 +34976,7 @@ export namespace Prisma {
      * The data used to create many Commissions.
      */
     data: CommissionCreateManyInput | CommissionCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -34614,6 +36044,7 @@ export namespace Prisma {
      * The data used to create many AffiliateLogs.
      */
     data: AffiliateLogCreateManyInput | AffiliateLogCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -34632,6 +36063,7 @@ export namespace Prisma {
      * The data used to create many AffiliateLogs.
      */
     data: AffiliateLogCreateManyInput | AffiliateLogCreateManyInput[]
+    skipDuplicates?: boolean
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -35686,6 +37118,7 @@ export namespace Prisma {
      * The data used to create many Wallets.
      */
     data: WalletCreateManyInput | WalletCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -35704,6 +37137,7 @@ export namespace Prisma {
      * The data used to create many Wallets.
      */
     data: WalletCreateManyInput | WalletCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -36778,6 +38212,7 @@ export namespace Prisma {
      * The data used to create many WithdrawRequests.
      */
     data: WithdrawRequestCreateManyInput | WithdrawRequestCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -36796,6 +38231,7 @@ export namespace Prisma {
      * The data used to create many WithdrawRequests.
      */
     data: WithdrawRequestCreateManyInput | WithdrawRequestCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -37823,6 +39259,7 @@ export namespace Prisma {
      * The data used to create many StudentRequests.
      */
     data: StudentRequestCreateManyInput | StudentRequestCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -37841,6 +39278,7 @@ export namespace Prisma {
      * The data used to create many StudentRequests.
      */
     data: StudentRequestCreateManyInput | StudentRequestCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -38842,6 +40280,7 @@ export namespace Prisma {
      * The data used to create many StudentBenefits.
      */
     data: StudentBenefitCreateManyInput | StudentBenefitCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -38860,6 +40299,7 @@ export namespace Prisma {
      * The data used to create many StudentBenefits.
      */
     data: StudentBenefitCreateManyInput | StudentBenefitCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -39882,6 +41322,7 @@ export namespace Prisma {
      * The data used to create many StudentDiscountConfigs.
      */
     data: StudentDiscountConfigCreateManyInput | StudentDiscountConfigCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -39900,6 +41341,7 @@ export namespace Prisma {
      * The data used to create many StudentDiscountConfigs.
      */
     data: StudentDiscountConfigCreateManyInput | StudentDiscountConfigCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -40046,6 +41488,9 @@ export namespace Prisma {
    */
 
   export const TransactionIsolationLevel: {
+    ReadUncommitted: 'ReadUncommitted',
+    ReadCommitted: 'ReadCommitted',
+    RepeatableRead: 'RepeatableRead',
     Serializable: 'Serializable'
   };
 
@@ -40410,12 +41855,39 @@ export namespace Prisma {
     password: 'password',
     fullName: 'fullName',
     referralCode: 'referralCode',
+    balance: 'balance',
     isActive: 'isActive',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
 
   export type AffiliateUserScalarFieldEnum = (typeof AffiliateUserScalarFieldEnum)[keyof typeof AffiliateUserScalarFieldEnum]
+
+
+  export const DepositOrderScalarFieldEnum: {
+    id: 'id',
+    orderCode: 'orderCode',
+    userId: 'userId',
+    userPhone: 'userPhone',
+    gateway: 'gateway',
+    network: 'network',
+    amountOriginal: 'amountOriginal',
+    currency: 'currency',
+    amountVnd: 'amountVnd',
+    bonusPercent: 'bonusPercent',
+    bonusVnd: 'bonusVnd',
+    totalVnd: 'totalVnd',
+    promoCode: 'promoCode',
+    status: 'status',
+    externalId: 'externalId',
+    payUrl: 'payUrl',
+    walletAddress: 'walletAddress',
+    qrUrl: 'qrUrl',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type DepositOrderScalarFieldEnum = (typeof DepositOrderScalarFieldEnum)[keyof typeof DepositOrderScalarFieldEnum]
 
 
   export const ReferralClickScalarFieldEnum: {
@@ -40557,6 +42029,14 @@ export namespace Prisma {
   export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
+  export const QueryMode: {
+    default: 'default',
+    insensitive: 'insensitive'
+  };
+
+  export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
   export const NullsOrder: {
     first: 'first',
     last: 'last'
@@ -40574,14 +42054,6 @@ export namespace Prisma {
   export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
-  export const QueryMode: {
-    default: 'default',
-    insensitive: 'insensitive'
-  };
-
-  export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
-
-
   /**
    * Field references
    */
@@ -40595,9 +42067,23 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'String[]'
+   */
+  export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String[]'>
+    
+
+
+  /**
    * Reference to a field of type 'DateTime'
    */
   export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
+    
+
+
+  /**
+   * Reference to a field of type 'DateTime[]'
+   */
+  export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
     
 
 
@@ -40609,9 +42095,23 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Float[]'
+   */
+  export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+    
+
+
+  /**
    * Reference to a field of type 'Int'
    */
   export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+    
+
+
+  /**
+   * Reference to a field of type 'Int[]'
+   */
+  export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
     
 
 
@@ -40630,9 +42130,23 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'FulfillmentAction[]'
+   */
+  export type ListEnumFulfillmentActionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'FulfillmentAction[]'>
+    
+
+
+  /**
    * Reference to a field of type 'InventoryStatus'
    */
   export type EnumInventoryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InventoryStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'InventoryStatus[]'
+   */
+  export type ListEnumInventoryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InventoryStatus[]'>
     
 
 
@@ -40644,9 +42158,23 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'OrderType[]'
+   */
+  export type ListEnumOrderTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrderType[]'>
+    
+
+
+  /**
    * Reference to a field of type 'PaymentStatus'
    */
   export type EnumPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'PaymentStatus[]'
+   */
+  export type ListEnumPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentStatus[]'>
     
 
 
@@ -40658,9 +42186,23 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'FulfillStatus[]'
+   */
+  export type ListEnumFulfillStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'FulfillStatus[]'>
+    
+
+
+  /**
    * Reference to a field of type 'PostStatus'
    */
   export type EnumPostStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PostStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'PostStatus[]'
+   */
+  export type ListEnumPostStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PostStatus[]'>
     
 
 
@@ -40686,9 +42228,23 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'TransactionStatus[]'
+   */
+  export type ListEnumTransactionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TransactionStatus[]'>
+    
+
+
+  /**
    * Reference to a field of type 'TransactionSource'
    */
   export type EnumTransactionSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TransactionSource'>
+    
+
+
+  /**
+   * Reference to a field of type 'TransactionSource[]'
+   */
+  export type ListEnumTransactionSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TransactionSource[]'>
     
 
 
@@ -40700,6 +42256,13 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'ReferralStatus[]'
+   */
+  export type ListEnumReferralStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReferralStatus[]'>
+    
+
+
+  /**
    * Reference to a field of type 'CommissionStatus'
    */
   export type EnumCommissionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CommissionStatus'>
@@ -40707,9 +42270,23 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'CommissionStatus[]'
+   */
+  export type ListEnumCommissionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CommissionStatus[]'>
+    
+
+
+  /**
    * Reference to a field of type 'WithdrawStatus'
    */
   export type EnumWithdrawStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WithdrawStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'WithdrawStatus[]'
+   */
+  export type ListEnumWithdrawStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WithdrawStatus[]'>
     
   /**
    * Deep Input Types
@@ -42518,6 +44095,7 @@ export namespace Prisma {
     password?: StringFilter<"AffiliateUser"> | string
     fullName?: StringNullableFilter<"AffiliateUser"> | string | null
     referralCode?: StringFilter<"AffiliateUser"> | string
+    balance?: IntFilter<"AffiliateUser"> | number
     isActive?: BoolFilter<"AffiliateUser"> | boolean
     createdAt?: DateTimeFilter<"AffiliateUser"> | Date | string
     updatedAt?: DateTimeFilter<"AffiliateUser"> | Date | string
@@ -42529,6 +44107,7 @@ export namespace Prisma {
     password?: SortOrder
     fullName?: SortOrderInput | SortOrder
     referralCode?: SortOrder
+    balance?: SortOrder
     isActive?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -42543,6 +44122,7 @@ export namespace Prisma {
     NOT?: AffiliateUserWhereInput | AffiliateUserWhereInput[]
     password?: StringFilter<"AffiliateUser"> | string
     fullName?: StringNullableFilter<"AffiliateUser"> | string | null
+    balance?: IntFilter<"AffiliateUser"> | number
     isActive?: BoolFilter<"AffiliateUser"> | boolean
     createdAt?: DateTimeFilter<"AffiliateUser"> | Date | string
     updatedAt?: DateTimeFilter<"AffiliateUser"> | Date | string
@@ -42554,12 +44134,15 @@ export namespace Prisma {
     password?: SortOrder
     fullName?: SortOrderInput | SortOrder
     referralCode?: SortOrder
+    balance?: SortOrder
     isActive?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: AffiliateUserCountOrderByAggregateInput
+    _avg?: AffiliateUserAvgOrderByAggregateInput
     _max?: AffiliateUserMaxOrderByAggregateInput
     _min?: AffiliateUserMinOrderByAggregateInput
+    _sum?: AffiliateUserSumOrderByAggregateInput
   }
 
   export type AffiliateUserScalarWhereWithAggregatesInput = {
@@ -42571,9 +44154,139 @@ export namespace Prisma {
     password?: StringWithAggregatesFilter<"AffiliateUser"> | string
     fullName?: StringNullableWithAggregatesFilter<"AffiliateUser"> | string | null
     referralCode?: StringWithAggregatesFilter<"AffiliateUser"> | string
+    balance?: IntWithAggregatesFilter<"AffiliateUser"> | number
     isActive?: BoolWithAggregatesFilter<"AffiliateUser"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"AffiliateUser"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"AffiliateUser"> | Date | string
+  }
+
+  export type DepositOrderWhereInput = {
+    AND?: DepositOrderWhereInput | DepositOrderWhereInput[]
+    OR?: DepositOrderWhereInput[]
+    NOT?: DepositOrderWhereInput | DepositOrderWhereInput[]
+    id?: StringFilter<"DepositOrder"> | string
+    orderCode?: StringFilter<"DepositOrder"> | string
+    userId?: StringNullableFilter<"DepositOrder"> | string | null
+    userPhone?: StringNullableFilter<"DepositOrder"> | string | null
+    gateway?: StringFilter<"DepositOrder"> | string
+    network?: StringNullableFilter<"DepositOrder"> | string | null
+    amountOriginal?: FloatFilter<"DepositOrder"> | number
+    currency?: StringFilter<"DepositOrder"> | string
+    amountVnd?: IntFilter<"DepositOrder"> | number
+    bonusPercent?: IntFilter<"DepositOrder"> | number
+    bonusVnd?: IntFilter<"DepositOrder"> | number
+    totalVnd?: IntFilter<"DepositOrder"> | number
+    promoCode?: StringNullableFilter<"DepositOrder"> | string | null
+    status?: StringFilter<"DepositOrder"> | string
+    externalId?: StringNullableFilter<"DepositOrder"> | string | null
+    payUrl?: StringNullableFilter<"DepositOrder"> | string | null
+    walletAddress?: StringNullableFilter<"DepositOrder"> | string | null
+    qrUrl?: StringNullableFilter<"DepositOrder"> | string | null
+    createdAt?: DateTimeFilter<"DepositOrder"> | Date | string
+    updatedAt?: DateTimeFilter<"DepositOrder"> | Date | string
+  }
+
+  export type DepositOrderOrderByWithRelationInput = {
+    id?: SortOrder
+    orderCode?: SortOrder
+    userId?: SortOrderInput | SortOrder
+    userPhone?: SortOrderInput | SortOrder
+    gateway?: SortOrder
+    network?: SortOrderInput | SortOrder
+    amountOriginal?: SortOrder
+    currency?: SortOrder
+    amountVnd?: SortOrder
+    bonusPercent?: SortOrder
+    bonusVnd?: SortOrder
+    totalVnd?: SortOrder
+    promoCode?: SortOrderInput | SortOrder
+    status?: SortOrder
+    externalId?: SortOrderInput | SortOrder
+    payUrl?: SortOrderInput | SortOrder
+    walletAddress?: SortOrderInput | SortOrder
+    qrUrl?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type DepositOrderWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    orderCode?: string
+    AND?: DepositOrderWhereInput | DepositOrderWhereInput[]
+    OR?: DepositOrderWhereInput[]
+    NOT?: DepositOrderWhereInput | DepositOrderWhereInput[]
+    userId?: StringNullableFilter<"DepositOrder"> | string | null
+    userPhone?: StringNullableFilter<"DepositOrder"> | string | null
+    gateway?: StringFilter<"DepositOrder"> | string
+    network?: StringNullableFilter<"DepositOrder"> | string | null
+    amountOriginal?: FloatFilter<"DepositOrder"> | number
+    currency?: StringFilter<"DepositOrder"> | string
+    amountVnd?: IntFilter<"DepositOrder"> | number
+    bonusPercent?: IntFilter<"DepositOrder"> | number
+    bonusVnd?: IntFilter<"DepositOrder"> | number
+    totalVnd?: IntFilter<"DepositOrder"> | number
+    promoCode?: StringNullableFilter<"DepositOrder"> | string | null
+    status?: StringFilter<"DepositOrder"> | string
+    externalId?: StringNullableFilter<"DepositOrder"> | string | null
+    payUrl?: StringNullableFilter<"DepositOrder"> | string | null
+    walletAddress?: StringNullableFilter<"DepositOrder"> | string | null
+    qrUrl?: StringNullableFilter<"DepositOrder"> | string | null
+    createdAt?: DateTimeFilter<"DepositOrder"> | Date | string
+    updatedAt?: DateTimeFilter<"DepositOrder"> | Date | string
+  }, "id" | "orderCode">
+
+  export type DepositOrderOrderByWithAggregationInput = {
+    id?: SortOrder
+    orderCode?: SortOrder
+    userId?: SortOrderInput | SortOrder
+    userPhone?: SortOrderInput | SortOrder
+    gateway?: SortOrder
+    network?: SortOrderInput | SortOrder
+    amountOriginal?: SortOrder
+    currency?: SortOrder
+    amountVnd?: SortOrder
+    bonusPercent?: SortOrder
+    bonusVnd?: SortOrder
+    totalVnd?: SortOrder
+    promoCode?: SortOrderInput | SortOrder
+    status?: SortOrder
+    externalId?: SortOrderInput | SortOrder
+    payUrl?: SortOrderInput | SortOrder
+    walletAddress?: SortOrderInput | SortOrder
+    qrUrl?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: DepositOrderCountOrderByAggregateInput
+    _avg?: DepositOrderAvgOrderByAggregateInput
+    _max?: DepositOrderMaxOrderByAggregateInput
+    _min?: DepositOrderMinOrderByAggregateInput
+    _sum?: DepositOrderSumOrderByAggregateInput
+  }
+
+  export type DepositOrderScalarWhereWithAggregatesInput = {
+    AND?: DepositOrderScalarWhereWithAggregatesInput | DepositOrderScalarWhereWithAggregatesInput[]
+    OR?: DepositOrderScalarWhereWithAggregatesInput[]
+    NOT?: DepositOrderScalarWhereWithAggregatesInput | DepositOrderScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"DepositOrder"> | string
+    orderCode?: StringWithAggregatesFilter<"DepositOrder"> | string
+    userId?: StringNullableWithAggregatesFilter<"DepositOrder"> | string | null
+    userPhone?: StringNullableWithAggregatesFilter<"DepositOrder"> | string | null
+    gateway?: StringWithAggregatesFilter<"DepositOrder"> | string
+    network?: StringNullableWithAggregatesFilter<"DepositOrder"> | string | null
+    amountOriginal?: FloatWithAggregatesFilter<"DepositOrder"> | number
+    currency?: StringWithAggregatesFilter<"DepositOrder"> | string
+    amountVnd?: IntWithAggregatesFilter<"DepositOrder"> | number
+    bonusPercent?: IntWithAggregatesFilter<"DepositOrder"> | number
+    bonusVnd?: IntWithAggregatesFilter<"DepositOrder"> | number
+    totalVnd?: IntWithAggregatesFilter<"DepositOrder"> | number
+    promoCode?: StringNullableWithAggregatesFilter<"DepositOrder"> | string | null
+    status?: StringWithAggregatesFilter<"DepositOrder"> | string
+    externalId?: StringNullableWithAggregatesFilter<"DepositOrder"> | string | null
+    payUrl?: StringNullableWithAggregatesFilter<"DepositOrder"> | string | null
+    walletAddress?: StringNullableWithAggregatesFilter<"DepositOrder"> | string | null
+    qrUrl?: StringNullableWithAggregatesFilter<"DepositOrder"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"DepositOrder"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"DepositOrder"> | Date | string
   }
 
   export type ReferralClickWhereInput = {
@@ -45240,6 +46953,7 @@ export namespace Prisma {
     password: string
     fullName?: string | null
     referralCode: string
+    balance?: number
     isActive?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -45251,6 +46965,7 @@ export namespace Prisma {
     password: string
     fullName?: string | null
     referralCode: string
+    balance?: number
     isActive?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -45262,6 +46977,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     fullName?: NullableStringFieldUpdateOperationsInput | string | null
     referralCode?: StringFieldUpdateOperationsInput | string
+    balance?: IntFieldUpdateOperationsInput | number
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -45273,6 +46989,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     fullName?: NullableStringFieldUpdateOperationsInput | string | null
     referralCode?: StringFieldUpdateOperationsInput | string
+    balance?: IntFieldUpdateOperationsInput | number
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -45284,6 +47001,7 @@ export namespace Prisma {
     password: string
     fullName?: string | null
     referralCode: string
+    balance?: number
     isActive?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -45295,6 +47013,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     fullName?: NullableStringFieldUpdateOperationsInput | string | null
     referralCode?: StringFieldUpdateOperationsInput | string
+    balance?: IntFieldUpdateOperationsInput | number
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -45306,7 +47025,169 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     fullName?: NullableStringFieldUpdateOperationsInput | string | null
     referralCode?: StringFieldUpdateOperationsInput | string
+    balance?: IntFieldUpdateOperationsInput | number
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DepositOrderCreateInput = {
+    id?: string
+    orderCode: string
+    userId?: string | null
+    userPhone?: string | null
+    gateway: string
+    network?: string | null
+    amountOriginal: number
+    currency: string
+    amountVnd: number
+    bonusPercent?: number
+    bonusVnd?: number
+    totalVnd: number
+    promoCode?: string | null
+    status?: string
+    externalId?: string | null
+    payUrl?: string | null
+    walletAddress?: string | null
+    qrUrl?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DepositOrderUncheckedCreateInput = {
+    id?: string
+    orderCode: string
+    userId?: string | null
+    userPhone?: string | null
+    gateway: string
+    network?: string | null
+    amountOriginal: number
+    currency: string
+    amountVnd: number
+    bonusPercent?: number
+    bonusVnd?: number
+    totalVnd: number
+    promoCode?: string | null
+    status?: string
+    externalId?: string | null
+    payUrl?: string | null
+    walletAddress?: string | null
+    qrUrl?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DepositOrderUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderCode?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    userPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    gateway?: StringFieldUpdateOperationsInput | string
+    network?: NullableStringFieldUpdateOperationsInput | string | null
+    amountOriginal?: FloatFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    amountVnd?: IntFieldUpdateOperationsInput | number
+    bonusPercent?: IntFieldUpdateOperationsInput | number
+    bonusVnd?: IntFieldUpdateOperationsInput | number
+    totalVnd?: IntFieldUpdateOperationsInput | number
+    promoCode?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    externalId?: NullableStringFieldUpdateOperationsInput | string | null
+    payUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    walletAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    qrUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DepositOrderUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderCode?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    userPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    gateway?: StringFieldUpdateOperationsInput | string
+    network?: NullableStringFieldUpdateOperationsInput | string | null
+    amountOriginal?: FloatFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    amountVnd?: IntFieldUpdateOperationsInput | number
+    bonusPercent?: IntFieldUpdateOperationsInput | number
+    bonusVnd?: IntFieldUpdateOperationsInput | number
+    totalVnd?: IntFieldUpdateOperationsInput | number
+    promoCode?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    externalId?: NullableStringFieldUpdateOperationsInput | string | null
+    payUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    walletAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    qrUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DepositOrderCreateManyInput = {
+    id?: string
+    orderCode: string
+    userId?: string | null
+    userPhone?: string | null
+    gateway: string
+    network?: string | null
+    amountOriginal: number
+    currency: string
+    amountVnd: number
+    bonusPercent?: number
+    bonusVnd?: number
+    totalVnd: number
+    promoCode?: string | null
+    status?: string
+    externalId?: string | null
+    payUrl?: string | null
+    walletAddress?: string | null
+    qrUrl?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DepositOrderUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderCode?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    userPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    gateway?: StringFieldUpdateOperationsInput | string
+    network?: NullableStringFieldUpdateOperationsInput | string | null
+    amountOriginal?: FloatFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    amountVnd?: IntFieldUpdateOperationsInput | number
+    bonusPercent?: IntFieldUpdateOperationsInput | number
+    bonusVnd?: IntFieldUpdateOperationsInput | number
+    totalVnd?: IntFieldUpdateOperationsInput | number
+    promoCode?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    externalId?: NullableStringFieldUpdateOperationsInput | string | null
+    payUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    walletAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    qrUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DepositOrderUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderCode?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    userPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    gateway?: StringFieldUpdateOperationsInput | string
+    network?: NullableStringFieldUpdateOperationsInput | string | null
+    amountOriginal?: FloatFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    amountVnd?: IntFieldUpdateOperationsInput | number
+    bonusPercent?: IntFieldUpdateOperationsInput | number
+    bonusVnd?: IntFieldUpdateOperationsInput | number
+    totalVnd?: IntFieldUpdateOperationsInput | number
+    promoCode?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    externalId?: NullableStringFieldUpdateOperationsInput | string | null
+    payUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    walletAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    qrUrl?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -45987,8 +47868,8 @@ export namespace Prisma {
 
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[]
-    notIn?: string[]
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -45996,13 +47877,14 @@ export namespace Prisma {
     contains?: string | StringFieldRefInput<$PrismaModel>
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
     not?: NestedStringFilter<$PrismaModel> | string
   }
 
   export type StringNullableFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | null
-    notIn?: string[] | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -46010,13 +47892,14 @@ export namespace Prisma {
     contains?: string | StringFieldRefInput<$PrismaModel>
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
     not?: NestedStringNullableFilter<$PrismaModel> | string | null
   }
 
   export type DateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[]
-    notIn?: Date[] | string[]
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -46061,8 +47944,8 @@ export namespace Prisma {
 
   export type StringWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[]
-    notIn?: string[]
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -46070,6 +47953,7 @@ export namespace Prisma {
     contains?: string | StringFieldRefInput<$PrismaModel>
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
     not?: NestedStringWithAggregatesFilter<$PrismaModel> | string
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedStringFilter<$PrismaModel>
@@ -46078,8 +47962,8 @@ export namespace Prisma {
 
   export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | null
-    notIn?: string[] | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -46087,6 +47971,7 @@ export namespace Prisma {
     contains?: string | StringFieldRefInput<$PrismaModel>
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
     not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedStringNullableFilter<$PrismaModel>
@@ -46095,8 +47980,8 @@ export namespace Prisma {
 
   export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[]
-    notIn?: Date[] | string[]
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -46109,8 +47994,8 @@ export namespace Prisma {
 
   export type FloatFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
     lt?: number | FloatFieldRefInput<$PrismaModel>
     lte?: number | FloatFieldRefInput<$PrismaModel>
     gt?: number | FloatFieldRefInput<$PrismaModel>
@@ -46120,8 +48005,8 @@ export namespace Prisma {
 
   export type IntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
     lt?: number | IntFieldRefInput<$PrismaModel>
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
@@ -46201,8 +48086,8 @@ export namespace Prisma {
 
   export type FloatWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
     lt?: number | FloatFieldRefInput<$PrismaModel>
     lte?: number | FloatFieldRefInput<$PrismaModel>
     gt?: number | FloatFieldRefInput<$PrismaModel>
@@ -46217,8 +48102,8 @@ export namespace Prisma {
 
   export type IntWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
     lt?: number | IntFieldRefInput<$PrismaModel>
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
@@ -46435,8 +48320,8 @@ export namespace Prisma {
 
   export type IntNullableFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | null
-    notIn?: number[] | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
     lt?: number | IntFieldRefInput<$PrismaModel>
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
@@ -46446,8 +48331,8 @@ export namespace Prisma {
 
   export type FloatNullableFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel> | null
-    in?: number[] | null
-    notIn?: number[] | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
     lt?: number | FloatFieldRefInput<$PrismaModel>
     lte?: number | FloatFieldRefInput<$PrismaModel>
     gt?: number | FloatFieldRefInput<$PrismaModel>
@@ -46457,8 +48342,8 @@ export namespace Prisma {
 
   export type DateTimeNullableFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | null
-    notIn?: Date[] | string[] | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -46571,8 +48456,8 @@ export namespace Prisma {
 
   export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | null
-    notIn?: number[] | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
     lt?: number | IntFieldRefInput<$PrismaModel>
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
@@ -46587,8 +48472,8 @@ export namespace Prisma {
 
   export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel> | null
-    in?: number[] | null
-    notIn?: number[] | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
     lt?: number | FloatFieldRefInput<$PrismaModel>
     lte?: number | FloatFieldRefInput<$PrismaModel>
     gt?: number | FloatFieldRefInput<$PrismaModel>
@@ -46603,8 +48488,8 @@ export namespace Prisma {
 
   export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | null
-    notIn?: Date[] | string[] | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -46729,8 +48614,8 @@ export namespace Prisma {
 
   export type EnumFulfillmentActionFilter<$PrismaModel = never> = {
     equals?: $Enums.FulfillmentAction | EnumFulfillmentActionFieldRefInput<$PrismaModel>
-    in?: $Enums.FulfillmentAction[]
-    notIn?: $Enums.FulfillmentAction[]
+    in?: $Enums.FulfillmentAction[] | ListEnumFulfillmentActionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.FulfillmentAction[] | ListEnumFulfillmentActionFieldRefInput<$PrismaModel>
     not?: NestedEnumFulfillmentActionFilter<$PrismaModel> | $Enums.FulfillmentAction
   }
 
@@ -46788,8 +48673,8 @@ export namespace Prisma {
 
   export type EnumFulfillmentActionWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.FulfillmentAction | EnumFulfillmentActionFieldRefInput<$PrismaModel>
-    in?: $Enums.FulfillmentAction[]
-    notIn?: $Enums.FulfillmentAction[]
+    in?: $Enums.FulfillmentAction[] | ListEnumFulfillmentActionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.FulfillmentAction[] | ListEnumFulfillmentActionFieldRefInput<$PrismaModel>
     not?: NestedEnumFulfillmentActionWithAggregatesFilter<$PrismaModel> | $Enums.FulfillmentAction
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumFulfillmentActionFilter<$PrismaModel>
@@ -46798,8 +48683,8 @@ export namespace Prisma {
 
   export type EnumInventoryStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.InventoryStatus | EnumInventoryStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.InventoryStatus[]
-    notIn?: $Enums.InventoryStatus[]
+    in?: $Enums.InventoryStatus[] | ListEnumInventoryStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.InventoryStatus[] | ListEnumInventoryStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumInventoryStatusFilter<$PrismaModel> | $Enums.InventoryStatus
   }
 
@@ -46850,8 +48735,8 @@ export namespace Prisma {
 
   export type EnumInventoryStatusWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.InventoryStatus | EnumInventoryStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.InventoryStatus[]
-    notIn?: $Enums.InventoryStatus[]
+    in?: $Enums.InventoryStatus[] | ListEnumInventoryStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.InventoryStatus[] | ListEnumInventoryStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumInventoryStatusWithAggregatesFilter<$PrismaModel> | $Enums.InventoryStatus
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumInventoryStatusFilter<$PrismaModel>
@@ -46860,22 +48745,22 @@ export namespace Prisma {
 
   export type EnumOrderTypeFilter<$PrismaModel = never> = {
     equals?: $Enums.OrderType | EnumOrderTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.OrderType[]
-    notIn?: $Enums.OrderType[]
+    in?: $Enums.OrderType[] | ListEnumOrderTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.OrderType[] | ListEnumOrderTypeFieldRefInput<$PrismaModel>
     not?: NestedEnumOrderTypeFilter<$PrismaModel> | $Enums.OrderType
   }
 
   export type EnumPaymentStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.PaymentStatus | EnumPaymentStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.PaymentStatus[]
-    notIn?: $Enums.PaymentStatus[]
+    in?: $Enums.PaymentStatus[] | ListEnumPaymentStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PaymentStatus[] | ListEnumPaymentStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumPaymentStatusFilter<$PrismaModel> | $Enums.PaymentStatus
   }
 
   export type EnumFulfillStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.FulfillStatus | EnumFulfillStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.FulfillStatus[]
-    notIn?: $Enums.FulfillStatus[]
+    in?: $Enums.FulfillStatus[] | ListEnumFulfillStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.FulfillStatus[] | ListEnumFulfillStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumFulfillStatusFilter<$PrismaModel> | $Enums.FulfillStatus
   }
 
@@ -46937,8 +48822,8 @@ export namespace Prisma {
 
   export type EnumOrderTypeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.OrderType | EnumOrderTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.OrderType[]
-    notIn?: $Enums.OrderType[]
+    in?: $Enums.OrderType[] | ListEnumOrderTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.OrderType[] | ListEnumOrderTypeFieldRefInput<$PrismaModel>
     not?: NestedEnumOrderTypeWithAggregatesFilter<$PrismaModel> | $Enums.OrderType
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumOrderTypeFilter<$PrismaModel>
@@ -46947,8 +48832,8 @@ export namespace Prisma {
 
   export type EnumPaymentStatusWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.PaymentStatus | EnumPaymentStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.PaymentStatus[]
-    notIn?: $Enums.PaymentStatus[]
+    in?: $Enums.PaymentStatus[] | ListEnumPaymentStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PaymentStatus[] | ListEnumPaymentStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumPaymentStatusWithAggregatesFilter<$PrismaModel> | $Enums.PaymentStatus
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumPaymentStatusFilter<$PrismaModel>
@@ -46957,8 +48842,8 @@ export namespace Prisma {
 
   export type EnumFulfillStatusWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.FulfillStatus | EnumFulfillStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.FulfillStatus[]
-    notIn?: $Enums.FulfillStatus[]
+    in?: $Enums.FulfillStatus[] | ListEnumFulfillStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.FulfillStatus[] | ListEnumFulfillStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumFulfillStatusWithAggregatesFilter<$PrismaModel> | $Enums.FulfillStatus
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumFulfillStatusFilter<$PrismaModel>
@@ -46967,8 +48852,8 @@ export namespace Prisma {
 
   export type EnumPostStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.PostStatus | EnumPostStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.PostStatus[]
-    notIn?: $Enums.PostStatus[]
+    in?: $Enums.PostStatus[] | ListEnumPostStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PostStatus[] | ListEnumPostStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumPostStatusFilter<$PrismaModel> | $Enums.PostStatus
   }
 
@@ -47067,8 +48952,8 @@ export namespace Prisma {
 
   export type EnumPostStatusWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.PostStatus | EnumPostStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.PostStatus[]
-    notIn?: $Enums.PostStatus[]
+    in?: $Enums.PostStatus[] | ListEnumPostStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PostStatus[] | ListEnumPostStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumPostStatusWithAggregatesFilter<$PrismaModel> | $Enums.PostStatus
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumPostStatusFilter<$PrismaModel>
@@ -47172,13 +49057,18 @@ export namespace Prisma {
 
   export type JsonNullableFilterBase<$PrismaModel = never> = {
     equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string
+    path?: string[]
     mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
     string_contains?: string | StringFieldRefInput<$PrismaModel>
     string_starts_with?: string | StringFieldRefInput<$PrismaModel>
     string_ends_with?: string | StringFieldRefInput<$PrismaModel>
     array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
     array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
@@ -47219,13 +49109,18 @@ export namespace Prisma {
 
   export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
     equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string
+    path?: string[]
     mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
     string_contains?: string | StringFieldRefInput<$PrismaModel>
     string_starts_with?: string | StringFieldRefInput<$PrismaModel>
     string_ends_with?: string | StringFieldRefInput<$PrismaModel>
     array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
     array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedJsonNullableFilter<$PrismaModel>
@@ -47275,15 +49170,15 @@ export namespace Prisma {
 
   export type EnumTransactionStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.TransactionStatus | EnumTransactionStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.TransactionStatus[]
-    notIn?: $Enums.TransactionStatus[]
+    in?: $Enums.TransactionStatus[] | ListEnumTransactionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TransactionStatus[] | ListEnumTransactionStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumTransactionStatusFilter<$PrismaModel> | $Enums.TransactionStatus
   }
 
   export type EnumTransactionSourceFilter<$PrismaModel = never> = {
     equals?: $Enums.TransactionSource | EnumTransactionSourceFieldRefInput<$PrismaModel>
-    in?: $Enums.TransactionSource[]
-    notIn?: $Enums.TransactionSource[]
+    in?: $Enums.TransactionSource[] | ListEnumTransactionSourceFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TransactionSource[] | ListEnumTransactionSourceFieldRefInput<$PrismaModel>
     not?: NestedEnumTransactionSourceFilter<$PrismaModel> | $Enums.TransactionSource
   }
 
@@ -47344,8 +49239,8 @@ export namespace Prisma {
 
   export type EnumTransactionStatusWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.TransactionStatus | EnumTransactionStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.TransactionStatus[]
-    notIn?: $Enums.TransactionStatus[]
+    in?: $Enums.TransactionStatus[] | ListEnumTransactionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TransactionStatus[] | ListEnumTransactionStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumTransactionStatusWithAggregatesFilter<$PrismaModel> | $Enums.TransactionStatus
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumTransactionStatusFilter<$PrismaModel>
@@ -47354,8 +49249,8 @@ export namespace Prisma {
 
   export type EnumTransactionSourceWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.TransactionSource | EnumTransactionSourceFieldRefInput<$PrismaModel>
-    in?: $Enums.TransactionSource[]
-    notIn?: $Enums.TransactionSource[]
+    in?: $Enums.TransactionSource[] | ListEnumTransactionSourceFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TransactionSource[] | ListEnumTransactionSourceFieldRefInput<$PrismaModel>
     not?: NestedEnumTransactionSourceWithAggregatesFilter<$PrismaModel> | $Enums.TransactionSource
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumTransactionSourceFilter<$PrismaModel>
@@ -47488,8 +49383,8 @@ export namespace Prisma {
 
   export type EnumReferralStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.ReferralStatus | EnumReferralStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.ReferralStatus[]
-    notIn?: $Enums.ReferralStatus[]
+    in?: $Enums.ReferralStatus[] | ListEnumReferralStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReferralStatus[] | ListEnumReferralStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumReferralStatusFilter<$PrismaModel> | $Enums.ReferralStatus
   }
 
@@ -47532,8 +49427,8 @@ export namespace Prisma {
 
   export type EnumReferralStatusWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.ReferralStatus | EnumReferralStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.ReferralStatus[]
-    notIn?: $Enums.ReferralStatus[]
+    in?: $Enums.ReferralStatus[] | ListEnumReferralStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReferralStatus[] | ListEnumReferralStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumReferralStatusWithAggregatesFilter<$PrismaModel> | $Enums.ReferralStatus
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumReferralStatusFilter<$PrismaModel>
@@ -47546,9 +49441,14 @@ export namespace Prisma {
     password?: SortOrder
     fullName?: SortOrder
     referralCode?: SortOrder
+    balance?: SortOrder
     isActive?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type AffiliateUserAvgOrderByAggregateInput = {
+    balance?: SortOrder
   }
 
   export type AffiliateUserMaxOrderByAggregateInput = {
@@ -47557,6 +49457,7 @@ export namespace Prisma {
     password?: SortOrder
     fullName?: SortOrder
     referralCode?: SortOrder
+    balance?: SortOrder
     isActive?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -47568,9 +49469,99 @@ export namespace Prisma {
     password?: SortOrder
     fullName?: SortOrder
     referralCode?: SortOrder
+    balance?: SortOrder
     isActive?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type AffiliateUserSumOrderByAggregateInput = {
+    balance?: SortOrder
+  }
+
+  export type DepositOrderCountOrderByAggregateInput = {
+    id?: SortOrder
+    orderCode?: SortOrder
+    userId?: SortOrder
+    userPhone?: SortOrder
+    gateway?: SortOrder
+    network?: SortOrder
+    amountOriginal?: SortOrder
+    currency?: SortOrder
+    amountVnd?: SortOrder
+    bonusPercent?: SortOrder
+    bonusVnd?: SortOrder
+    totalVnd?: SortOrder
+    promoCode?: SortOrder
+    status?: SortOrder
+    externalId?: SortOrder
+    payUrl?: SortOrder
+    walletAddress?: SortOrder
+    qrUrl?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type DepositOrderAvgOrderByAggregateInput = {
+    amountOriginal?: SortOrder
+    amountVnd?: SortOrder
+    bonusPercent?: SortOrder
+    bonusVnd?: SortOrder
+    totalVnd?: SortOrder
+  }
+
+  export type DepositOrderMaxOrderByAggregateInput = {
+    id?: SortOrder
+    orderCode?: SortOrder
+    userId?: SortOrder
+    userPhone?: SortOrder
+    gateway?: SortOrder
+    network?: SortOrder
+    amountOriginal?: SortOrder
+    currency?: SortOrder
+    amountVnd?: SortOrder
+    bonusPercent?: SortOrder
+    bonusVnd?: SortOrder
+    totalVnd?: SortOrder
+    promoCode?: SortOrder
+    status?: SortOrder
+    externalId?: SortOrder
+    payUrl?: SortOrder
+    walletAddress?: SortOrder
+    qrUrl?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type DepositOrderMinOrderByAggregateInput = {
+    id?: SortOrder
+    orderCode?: SortOrder
+    userId?: SortOrder
+    userPhone?: SortOrder
+    gateway?: SortOrder
+    network?: SortOrder
+    amountOriginal?: SortOrder
+    currency?: SortOrder
+    amountVnd?: SortOrder
+    bonusPercent?: SortOrder
+    bonusVnd?: SortOrder
+    totalVnd?: SortOrder
+    promoCode?: SortOrder
+    status?: SortOrder
+    externalId?: SortOrder
+    payUrl?: SortOrder
+    walletAddress?: SortOrder
+    qrUrl?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type DepositOrderSumOrderByAggregateInput = {
+    amountOriginal?: SortOrder
+    amountVnd?: SortOrder
+    bonusPercent?: SortOrder
+    bonusVnd?: SortOrder
+    totalVnd?: SortOrder
   }
 
   export type ReferralCodeScalarRelationFilter = {
@@ -47625,8 +49616,8 @@ export namespace Prisma {
 
   export type EnumCommissionStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.CommissionStatus | EnumCommissionStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.CommissionStatus[]
-    notIn?: $Enums.CommissionStatus[]
+    in?: $Enums.CommissionStatus[] | ListEnumCommissionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CommissionStatus[] | ListEnumCommissionStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumCommissionStatusFilter<$PrismaModel> | $Enums.CommissionStatus
   }
 
@@ -47711,8 +49702,8 @@ export namespace Prisma {
 
   export type EnumCommissionStatusWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.CommissionStatus | EnumCommissionStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.CommissionStatus[]
-    notIn?: $Enums.CommissionStatus[]
+    in?: $Enums.CommissionStatus[] | ListEnumCommissionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CommissionStatus[] | ListEnumCommissionStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumCommissionStatusWithAggregatesFilter<$PrismaModel> | $Enums.CommissionStatus
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumCommissionStatusFilter<$PrismaModel>
@@ -47792,8 +49783,8 @@ export namespace Prisma {
 
   export type EnumWithdrawStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.WithdrawStatus | EnumWithdrawStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.WithdrawStatus[]
-    notIn?: $Enums.WithdrawStatus[]
+    in?: $Enums.WithdrawStatus[] | ListEnumWithdrawStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WithdrawStatus[] | ListEnumWithdrawStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumWithdrawStatusFilter<$PrismaModel> | $Enums.WithdrawStatus
   }
 
@@ -47846,8 +49837,8 @@ export namespace Prisma {
 
   export type EnumWithdrawStatusWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.WithdrawStatus | EnumWithdrawStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.WithdrawStatus[]
-    notIn?: $Enums.WithdrawStatus[]
+    in?: $Enums.WithdrawStatus[] | ListEnumWithdrawStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WithdrawStatus[] | ListEnumWithdrawStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumWithdrawStatusWithAggregatesFilter<$PrismaModel> | $Enums.WithdrawStatus
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumWithdrawStatusFilter<$PrismaModel>
@@ -48878,8 +50869,8 @@ export namespace Prisma {
 
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[]
-    notIn?: string[]
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -48892,8 +50883,8 @@ export namespace Prisma {
 
   export type NestedStringNullableFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | null
-    notIn?: string[] | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -48906,8 +50897,8 @@ export namespace Prisma {
 
   export type NestedDateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[]
-    notIn?: Date[] | string[]
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -48917,8 +50908,8 @@ export namespace Prisma {
 
   export type NestedStringWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[]
-    notIn?: string[]
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -48934,8 +50925,8 @@ export namespace Prisma {
 
   export type NestedIntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
     lt?: number | IntFieldRefInput<$PrismaModel>
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
@@ -48945,8 +50936,8 @@ export namespace Prisma {
 
   export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | null
-    notIn?: string[] | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -48962,8 +50953,8 @@ export namespace Prisma {
 
   export type NestedIntNullableFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | null
-    notIn?: number[] | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
     lt?: number | IntFieldRefInput<$PrismaModel>
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
@@ -48973,8 +50964,8 @@ export namespace Prisma {
 
   export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[]
-    notIn?: Date[] | string[]
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -48987,8 +50978,8 @@ export namespace Prisma {
 
   export type NestedFloatFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
     lt?: number | FloatFieldRefInput<$PrismaModel>
     lte?: number | FloatFieldRefInput<$PrismaModel>
     gt?: number | FloatFieldRefInput<$PrismaModel>
@@ -49003,8 +50994,8 @@ export namespace Prisma {
 
   export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
     lt?: number | FloatFieldRefInput<$PrismaModel>
     lte?: number | FloatFieldRefInput<$PrismaModel>
     gt?: number | FloatFieldRefInput<$PrismaModel>
@@ -49019,8 +51010,8 @@ export namespace Prisma {
 
   export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
     lt?: number | IntFieldRefInput<$PrismaModel>
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
@@ -49043,8 +51034,8 @@ export namespace Prisma {
 
   export type NestedFloatNullableFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel> | null
-    in?: number[] | null
-    notIn?: number[] | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
     lt?: number | FloatFieldRefInput<$PrismaModel>
     lte?: number | FloatFieldRefInput<$PrismaModel>
     gt?: number | FloatFieldRefInput<$PrismaModel>
@@ -49054,8 +51045,8 @@ export namespace Prisma {
 
   export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | null
-    notIn?: Date[] | string[] | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -49065,8 +51056,8 @@ export namespace Prisma {
 
   export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | null
-    notIn?: number[] | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
     lt?: number | IntFieldRefInput<$PrismaModel>
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
@@ -49081,8 +51072,8 @@ export namespace Prisma {
 
   export type NestedFloatNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel> | null
-    in?: number[] | null
-    notIn?: number[] | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
     lt?: number | FloatFieldRefInput<$PrismaModel>
     lte?: number | FloatFieldRefInput<$PrismaModel>
     gt?: number | FloatFieldRefInput<$PrismaModel>
@@ -49097,8 +51088,8 @@ export namespace Prisma {
 
   export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | null
-    notIn?: Date[] | string[] | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -49111,15 +51102,15 @@ export namespace Prisma {
 
   export type NestedEnumFulfillmentActionFilter<$PrismaModel = never> = {
     equals?: $Enums.FulfillmentAction | EnumFulfillmentActionFieldRefInput<$PrismaModel>
-    in?: $Enums.FulfillmentAction[]
-    notIn?: $Enums.FulfillmentAction[]
+    in?: $Enums.FulfillmentAction[] | ListEnumFulfillmentActionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.FulfillmentAction[] | ListEnumFulfillmentActionFieldRefInput<$PrismaModel>
     not?: NestedEnumFulfillmentActionFilter<$PrismaModel> | $Enums.FulfillmentAction
   }
 
   export type NestedEnumFulfillmentActionWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.FulfillmentAction | EnumFulfillmentActionFieldRefInput<$PrismaModel>
-    in?: $Enums.FulfillmentAction[]
-    notIn?: $Enums.FulfillmentAction[]
+    in?: $Enums.FulfillmentAction[] | ListEnumFulfillmentActionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.FulfillmentAction[] | ListEnumFulfillmentActionFieldRefInput<$PrismaModel>
     not?: NestedEnumFulfillmentActionWithAggregatesFilter<$PrismaModel> | $Enums.FulfillmentAction
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumFulfillmentActionFilter<$PrismaModel>
@@ -49128,15 +51119,15 @@ export namespace Prisma {
 
   export type NestedEnumInventoryStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.InventoryStatus | EnumInventoryStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.InventoryStatus[]
-    notIn?: $Enums.InventoryStatus[]
+    in?: $Enums.InventoryStatus[] | ListEnumInventoryStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.InventoryStatus[] | ListEnumInventoryStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumInventoryStatusFilter<$PrismaModel> | $Enums.InventoryStatus
   }
 
   export type NestedEnumInventoryStatusWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.InventoryStatus | EnumInventoryStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.InventoryStatus[]
-    notIn?: $Enums.InventoryStatus[]
+    in?: $Enums.InventoryStatus[] | ListEnumInventoryStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.InventoryStatus[] | ListEnumInventoryStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumInventoryStatusWithAggregatesFilter<$PrismaModel> | $Enums.InventoryStatus
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumInventoryStatusFilter<$PrismaModel>
@@ -49145,29 +51136,29 @@ export namespace Prisma {
 
   export type NestedEnumOrderTypeFilter<$PrismaModel = never> = {
     equals?: $Enums.OrderType | EnumOrderTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.OrderType[]
-    notIn?: $Enums.OrderType[]
+    in?: $Enums.OrderType[] | ListEnumOrderTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.OrderType[] | ListEnumOrderTypeFieldRefInput<$PrismaModel>
     not?: NestedEnumOrderTypeFilter<$PrismaModel> | $Enums.OrderType
   }
 
   export type NestedEnumPaymentStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.PaymentStatus | EnumPaymentStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.PaymentStatus[]
-    notIn?: $Enums.PaymentStatus[]
+    in?: $Enums.PaymentStatus[] | ListEnumPaymentStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PaymentStatus[] | ListEnumPaymentStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumPaymentStatusFilter<$PrismaModel> | $Enums.PaymentStatus
   }
 
   export type NestedEnumFulfillStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.FulfillStatus | EnumFulfillStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.FulfillStatus[]
-    notIn?: $Enums.FulfillStatus[]
+    in?: $Enums.FulfillStatus[] | ListEnumFulfillStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.FulfillStatus[] | ListEnumFulfillStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumFulfillStatusFilter<$PrismaModel> | $Enums.FulfillStatus
   }
 
   export type NestedEnumOrderTypeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.OrderType | EnumOrderTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.OrderType[]
-    notIn?: $Enums.OrderType[]
+    in?: $Enums.OrderType[] | ListEnumOrderTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.OrderType[] | ListEnumOrderTypeFieldRefInput<$PrismaModel>
     not?: NestedEnumOrderTypeWithAggregatesFilter<$PrismaModel> | $Enums.OrderType
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumOrderTypeFilter<$PrismaModel>
@@ -49176,8 +51167,8 @@ export namespace Prisma {
 
   export type NestedEnumPaymentStatusWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.PaymentStatus | EnumPaymentStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.PaymentStatus[]
-    notIn?: $Enums.PaymentStatus[]
+    in?: $Enums.PaymentStatus[] | ListEnumPaymentStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PaymentStatus[] | ListEnumPaymentStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumPaymentStatusWithAggregatesFilter<$PrismaModel> | $Enums.PaymentStatus
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumPaymentStatusFilter<$PrismaModel>
@@ -49186,8 +51177,8 @@ export namespace Prisma {
 
   export type NestedEnumFulfillStatusWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.FulfillStatus | EnumFulfillStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.FulfillStatus[]
-    notIn?: $Enums.FulfillStatus[]
+    in?: $Enums.FulfillStatus[] | ListEnumFulfillStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.FulfillStatus[] | ListEnumFulfillStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumFulfillStatusWithAggregatesFilter<$PrismaModel> | $Enums.FulfillStatus
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumFulfillStatusFilter<$PrismaModel>
@@ -49196,15 +51187,15 @@ export namespace Prisma {
 
   export type NestedEnumPostStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.PostStatus | EnumPostStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.PostStatus[]
-    notIn?: $Enums.PostStatus[]
+    in?: $Enums.PostStatus[] | ListEnumPostStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PostStatus[] | ListEnumPostStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumPostStatusFilter<$PrismaModel> | $Enums.PostStatus
   }
 
   export type NestedEnumPostStatusWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.PostStatus | EnumPostStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.PostStatus[]
-    notIn?: $Enums.PostStatus[]
+    in?: $Enums.PostStatus[] | ListEnumPostStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PostStatus[] | ListEnumPostStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumPostStatusWithAggregatesFilter<$PrismaModel> | $Enums.PostStatus
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumPostStatusFilter<$PrismaModel>
@@ -49219,34 +51210,39 @@ export namespace Prisma {
 
   export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
     equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string
+    path?: string[]
     mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
     string_contains?: string | StringFieldRefInput<$PrismaModel>
     string_starts_with?: string | StringFieldRefInput<$PrismaModel>
     string_ends_with?: string | StringFieldRefInput<$PrismaModel>
     array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
     array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
   export type NestedEnumTransactionStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.TransactionStatus | EnumTransactionStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.TransactionStatus[]
-    notIn?: $Enums.TransactionStatus[]
+    in?: $Enums.TransactionStatus[] | ListEnumTransactionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TransactionStatus[] | ListEnumTransactionStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumTransactionStatusFilter<$PrismaModel> | $Enums.TransactionStatus
   }
 
   export type NestedEnumTransactionSourceFilter<$PrismaModel = never> = {
     equals?: $Enums.TransactionSource | EnumTransactionSourceFieldRefInput<$PrismaModel>
-    in?: $Enums.TransactionSource[]
-    notIn?: $Enums.TransactionSource[]
+    in?: $Enums.TransactionSource[] | ListEnumTransactionSourceFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TransactionSource[] | ListEnumTransactionSourceFieldRefInput<$PrismaModel>
     not?: NestedEnumTransactionSourceFilter<$PrismaModel> | $Enums.TransactionSource
   }
 
   export type NestedEnumTransactionStatusWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.TransactionStatus | EnumTransactionStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.TransactionStatus[]
-    notIn?: $Enums.TransactionStatus[]
+    in?: $Enums.TransactionStatus[] | ListEnumTransactionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TransactionStatus[] | ListEnumTransactionStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumTransactionStatusWithAggregatesFilter<$PrismaModel> | $Enums.TransactionStatus
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumTransactionStatusFilter<$PrismaModel>
@@ -49255,8 +51251,8 @@ export namespace Prisma {
 
   export type NestedEnumTransactionSourceWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.TransactionSource | EnumTransactionSourceFieldRefInput<$PrismaModel>
-    in?: $Enums.TransactionSource[]
-    notIn?: $Enums.TransactionSource[]
+    in?: $Enums.TransactionSource[] | ListEnumTransactionSourceFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TransactionSource[] | ListEnumTransactionSourceFieldRefInput<$PrismaModel>
     not?: NestedEnumTransactionSourceWithAggregatesFilter<$PrismaModel> | $Enums.TransactionSource
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumTransactionSourceFilter<$PrismaModel>
@@ -49265,15 +51261,15 @@ export namespace Prisma {
 
   export type NestedEnumReferralStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.ReferralStatus | EnumReferralStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.ReferralStatus[]
-    notIn?: $Enums.ReferralStatus[]
+    in?: $Enums.ReferralStatus[] | ListEnumReferralStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReferralStatus[] | ListEnumReferralStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumReferralStatusFilter<$PrismaModel> | $Enums.ReferralStatus
   }
 
   export type NestedEnumReferralStatusWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.ReferralStatus | EnumReferralStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.ReferralStatus[]
-    notIn?: $Enums.ReferralStatus[]
+    in?: $Enums.ReferralStatus[] | ListEnumReferralStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReferralStatus[] | ListEnumReferralStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumReferralStatusWithAggregatesFilter<$PrismaModel> | $Enums.ReferralStatus
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumReferralStatusFilter<$PrismaModel>
@@ -49282,15 +51278,15 @@ export namespace Prisma {
 
   export type NestedEnumCommissionStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.CommissionStatus | EnumCommissionStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.CommissionStatus[]
-    notIn?: $Enums.CommissionStatus[]
+    in?: $Enums.CommissionStatus[] | ListEnumCommissionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CommissionStatus[] | ListEnumCommissionStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumCommissionStatusFilter<$PrismaModel> | $Enums.CommissionStatus
   }
 
   export type NestedEnumCommissionStatusWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.CommissionStatus | EnumCommissionStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.CommissionStatus[]
-    notIn?: $Enums.CommissionStatus[]
+    in?: $Enums.CommissionStatus[] | ListEnumCommissionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CommissionStatus[] | ListEnumCommissionStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumCommissionStatusWithAggregatesFilter<$PrismaModel> | $Enums.CommissionStatus
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumCommissionStatusFilter<$PrismaModel>
@@ -49299,15 +51295,15 @@ export namespace Prisma {
 
   export type NestedEnumWithdrawStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.WithdrawStatus | EnumWithdrawStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.WithdrawStatus[]
-    notIn?: $Enums.WithdrawStatus[]
+    in?: $Enums.WithdrawStatus[] | ListEnumWithdrawStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WithdrawStatus[] | ListEnumWithdrawStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumWithdrawStatusFilter<$PrismaModel> | $Enums.WithdrawStatus
   }
 
   export type NestedEnumWithdrawStatusWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.WithdrawStatus | EnumWithdrawStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.WithdrawStatus[]
-    notIn?: $Enums.WithdrawStatus[]
+    in?: $Enums.WithdrawStatus[] | ListEnumWithdrawStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WithdrawStatus[] | ListEnumWithdrawStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumWithdrawStatusWithAggregatesFilter<$PrismaModel> | $Enums.WithdrawStatus
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumWithdrawStatusFilter<$PrismaModel>
@@ -49439,6 +51435,7 @@ export namespace Prisma {
 
   export type SocialServiceCreateManyCategoryInputEnvelope = {
     data: SocialServiceCreateManyCategoryInput | SocialServiceCreateManyCategoryInput[]
+    skipDuplicates?: boolean
   }
 
   export type SocialServiceUpsertWithWhereUniqueWithoutCategoryInput = {
@@ -49539,6 +51536,7 @@ export namespace Prisma {
 
   export type SocialPlanCreateManyServiceInputEnvelope = {
     data: SocialPlanCreateManyServiceInput | SocialPlanCreateManyServiceInput[]
+    skipDuplicates?: boolean
   }
 
   export type SocialOrderCreateWithoutServiceInput = {
@@ -49596,6 +51594,7 @@ export namespace Prisma {
 
   export type SocialOrderCreateManyServiceInputEnvelope = {
     data: SocialOrderCreateManyServiceInput | SocialOrderCreateManyServiceInput[]
+    skipDuplicates?: boolean
   }
 
   export type SocialCategoryUpsertWithoutServicesInput = {
@@ -49846,6 +51845,7 @@ export namespace Prisma {
 
   export type SocialOrderEventCreateManyOrderInputEnvelope = {
     data: SocialOrderEventCreateManyOrderInput | SocialOrderEventCreateManyOrderInput[]
+    skipDuplicates?: boolean
   }
 
   export type SocialOrderFulfillmentCreateWithoutOrderInput = {
@@ -50231,6 +52231,7 @@ export namespace Prisma {
 
   export type OrderFulfillmentCreateManySupplierInputEnvelope = {
     data: OrderFulfillmentCreateManySupplierInput | OrderFulfillmentCreateManySupplierInput[]
+    skipDuplicates?: boolean
   }
 
   export type InventoryItemCreateWithoutSupplierInput = {
@@ -50268,6 +52269,7 @@ export namespace Prisma {
 
   export type InventoryItemCreateManySupplierInputEnvelope = {
     data: InventoryItemCreateManySupplierInput | InventoryItemCreateManySupplierInput[]
+    skipDuplicates?: boolean
   }
 
   export type OrderFulfillmentUpsertWithWhereUniqueWithoutSupplierInput = {
@@ -50570,6 +52572,7 @@ export namespace Prisma {
 
   export type OrderFulfillmentCreateManyOrderInputEnvelope = {
     data: OrderFulfillmentCreateManyOrderInput | OrderFulfillmentCreateManyOrderInput[]
+    skipDuplicates?: boolean
   }
 
   export type OrderFulfillmentUpsertWithWhereUniqueWithoutOrderInput = {
@@ -50806,6 +52809,7 @@ export namespace Prisma {
 
   export type PostCreateManyCategoryInputEnvelope = {
     data: PostCreateManyCategoryInput | PostCreateManyCategoryInput[]
+    skipDuplicates?: boolean
   }
 
   export type PostUpsertWithWhereUniqueWithoutCategoryInput = {
@@ -50912,6 +52916,7 @@ export namespace Prisma {
 
   export type CouponUsageLogCreateManyDiscountCodeInputEnvelope = {
     data: CouponUsageLogCreateManyDiscountCodeInput | CouponUsageLogCreateManyDiscountCodeInput[]
+    skipDuplicates?: boolean
   }
 
   export type CouponUsageLogUpsertWithWhereUniqueWithoutDiscountCodeInput = {
@@ -51056,6 +53061,7 @@ export namespace Prisma {
 
   export type ReferralClickCreateManyCodeInputEnvelope = {
     data: ReferralClickCreateManyCodeInput | ReferralClickCreateManyCodeInput[]
+    skipDuplicates?: boolean
   }
 
   export type ReferralClickUpsertWithWhereUniqueWithoutCodeInput = {
@@ -51160,6 +53166,7 @@ export namespace Prisma {
 
   export type AffiliateLogCreateManyCommissionInputEnvelope = {
     data: AffiliateLogCreateManyCommissionInput | AffiliateLogCreateManyCommissionInput[]
+    skipDuplicates?: boolean
   }
 
   export type AffiliateLogUpsertWithWhereUniqueWithoutCommissionInput = {

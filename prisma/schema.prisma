@@ -465,12 +465,40 @@ model AffiliateUser {
   password    String             // Mật khẩu hash (bcrypt)
   fullName    String?
   referralCode String  @unique   // Mã giới thiệu cá nhân (VD: LECH39568)
+  balance     Int      @default(0) // Số dư ví (VNĐ)
   isActive    Boolean  @default(true)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
   @@index([phone])
   @@index([referralCode])
+}
+
+model DepositOrder {
+  id             String   @id @default(cuid())
+  orderCode      String   @unique
+  userId         String?
+  userPhone      String?
+  gateway        String   // BANK | PAYPAL | CRYPTO
+  network        String?  // TRC20 | BEP20
+  amountOriginal Float
+  currency       String   // VND | USD
+  amountVnd      Int
+  bonusPercent   Int      @default(0)
+  bonusVnd       Int      @default(0)
+  totalVnd       Int
+  promoCode      String?
+  status         String   @default("PENDING") // PENDING | SUCCESS | FAILED | EXPIRED
+  externalId     String?
+  payUrl         String?
+  walletAddress  String?
+  qrUrl          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([orderCode])
+  @@index([userId])
+  @@index([externalId])
 }
 
 model ReferralClick {
