@@ -75,30 +75,32 @@ export function ZeninHeader() {
                     </button>
 
                     <Link href="/" className="flex items-center gap-2.5 group shrink-0">
-                        <div className="w-8 h-8 rounded-lg bg-white/[0.06] border border-white/15 flex items-center justify-center group-hover:border-white/35 transition-colors">
-                            <svg className="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none">
-                                <path
-                                    d="M12 2L20.5 7V17L12 22L3.5 17V7L12 2Z"
-                                    stroke="currentColor"
-                                    strokeWidth="2"
-                                    strokeLinejoin="round"
-                                />
-                                <path
-                                    d="M12 22V12M12 12L20.5 7M12 12L3.5 7"
-                                    stroke="currentColor"
-                                    strokeWidth="1.8"
-                                    strokeLinejoin="round"
-                                />
-                            </svg>
-                        </div>
-                        <span className="font-display font-bold text-base sm:text-lg tracking-wider text-white">
-                            LECHSHOP
+                        <svg className="w-6 h-6 text-white shrink-0" viewBox="0 0 24 24" fill="none">
+                            <path
+                                d="M12 2L20.5 7V17L12 22L3.5 17V7L12 2Z"
+                                stroke="currentColor"
+                                strokeWidth="1.8"
+                                strokeLinejoin="round"
+                            />
+                            <path d="M12 22V12L20.5 7" fill="currentColor" fillOpacity="0.9" />
+                            <path
+                                d="M12 22V12M12 12L20.5 7M12 12L3.5 7"
+                                stroke="currentColor"
+                                strokeWidth="1.6"
+                                strokeLinejoin="round"
+                            />
+                        </svg>
+                        <span className="font-display font-bold text-lg tracking-tight text-white">
+                            lechshop
                         </span>
                     </Link>
 
                     <nav className="hidden lg:flex items-center gap-5 text-[13px] font-medium text-zinc-400">
-                        <Link href={anchor("#san-pham")} className="text-white hover:text-white transition-colors">
-                            {isEn ? "Store" : "Cửa hàng"}
+                        <Link
+                            href="/"
+                            className="px-3.5 py-1.5 rounded-full bg-white/[0.08] border border-white/10 text-white transition-colors"
+                        >
+                            {isEn ? "Overview" : "Tổng quan"}
                         </Link>
                         <Link href={anchor("#san-pham")} className="hover:text-white transition-colors">
                             {isEn ? "Products" : "Sản phẩm"}
@@ -106,12 +108,13 @@ export function ZeninHeader() {
                         <Link href="/bang-gia" className="hover:text-white transition-colors">
                             {isEn ? "Pricing" : "Bảng giá"}
                         </Link>
-                        <Link href={anchor("#dac-quyen")} className="hover:text-white transition-colors">
-                            {isEn ? "Services" : "Dịch vụ"}
-                        </Link>
-                        <Link href={anchor("#thanh-toan")} className="hover:text-white transition-colors">
-                            API
-                        </Link>
+                        <button
+                            type="button"
+                            onClick={() => openLookup()}
+                            className="hover:text-white transition-colors cursor-pointer"
+                        >
+                            {isEn ? "Track Order" : "Tra cứu đơn"}
+                        </button>
                         <Link href="/tin-tuc" className="hover:text-white transition-colors">
                             Blog
                         </Link>
