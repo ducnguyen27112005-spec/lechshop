@@ -118,22 +118,21 @@ export function ZeninHeader() {
                     </nav>
                 </div>
 
-                {/* Right: + Nạp tiền + Mua ngay + Avatar/Login + Bell + Support */}
+                {/* Right: Nạp tiền + Cửa hàng + Avatar + | + Bell + Support */}
                 <div ref={rightRef} className="relative flex items-center gap-2 sm:gap-2.5">
                     <button
                         type="button"
                         onClick={openDeposit}
-                        className="flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl bg-white text-[#070709] hover:bg-zinc-200 active:scale-[0.98] transition-all text-xs sm:text-[13px] font-semibold shadow-sm cursor-pointer"
+                        className="px-4 py-2 rounded-xl bg-white text-[#070709] hover:bg-zinc-200 active:scale-[0.98] transition-all text-xs sm:text-[13px] font-semibold shadow-sm cursor-pointer"
                     >
-                        <span>+</span>
-                        <span>{isEn ? "Top up" : "Nạp tiền"}</span>
+                        {isEn ? "Top up" : "Nạp tiền"}
                     </button>
 
                     <Link
                         href={anchor("#san-pham")}
-                        className="hidden sm:inline-flex items-center px-3.5 py-2 rounded-xl bg-[#14151A] hover:bg-[#1C1E26] border border-white/12 text-xs sm:text-[13px] font-semibold text-white transition"
+                        className="hidden sm:inline-flex items-center px-4 py-2 rounded-xl bg-[#0B0C10] hover:bg-[#1C1E26] border border-white/15 text-xs sm:text-[13px] font-semibold text-white transition"
                     >
-                        {isEn ? "Buy now" : "Mua ngay"}
+                        {isEn ? "Store" : "Cửa hàng"}
                     </Link>
 
                     {/* Login Button OR User Avatar Pill */}
@@ -141,7 +140,7 @@ export function ZeninHeader() {
                         <button
                             type="button"
                             onClick={openAuth}
-                            className="w-9 h-9 rounded-full bg-[#14151A] hover:bg-[#1C1E26] border border-white/15 text-xs font-bold text-white flex items-center justify-center transition cursor-pointer"
+                            className="w-9 h-9 rounded-full bg-white text-[#070709] hover:bg-zinc-200 text-xs font-bold flex items-center justify-center transition cursor-pointer"
                             title={isEn ? "Sign in" : "Đăng nhập"}
                         >
                             <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
@@ -230,6 +229,8 @@ export function ZeninHeader() {
                             )}
                         </div>
                     )}
+
+                    <span className="hidden sm:block w-px h-5 bg-white/15 mx-0.5" aria-hidden="true" />
 
                     {/* Bell & Support Circles */}
                     <button
