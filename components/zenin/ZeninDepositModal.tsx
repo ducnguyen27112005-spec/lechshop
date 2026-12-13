@@ -229,7 +229,7 @@ export default function ZeninDepositModal() {
             onClick={closeDeposit}
         >
             <div
-                className="zenin-scroll relative w-full max-w-5xl max-h-[93vh] overflow-y-auto rounded-3xl bg-[#05070A] border border-white/10 shadow-[0_32px_100px_rgba(0,0,0,0.9)] p-4 sm:p-6 lg:p-7 text-white"
+                className="zenin-scroll relative w-full max-w-5xl max-h-[93vh] overflow-y-auto rounded-3xl bg-[#111216] border border-white/15 shadow-2xl p-4 sm:p-6 lg:p-7 text-white"
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Close button */}
@@ -300,8 +300,8 @@ export default function ZeninDepositModal() {
                                                     onClick={() => setTab(item.id)}
                                                     className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
                                                         active
-                                                            ? "bg-[#22D3EE]/15 text-[#22D3EE] border border-[#22D3EE]/50 shadow-[0_0_16px_rgba(34,211,238,0.25)]"
-                                                            : "text-slate-400 hover:text-white border border-transparent"
+                                                            ? "bg-white text-[#070709]"
+                                                            : "text-zinc-400 hover:text-white border border-transparent"
                                                     }`}
                                                 >
                                                     {item.label}
@@ -620,7 +620,7 @@ export default function ZeninDepositModal() {
                                     type="button"
                                     disabled={submitting}
                                     onClick={handleCreateDeposit}
-                                    className="w-full py-3.5 rounded-2xl bg-[#22D3EE] hover:bg-cyan-300 disabled:opacity-60 text-[#05070A] font-semibold text-sm transition shadow-[0_0_28px_rgba(34,211,238,0.3)] cursor-pointer"
+                                    className="w-full py-3.5 rounded-2xl bg-white hover:bg-zinc-200 disabled:opacity-60 text-[#070709] font-bold text-sm transition cursor-pointer"
                                 >
                                     {submitting ? "Đang tạo lệnh nạp..." : "Nạp tiền ngay"}
                                 </button>

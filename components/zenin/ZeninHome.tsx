@@ -1,872 +1,860 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
-import { ALL_CATEGORY, formatVND, SOCIAL_CATEGORY, useCatalog, ZProduct } from "./data";
-import { useZenin } from "./ui";
-import LechLogoMascot from "./LechLogoMascot";
-import LechMascot, { defaultMascotConfig } from "./LechMascot";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useSiteConfig } from "@/hooks/use-site-config";
+import { ALL_CATEGORY, useCatalog, ZProduct } from "./data";
+import { useZenin } from "./ui";
+import { ZeninHeader, ZeninFooter } from "./ZeninChrome";
 
-/* -------------------------------------------------------------------------- */
-/*  Static marketing copy (design content, not backend data)                  */
-/* -------------------------------------------------------------------------- */
-
-const advantageSlides = [
+const SAMPLE_ORDERS = [
     {
-        indicator: "01 / 03 · Nhóm AI & Sáng tạo",
-        left: { tag: "CAM KẾT BẢO HÀNH", title: "ChatGPT Plus & Claude AI Pro", badge: "AI PRO", stat: "1 Đổi 1", match: /chatgpt/i, desc: "Sử dụng ổn định xuyên suốt thời hạn đăng ký. Lỗi đăng nhập hoặc mất gói được đổi mới ngay lập tức." },
-        right: { tag: "TỐC ĐỘ XỬ LÝ", title: "Canva Pro & Gemini Pro", stat: "30 Giây", match: /canva|gemini/i, desc: "Hệ thống đối soát VietQR tự động kích hoạt tài khoản chỉ trong ít phút kể cả ban đêm hay cuối tuần." },
+        title: "ChatGPT Plus + Codex (1 Tháng)",
+        code: "Đơn #LECH89241 • Gửi qua Email & Kho đơn",
+        price: "234.000đ",
     },
     {
-        indicator: "02 / 03 · Video AI & Giải trí 4K",
-        left: { tag: "CÔNG NGHỆ MỚI NHẤT", title: "Google Veo 3 & Super Grok", badge: "VEO 3", stat: "Tiết Kiệm 75%", match: /veo|grok/i, desc: "Tạo video AI điện ảnh sắc nét với chi phí tối ưu nhất thị trường." },
-        right: { tag: "CHẤT LƯỢNG CAO", title: "YouTube Premium & Netflix 4K", stat: "4K HDR", match: /youtube|netflix/i, desc: "Trải nghiệm giải trí không quảng cáo trên mọi thiết bị TV, điện thoại và máy tính bảng." },
+        title: "Claude AI Pro Chính Chủ",
+        code: "Đơn #LECH89242 • Kích hoạt trong 14s",
+        price: "69.600đ",
     },
     {
-        indicator: "03 / 03 · Tăng Trưởng Mạng Xã Hội",
-        left: { tag: "AN TOÀN TUYỆT ĐỐI", title: "Dịch Vụ TikTok & YouTube", badge: "SOCIAL", stat: "Không Pass", match: /tiktok/i, desc: "Chỉ cần đường dẫn công khai, tuyệt đối không yêu cầu mật khẩu hay quyền quản trị tài khoản." },
-        right: { tag: "ĐA NỀN TẢNG", title: "Facebook, Instagram & Twitter (X)", stat: "24/7 Live", match: /facebook/i, desc: "Tăng tương tác tự nhiên giúp xây dựng thương hiệu cá nhân và kênh bán hàng uy tín." },
+        title: "Canva Pro + Figma Pro Trọn Gói",
+        code: "Đơn #LECH89243 • Gửi qua Email tự động",
+        price: "94.800đ",
     },
-];
-
-const reviewPages = [
-    [
-        { brand: "Studio Sáng Tạo", icon: "⚡", quote: "\"Combo Canva Pro và CapCut Pro tại LECHSHOP giúp team thiết kế của mình tiết kiệm hàng triệu đồng mỗi năm. Giao tài khoản cực nhanh.\"", name: "Minh Quân", role: "Creative Director, Pixel Studio" },
-        { brand: "Agency Marketing", icon: "✦", quote: "\"Quy trình thanh toán VietQR liền mạch và đội ngũ hỗ trợ tận tâm biến LECHSHOP thành lựa chọn số 1 của chúng tôi cho tài khoản AI.\"", name: "Thảo Vy", role: "Co-Founder, Nova Digital" },
-        { brand: "Team Dev AI", icon: "◈", quote: "\"Mua ChatGPT Plus và Claude AI Pro tại đây dùng mượt mà, bảo hành 1 đổi 1 rõ ràng nên anh em lập trình rất yên tâm.\"", name: "Hoàng Nam", role: "Tech Lead, CloudLab" },
-    ],
-    [
-        { brand: "E-Commerce Shop", icon: "❖", quote: "\"Dịch vụ tăng tương tác TikTok và YouTube lên tự nhiên, giúp kênh bán hàng của mình tăng trưởng đơn đều đặn mỗi tuần.\"", name: "Khánh Linh", role: "Founder, Linh Decor" },
-        { brand: "Content Creator", icon: "✦", quote: "\"Google Veo 3 Pro và YouTube Premium hoạt động ổn định, không bao giờ bị gián đoạn giữa chừng. Rất đáng tiền!\"", name: "Đức Anh", role: "Video Producer" },
-        { brand: "IELTS Academy", icon: "⚡", quote: "\"Đăng ký gói Duolingo Super và Grammarly Premium cho học viên với mức giá cực kỳ ưu đãi, hỗ trợ kích hoạt chưa tới 1 phút.\"", name: "Ngọc Mai", role: "Academic Manager" },
-    ],
-];
-
-const pillarFeatures = [
-    { label: "bảo hành 1 đổi 1", title: ["Bảo Hành", "1 Đổi 1"], metric: "100% Hoàn Tiền", desc: "Bảo hành 1 đổi 1 suốt thời hạn gói đăng ký. Nếu phát sinh bất kỳ lỗi kỹ thuật nào, hệ thống cấp tài khoản mới ngay lập tức.", led: "bg-cyan-300 shadow-[0_0_24px_#22D3EE,0_0_54px_rgba(34,211,238,0.85)]" },
-    { label: "giao hàng tự động", title: ["Giao Hàng", "Tự Động"], metric: "1 - 5 Phút", desc: "Hệ thống đối soát VietQR hoạt động 24/7, tự động xác nhận thanh toán và gửi thông tin đăng nhập về Email & Zalo tức thì.", led: "bg-emerald-300 shadow-[0_0_24px_#34D399,0_0_54px_rgba(52,211,153,0.85)]" },
-    { label: "bảo mật chính chủ", title: ["Bảo Mật", "Chính Chủ"], metric: "An Toàn 100%", desc: "Tài khoản bản quyền chính hãng, nâng cấp trực tiếp hoặc cấp profile riêng có mã PIN bảo mật. Không yêu cầu mật khẩu MXH.", led: "bg-sky-300 shadow-[0_0_24px_#38BDF8,0_0_54px_rgba(56,189,248,0.85)]" },
-    { label: "hỗ trợ 24/7", title: ["Hỗ Trợ", "Tận Tâm 24/7"], metric: "Hotline & Zalo", desc: "Đội ngũ kỹ thuật viên luôn sẵn sàng đồng hành giải đáp, cài đặt và xử lý yêu cầu qua Zalo và Messenger.", led: "bg-lime-300 shadow-[0_0_24px_#A3E635,0_0_54px_rgba(163,230,53,0.85)]" },
 ];
 
 export default function ZeninHome() {
-    const router = useRouter();
-    const { openProduct, introStage, setIntroStage, formatPrice } = useZenin();
+    const config = useSiteConfig();
     const { products, loading } = useCatalog();
-    const siteConfig = useSiteConfig();
-    const mascot = siteConfig.mascot || defaultMascotConfig;
-
-    const [waveAndMascot, setWaveAndMascot] = useState(true);
-    const [titleRevealed, setTitleRevealed] = useState(true);
-    const [detailsRevealed, setDetailsRevealed] = useState(true);
-    const [logoScaleIn, setLogoScaleIn] = useState(true);
-    const [advIdx, setAdvIdx] = useState(0);
-    const [reviewIdx, setReviewIdx] = useState(0);
-    const [pillarIdx, setPillarIdx] = useState(0);
-    const [activeCategory, setActiveCategory] = useState(ALL_CATEGORY);
-    const [query, setQuery] = useState("");
-    const [calloutIdx, setCalloutIdx] = useState(0);
-    const [calloutPaused, setCalloutPaused] = useState(false);
-    const [animatedPrice, setAnimatedPrice] = useState(148000);
-    const rootRef = useRef<HTMLDivElement>(null);
-    const cursorGlowRef = useRef<HTMLDivElement>(null);
-    const silkVideoRef = useRef<HTMLVideoElement>(null);
-    const introTimers = useRef<Array<ReturnType<typeof setTimeout>>>([]);
-
-    useEffect(() => {
-        if (silkVideoRef.current) {
-            silkVideoRef.current.playbackRate = 0.75;
-        }
-    }, []);
-
-    const clearIntroTimers = useCallback(() => {
-        introTimers.current.forEach(clearTimeout);
-        introTimers.current = [];
-    }, []);
-
-    const finishIntroNow = useCallback(() => {
-        clearIntroTimers();
-        try {
-            sessionStorage.setItem("lech_zenin_intro_v1", "1");
-        } catch {
-            /* ignore */
-        }
-        setIntroStage("done");
-        setLogoScaleIn(true);
-        setWaveAndMascot(true);
-        setTitleRevealed(true);
-        setDetailsRevealed(true);
-    }, [clearIntroTimers, setIntroStage]);
-
-    const startIntroChoreography = useCallback(() => {
-        clearIntroTimers();
-        const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-        if (reducedMotion) {
-            finishIntroNow();
-            return;
-        }
-        setIntroStage("logo");
-        setLogoScaleIn(false);
-        setWaveAndMascot(false);
-        setTitleRevealed(false);
-        setDetailsRevealed(false);
-
-        requestAnimationFrame(() => setLogoScaleIn(true));
-
-        // ~6.8s Apple/Zenin cinematic pacing (slower by ~40%, zero-jank)
-        introTimers.current.push(
-            setTimeout(() => setIntroStage("word"), 1100),    // Beat 2 (1.1s-2.9s): Duchenne smile + LECHSHOP 1000ms + hold 650ms
-            setTimeout(() => setIntroStage("fly"), 3000),     // Beat 3 (3.0s-4.3s): 1300ms smooth fly to Navbar + nav fade-in 800ms
-            setTimeout(() => setWaveAndMascot(true), 3900),   // Beat 4 (3.9s-5.3s): 1400ms waves + 1300ms big Mascot rise
-            setTimeout(() => {
-                setIntroStage("done");
-                try {
-                    sessionStorage.setItem("lech_zenin_intro_v1", "1");
-                } catch {
-                    /* ignore */
-                }
-            }, 4300),
-            setTimeout(() => setTitleRevealed(true), 4700),   // Beat 5 (4.7s-6.0s): "Amplified" char stagger 85ms, duration 950ms
-            setTimeout(() => setDetailsRevealed(true), 5500)  // Beat 6 (5.5s-6.8s): Avatars 140ms + dash 900ms + count-up 1200ms
-        );
-    }, [clearIntroTimers, finishIntroNow, setIntroStage]);
-
-    /* Run 6-beat intro on first visit in session */
-    useEffect(() => {
-        let seen = false;
-        try {
-            seen = sessionStorage.getItem("lech_zenin_intro_v1") === "1";
-        } catch {
-            seen = false;
-        }
-        if (!seen) {
-            startIntroChoreography();
-        }
-        return () => clearIntroTimers();
-    }, [startIntroChoreography, clearIntroTimers]);
-
-    /* scroll reveal */
-    useEffect(() => {
-        const root = rootRef.current;
-        if (!root) return;
-        const obs = new IntersectionObserver(
-            (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add("visible")),
-            { threshold: 0.1 }
-        );
-        root.querySelectorAll(".reveal").forEach((el) => obs.observe(el));
-        return () => obs.disconnect();
-    }, []);
-
-    /* derived catalog data */
-    const categories = useMemo(() => {
-        const set: string[] = [];
-        products.forEach((p) => {
-            if (p.category !== SOCIAL_CATEGORY && !set.includes(p.category)) set.push(p.category);
-        });
-        const list = [ALL_CATEGORY, ...set];
-        if (products.some((p) => p.category === SOCIAL_CATEGORY)) list.push(SOCIAL_CATEGORY);
-        return list;
-    }, [products]);
-
-    const filtered = useMemo(() => {
-        const q = query.trim().toLowerCase();
-        return products.filter((p) => {
-            const okCat = activeCategory === ALL_CATEGORY || p.category === activeCategory;
-            const okQ = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
-            return okCat && okQ;
-        });
-    }, [products, activeCategory, query]);
-
-    const calloutItems = useMemo(
-        () => products.filter((p) => p.kind === "premium" && p.price > 0),
+    const categories = useMemo(
+        () => Array.from(new Set(products.map((p) => p.category).filter(Boolean))),
         [products]
     );
+    const { openProduct, openDeposit, formatPrice, showToast } = useZenin();
 
+    const [activeCat, setActiveCat] = useState<string>(ALL_CATEGORY);
+    const [search, setSearch] = useState<string>("");
+    const [simIndex, setSimIndex] = useState<number>(0);
+
+    const stageRef = useRef<HTMLDivElement>(null);
+    const rigRef = useRef<HTMLDivElement>(null);
+
+    // Live Auto-Delivery simulation cycle
     useEffect(() => {
-        if (calloutItems.length <= 1 || calloutPaused) return;
         const timer = setInterval(() => {
-            setCalloutIdx((i) => (i + 1) % calloutItems.length);
-        }, 3500);
+            setSimIndex((prev) => (prev + 1) % SAMPLE_ORDERS.length);
+        }, 3800);
         return () => clearInterval(timer);
-    }, [calloutItems.length, calloutPaused]);
-
-    /* Smooth 60fps cursor glow spotlight (desktop only) */
-    useEffect(() => {
-        const el = cursorGlowRef.current;
-        if (!el) return;
-        const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-        if (reduced) return;
-
-        let tx = window.innerWidth * 0.5;
-        let ty = window.innerHeight * 0.38;
-        let cx = tx;
-        let cy = ty;
-        let raf = 0;
-
-        const onMove = (e: MouseEvent) => {
-            tx = e.clientX;
-            ty = e.clientY;
-        };
-        const tick = () => {
-            cx += (tx - cx) * 0.12;
-            cy += (ty - cy) * 0.12;
-            el.style.transform = `translate3d(${cx - 260}px, ${cy - 260}px, 0)`;
-            raf = requestAnimationFrame(tick);
-        };
-        window.addEventListener("mousemove", onMove, { passive: true });
-        raf = requestAnimationFrame(tick);
-        return () => {
-            cancelAnimationFrame(raf);
-            window.removeEventListener("mousemove", onMove);
-        };
     }, []);
 
-    const currentCallout = calloutItems.length > 0 ? calloutItems[calloutIdx % calloutItems.length] : undefined;
-    const targetCalloutPrice = currentCallout ? currentCallout.price : 148500;
-
-    /* Smooth 1200ms count-up animation for callout price */
-    useEffect(() => {
-        if (!detailsRevealed) return;
-        const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-        if (reduced) {
-            setAnimatedPrice(targetCalloutPrice);
-            return;
-        }
-        const duration = 1200;
-        const start = performance.now();
-        let raf = 0;
-        const tick = (now: number) => {
-            const p = Math.min(1, (now - start) / duration);
-            const eased = 1 - Math.pow(1 - p, 3);
-            setAnimatedPrice(Math.round(targetCalloutPrice * eased));
-            if (p < 1) raf = requestAnimationFrame(tick);
-        };
-        raf = requestAnimationFrame(tick);
-        return () => cancelAnimationFrame(raf);
-    }, [targetCalloutPrice, detailsRevealed]);
-
-    const premiumTotal = products.length;
-
-    const openItem = (p?: ZProduct) => {
-        if (!p) {
-            document.getElementById("cua-hang")?.scrollIntoView({ behavior: "smooth" });
-            return;
-        }
-        if (p.kind === "social") router.push(`/san-pham/${p.slug}`);
-        else openProduct(p.slug, { name: p.name, image: p.image });
+    // Mouse Parallax 3D stage
+    const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+        const stage = stageRef.current;
+        const rig = rigRef.current;
+        if (!stage || !rig) return;
+        const rect = stage.getBoundingClientRect();
+        const normX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        const normY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        rig.style.transform = `perspective(1000px) rotateY(${normX * 6}deg) rotateX(${-normY * 6}deg)`;
     };
 
-    const findProduct = (re: RegExp) => products.find((p) => re.test(p.name) || re.test(p.slug));
+    const handleMouseLeave = () => {
+        if (rigRef.current) {
+            rigRef.current.style.transform = "perspective(1000px) rotateY(0deg) rotateX(0deg)";
+        }
+    };
 
-    const adv = advantageSlides[advIdx];
-    const pillar = pillarFeatures[pillarIdx];
+    const quickOpenByKeyword = (keyword: string) => {
+        const kw = keyword.toLowerCase();
+        const found = products.find((p) => p.name.toLowerCase().includes(kw));
+        if (found) {
+            openProduct(found.slug, { name: found.name, image: found.image });
+        } else {
+            document.getElementById("san-pham")?.scrollIntoView({ behavior: "smooth" });
+        }
+    };
+
+    const filteredProducts = useMemo(() => {
+        const q = search.trim().toLowerCase();
+        return products.filter((p) => {
+            const matchCat = activeCat === ALL_CATEGORY || p.category === activeCat;
+            const matchQ = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+            return matchCat && matchQ;
+        });
+    }, [products, activeCat, search]);
+
+    const currentSim = SAMPLE_ORDERS[simIndex];
+    const zaloUrl = config.social?.zalo || "/lien-he";
 
     return (
-        <div ref={rootRef} className="antialiased relative">
-            {/* Soft Cursor Glow Spotlight (Desktop only) */}
-            <div
-                ref={cursorGlowRef}
-                aria-hidden="true"
-                className="hidden md:block pointer-events-none fixed top-0 left-0 w-[520px] h-[520px] rounded-full z-10 will-change-transform"
-                style={{
-                    background:
-                        "radial-gradient(circle, rgba(103, 232, 249, 0.14) 0%, rgba(20, 184, 166, 0.06) 40%, rgba(5, 7, 10, 0) 72%)",
-                }}
-            />
-            {/* ==================== 0. 6-BEAT CINEMATIC INTRO PRELOADER ==================== */}
-            <div
-                className={`zenin-preloader ${introStage === "done" ? "done" : ""}`}
-                style={{
-                    background:
-                        introStage === "fly"
-                            ? "rgba(5, 7, 10, 0)"
-                            : undefined,
-                }}
-                aria-label="Đang tải LECHSHOP"
-            >
-                <div
-                    className="flex items-center transition-transform duration-[1300ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
-                    style={{
-                        willChange: introStage !== "done" ? "transform, opacity" : "auto",
-                        transform:
-                            introStage === "fly"
-                                ? "translate3d(0, calc(-50vh + 44px), 0) scale(0.54)"
-                                : "translate3d(0, 0, 0) scale(1)",
-                    }}
-                >
-                    <div
-                        className="transition-all duration-[1000ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
-                        style={{
-                            willChange: introStage !== "done" ? "transform, opacity" : "auto",
-                            opacity: logoScaleIn ? 1 : 0,
-                            transform:
-                                introStage === "logo"
-                                    ? logoScaleIn
-                                        ? "translate3d(16px, 0, 0) scale(1)"
-                                        : "translate3d(16px, 0, 0) scale(0.82)"
-                                    : "translate3d(-4px, 0, 0) scale(1)",
-                        }}
-                    >
-                        <LechLogoMascot
-                            size={72}
-                            introMood={introStage === "logo" ? "wake" : "smile"}
-                        />
-                    </div>
-                    <span
-                        className="font-sans font-bold text-2xl sm:text-3xl tracking-[0.14em] text-white whitespace-nowrap ml-3 transition-all duration-[1000ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
-                        style={{
-                            willChange: introStage !== "done" ? "transform, opacity" : "auto",
-                            opacity: introStage === "logo" ? 0 : 1,
-                            clipPath: introStage === "logo" ? "inset(0 100% 0 0)" : "inset(0 0% 0 0)",
-                            transform: introStage === "logo" ? "translate3d(-18px, 0, 0)" : "translate3d(0, 0, 0)",
-                        }}
-                    >
-                        LECHSHOP
-                    </span>
-                </div>
-                <button
-                    onClick={finishIntroNow}
-                    className={`mt-10 text-[11px] font-mono uppercase tracking-[0.2em] text-slate-500 hover:text-cyan-300 transition-opacity duration-300 ${
-                        introStage === "fly" || introStage === "done" ? "opacity-0 pointer-events-none" : "opacity-100"
-                    }`}
-                >
-                    Bỏ qua intro →
-                </button>
-            </div>
+        <div className="min-h-screen bg-[#070709] text-white">
+            <ZeninHeader />
 
-            {/* ==================== 1. HERO ==================== */}
-            <section id="trang-chu" className="relative -mt-[68px] sm:-mt-[80px] pt-[68px] sm:pt-[80px] min-h-[100dvh] flex flex-col justify-between overflow-hidden">
-                {/* Breathing Top Aurora */}
-                <div className="hero-top-aurora hero-aurora-breathe absolute inset-0 pointer-events-none" />
+            {/* 1. CRYPTOMUS-STYLE 3D HERO SECTION */}
+            <section className="relative min-h-[calc(100vh-72px)] flex flex-col justify-between overflow-hidden pt-10 pb-6 sm:pt-14">
+                {/* Subtle Studio Rim Ambient Lighting */}
+                <div className="pointer-events-none absolute top-[-10%] right-[5%] w-[520px] h-[520px] rounded-full bg-white/[0.035] blur-[130px]" />
+                <div className="pointer-events-none absolute bottom-[10%] left-[-8%] w-[420px] h-[420px] rounded-full bg-zinc-500/[0.04] blur-[120px]" />
 
-                <div className="relative z-10 flex-1 flex flex-col items-center justify-between max-w-7xl w-full mx-auto px-4 sm:px-8 pt-3 pb-4">
-                    <div className="w-full flex-1 flex flex-col items-center justify-center">
-                        <div
-                            className={`relative z-20 mb-1.5 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[11px] font-medium tracking-wider uppercase text-cyan-200 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                                titleRevealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
-                            }`}
-                        >
-                            <span className="w-1.5 h-1.5 rounded-full bg-cyan-300 animate-pulse" />
-                            Kho Tài Khoản AI &amp; Dịch Vụ Số Chính Hãng
-                        </div>
+                {/* Depth of Field Blurred Background Geometric Shapes */}
+                <div className="pointer-events-none absolute top-20 left-[44%] w-14 h-14 rounded-2xl bg-white/[0.05] border border-white/10 blur-[6px] rotate-12 animate-float-b" />
+                <div className="pointer-events-none absolute bottom-32 left-[38%] w-16 h-16 rounded-2xl bg-zinc-400/[0.05] border border-white/10 blur-[8px] -rotate-12 animate-float-a" />
 
-                        {/* Beat 5: Staggered Character-by-Character "Lechshop" */}
-                        <h1
-                            aria-label="Lechshop"
-                            className="relative z-10 text-[clamp(4.5rem,10vw,8.5rem)] leading-none font-normal text-center tracking-[-0.03em] select-none pointer-events-none whitespace-nowrap"
-                        >
-                            {"Lechshop".split("").map((ch, idx) => (
-                                <span
-                                    key={idx}
-                                    className="serif-giant-char"
-                                    style={{
-                                        willChange: !detailsRevealed ? "transform, opacity" : "auto",
-                                        transitionDelay: titleRevealed ? `${idx * 85}ms` : "0ms",
-                                        opacity: titleRevealed ? 1 : 0,
-                                        transform: titleRevealed ? "translate3d(0, 0, 0)" : "translate3d(0, 24px, 0)",
-                                    }}
-                                >
-                                    {ch}
-                                </span>
-                            ))}
-                        </h1>
-
-                        {/* Beat 4: Wide Mascot + Orbit Stage */}
-                        <div
-                            className="relative z-20 -mt-8 sm:-mt-12 lg:-mt-16 flex flex-col items-center w-full transition-all duration-[1300ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
-                            style={{
-                                willChange: !detailsRevealed ? "transform, opacity" : "auto",
-                                opacity: waveAndMascot ? 1 : 0,
-                                transform: waveAndMascot ? "translate3d(0, 0, 0) scale(1)" : "translate3d(0, 64px, 0) scale(0.92)",
-                            }}
-                        >
-                            <div className="relative w-full max-w-[740px] h-[230px] sm:h-[260px] lg:h-[275px] flex items-center justify-center">
-                                <div className="absolute w-64 h-64 rounded-full bg-cyan-400/15 blur-3xl pointer-events-none" />
-                                <LechMascot
-                                    theme={mascot.theme}
-                                    expression={mascot.expression}
-                                    showOrbit={mascot.showOrbit ?? true}
-                                    renderOrbitCards={true}
-                                    tiltDeg={-6}
-                                    orbitSpeed={mascot.orbitSpeed ?? 1.0}
-                                    lookUpWoa={true}
-                                    onOrbitProductClick={(orb) => openItem(findProduct(orb.match))}
-                                />
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                        {/* Left Column */}
+                        <div className="lg:col-span-6 space-y-6 text-left z-10">
+                            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-zinc-300">
+                                <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                                <span>Kho tài khoản AI &amp; dịch vụ số chính hãng</span>
                             </div>
 
-                            {/* Beat 6: Floating Product Callout Card right below Mascot */}
-                            {(() => {
-                                const priceLabel = formatPrice(animatedPrice);
-                                const titleLabel = currentCallout
-                                    ? currentCallout.name.replace(/^Tài khoản\s+/i, "")
-                                    : "ChatGPT Plus";
-                                return (
-                                    <div
-                                        onMouseEnter={() => setCalloutPaused(true)}
-                                        onMouseLeave={() => setCalloutPaused(false)}
-                                        className={`relative z-30 -mt-3 sm:-mt-4 transition-all duration-500 ${
-                                            detailsRevealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"
-                                        }`}
-                                    >
-                                        <div
-                                            key={currentCallout?.id || "default"}
-                                            onClick={() => openItem(currentCallout)}
-                                            className="relative rounded-2xl bg-[#09131F]/88 backdrop-blur-xl border border-cyan-300/25 px-4 py-2.5 sm:px-5 sm:py-3 flex items-center gap-3.5 sm:gap-5 cursor-pointer hover:border-cyan-300/55 transition-all duration-300 group shadow-[0_18px_45px_rgba(0,0,0,0.75)]"
-                                        >
-                                            <span className="absolute -top-2.5 right-4 px-2 py-0.5 rounded-full bg-[#0A101B] border border-amber-400/45 font-mono text-[10px] font-bold text-amber-300 shadow">
-                                                4.9 ★
-                                            </span>
-                                            <div className="min-w-0">
-                                                <div className="flex items-baseline gap-1.5 text-sm sm:text-base font-semibold text-white whitespace-nowrap">
-                                                    <span className="truncate max-w-[140px] sm:max-w-[180px]">{titleLabel}</span>
-                                                    <span className="text-slate-500">—</span>
-                                                    <span className="font-mono font-bold text-cyan-300">{priceLabel}</span>
-                                                </div>
-                                                <div className="text-[11px] text-slate-400 mt-0.5 whitespace-nowrap">
-                                                    • 1 Đổi 1 • Kích hoạt tức thì
-                                                </div>
-                                            </div>
-                                            <button
-                                                type="button"
-                                                onClick={(e) => {
-                                                    e.stopPropagation();
-                                                    openItem(currentCallout);
-                                                }}
-                                                className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cyan-300 hover:bg-cyan-200 text-[#05070A] text-xs font-bold transition shadow-[0_0_22px_rgba(103,232,249,0.4)] cursor-pointer"
-                                            >
-                                                <span>Mua ngay</span>
-                                                <span className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition">↗</span>
-                                            </button>
-                                        </div>
-                                    </div>
-                                );
-                            })()}
+                            <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-[56px] leading-[1.08] tracking-[-0.03em] text-white">
+                                Hệ sinh thái tài khoản AI &amp; dịch vụ số tối ưu
+                            </h1>
+
+                            <p className="text-base sm:text-lg text-zinc-400 max-w-xl leading-relaxed font-normal">
+                                Kích hoạt tự động 30 giây. Bảo hành 1 đổi 1 minh bạch, tiết kiệm đến 70% chi phí cho công việc và sáng tạo.
+                            </p>
+
+                            <div className="pt-2 flex flex-wrap items-center gap-3.5">
+                                <a
+                                    href="#san-pham"
+                                    className="px-7 py-3.5 rounded-xl bg-white text-[#070709] hover:bg-zinc-200 active:scale-[0.98] transition-all font-semibold text-sm sm:text-base shadow-[0_10px_30px_-10px_rgba(255,255,255,0.35)]"
+                                >
+                                    Khám phá sản phẩm
+                                </a>
+                                <button
+                                    type="button"
+                                    onClick={openDeposit}
+                                    className="px-7 py-3.5 rounded-xl bg-[#14151A] hover:bg-[#1C1E26] text-white border border-white/12 hover:border-white/25 active:scale-[0.98] transition-all font-semibold text-sm sm:text-base cursor-pointer"
+                                >
+                                    Nạp tiền ngay
+                                </button>
+                            </div>
                         </div>
 
-                        {/* 3-Part Horizontal Row: Left Social Proof + Center CTAs + Right Status Badges */}
+                        {/* Right Column: Interactive 3D Isometric Metallic Cube & Floating Glass Product Tiles */}
                         <div
-                            className={`relative z-30 mt-4 w-full grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] items-center gap-4 transition-all duration-700 ${
-                                detailsRevealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"
-                            }`}
+                            ref={stageRef}
+                            onMouseMove={handleMouseMove}
+                            onMouseLeave={handleMouseLeave}
+                            className="lg:col-span-6 relative h-[390px] sm:h-[460px] flex items-center justify-center select-none"
                         >
-                            {/* Left: Social Proof Pill */}
-                            <div className="order-2 lg:order-1 flex justify-center lg:justify-start">
-                                <div className="rounded-full bg-[#0A111A]/85 backdrop-blur-xl border border-white/12 px-3.5 py-2 flex items-center gap-3 shadow-xl">
-                                    <div className="flex -space-x-2">
-                                        {[
-                                            { label: "HN", cls: "from-cyan-400 to-blue-600", delay: "0ms" },
-                                            { label: "MQ", cls: "from-emerald-400 to-teal-700", delay: "120ms" },
-                                            { label: "TV", cls: "from-amber-400 to-orange-600", delay: "240ms" },
-                                            { label: "KA", cls: "from-fuchsia-400 to-purple-600", delay: "360ms" },
-                                        ].map((av) => (
-                                            <div
-                                                key={av.label}
-                                                style={{ animationDelay: av.delay }}
-                                                className={`${
-                                                    detailsRevealed ? "proof-avatar-pop" : "opacity-0"
-                                                } w-7 h-7 rounded-full border-2 border-[#05070A] bg-gradient-to-br ${av.cls} flex items-center justify-center text-[9px] font-bold text-white`}
+                            <div
+                                ref={rigRef}
+                                className="relative w-full h-full flex items-center justify-center transition-transform duration-200 ease-out"
+                                style={{ transformStyle: "preserve-3d" }}
+                            >
+                                {/* Centerpiece: Hollow Isometric Metallic Cube */}
+                                <div className="relative w-52 h-52 sm:w-64 sm:h-64 flex items-center justify-center animate-float-a">
+                                    <svg
+                                        className="w-full h-full drop-shadow-[0_35px_55px_rgba(0,0,0,0.95)]"
+                                        viewBox="0 0 260 260"
+                                        fill="none"
+                                    >
+                                        <defs>
+                                            <linearGradient
+                                                id="metalTop"
+                                                x1="30"
+                                                y1="20"
+                                                x2="220"
+                                                y2="140"
+                                                gradientUnits="userSpaceOnUse"
                                             >
-                                                {av.label}
-                                            </div>
-                                        ))}
+                                                <stop offset="0%" stopColor="#FFFFFF" />
+                                                <stop offset="45%" stopColor="#B4B8C5" />
+                                                <stop offset="100%" stopColor="#3F424E" />
+                                            </linearGradient>
+                                            <linearGradient
+                                                id="metalLeft"
+                                                x1="35"
+                                                y1="80"
+                                                x2="130"
+                                                y2="235"
+                                                gradientUnits="userSpaceOnUse"
+                                            >
+                                                <stop offset="0%" stopColor="#8E93A2" />
+                                                <stop offset="60%" stopColor="#272932" />
+                                                <stop offset="100%" stopColor="#111216" />
+                                            </linearGradient>
+                                            <linearGradient
+                                                id="metalRight"
+                                                x1="225"
+                                                y1="80"
+                                                x2="130"
+                                                y2="235"
+                                                gradientUnits="userSpaceOnUse"
+                                            >
+                                                <stop offset="0%" stopColor="#D4D7E0" />
+                                                <stop offset="55%" stopColor="#525665" />
+                                                <stop offset="100%" stopColor="#181920" />
+                                            </linearGradient>
+                                            <linearGradient
+                                                id="innerCore"
+                                                x1="80"
+                                                y1="80"
+                                                x2="180"
+                                                y2="180"
+                                                gradientUnits="userSpaceOnUse"
+                                            >
+                                                <stop offset="0%" stopColor="#1F2129" />
+                                                <stop offset="100%" stopColor="#090A0D" />
+                                            </linearGradient>
+                                        </defs>
+                                        <polygon
+                                            points="130,24 224,78 224,184 130,238 36,184 36,78"
+                                            fill="url(#innerCore)"
+                                            stroke="rgba(255,255,255,0.22)"
+                                            strokeWidth="1.5"
+                                        />
+                                        <polygon
+                                            points="130,24 224,78 196,94 130,56 64,94 36,78"
+                                            fill="url(#metalTop)"
+                                        />
+                                        <polygon
+                                            points="36,78 64,94 64,168 130,206 130,238 36,184"
+                                            fill="url(#metalLeft)"
+                                        />
+                                        <polygon
+                                            points="224,78 196,94 196,168 130,206 130,238 224,184"
+                                            fill="url(#metalRight)"
+                                        />
+                                        <line
+                                            x1="130"
+                                            y1="56"
+                                            x2="130"
+                                            y2="132"
+                                            stroke="rgba(255,255,255,0.25)"
+                                            strokeWidth="2"
+                                        />
+                                        <line
+                                            x1="64"
+                                            y1="168"
+                                            x2="130"
+                                            y2="132"
+                                            stroke="rgba(255,255,255,0.16)"
+                                            strokeWidth="2"
+                                        />
+                                        <line
+                                            x1="196"
+                                            y1="168"
+                                            x2="130"
+                                            y2="132"
+                                            stroke="rgba(255,255,255,0.2)"
+                                            strokeWidth="2"
+                                        />
+                                    </svg>
+                                </div>
+
+                                {/* Floating Tile 1: ChatGPT */}
+                                <button
+                                    type="button"
+                                    onClick={() => quickOpenByKeyword("ChatGPT")}
+                                    className="absolute bottom-6 left-4 sm:left-10 w-28 h-28 sm:w-32 sm:h-32 rounded-[26px] glass-tile-3d p-4 flex flex-col justify-between text-left -rotate-12 animate-float-b cursor-pointer hover:border-white/40"
+                                >
+                                    <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white">
+                                        <svg
+                                            className="w-6 h-6"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            strokeWidth="1.8"
+                                        >
+                                            <path d="M12 3a4.5 4.5 0 0 0-4.16 2.8A4.5 4.5 0 0 0 4.5 10.2a4.5 4.5 0 0 0 1.66 6.16A4.5 4.5 0 0 0 10.5 21a4.5 4.5 0 0 0 4.16-2.8 4.5 4.5 0 0 0 3.34-4.4 4.5 4.5 0 0 0-1.66-6.16A4.5 4.5 0 0 0 12 3Z" />
+                                            <circle cx="12" cy="12" r="2.5" />
+                                        </svg>
                                     </div>
                                     <div>
-                                        <div className="text-xs text-white font-semibold flex items-center gap-1.5 whitespace-nowrap">
-                                            <span className="text-amber-400">★</span>
-                                            <span>18.521+ thành viên tin dùng</span>
-                                        </div>
-                                        <div className="text-[10px] text-slate-400">4.9/5 (3.2k đánh giá)</div>
+                                        <div className="text-xs font-bold text-white tracking-tight">ChatGPT</div>
+                                        <div className="text-[11px] text-zinc-400">234.000đ</div>
                                     </div>
-                                </div>
-                            </div>
+                                </button>
 
-                            {/* Center: 2 CTA buttons + guide text */}
-                            <div className="order-1 lg:order-2 flex flex-col items-center gap-2">
-                                <div className="flex flex-wrap items-center justify-center gap-3">
-                                    <a
-                                        href="#cua-hang"
-                                        className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-gradient-to-r from-[#67E8F9] via-[#5EEAD4] to-[#67E8F9] hover:brightness-110 text-[#05070A] text-xs sm:text-sm font-bold transition shadow-[0_0_32px_rgba(103,232,249,0.45)] whitespace-nowrap"
-                                    >
-                                        <span>Khám phá sản phẩm</span>
-                                        <span>↗</span>
-                                    </a>
-                                    <a
-                                        href="#cua-hang"
-                                        className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-[#0C131E]/85 hover:bg-white/[0.12] border border-white/15 backdrop-blur-xl text-white text-xs sm:text-sm font-semibold transition whitespace-nowrap"
-                                    >
-                                        <span>Bảng giá dịch vụ</span>
-                                        <span className="text-slate-400">⌄</span>
-                                    </a>
-                                </div>
-                                <p className="text-[11px] text-slate-400/90 text-center px-2">
-                                    Rê chuột để mắt xoay 3D • Bấm vào{" "}
-                                    <span className="text-cyan-300 font-medium">thẻ sản phẩm</span> hoặc{" "}
-                                    <span className="text-cyan-300 font-medium">Mascot</span> để tương tác
-                                </p>
-                            </div>
-
-                            {/* Right: Status Badges */}
-                            <div className="order-3 flex flex-col items-center lg:items-end gap-2">
-                                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0B121D]/85 border border-white/12 backdrop-blur-xl text-[11px] font-medium text-slate-200 whitespace-nowrap">
-                                    <span className="text-amber-300">⚡</span>
-                                    <span>Kích hoạt tự động 24/7 • Hỗ trợ 1:1</span>
-                                </div>
-                                <div className="flex flex-wrap items-center justify-center lg:justify-end gap-3">
-                                    <button
-                                        onClick={startIntroChoreography}
-                                        className="text-[11px] font-mono text-slate-500 hover:text-cyan-300 transition cursor-pointer"
-                                        title="Xem lại hiệu ứng mở màn"
-                                    >
-                                        ↺ Xem intro
-                                    </button>
-                                    <a href="#cua-hang" className="text-[11px] font-mono uppercase tracking-[0.16em] text-slate-400 hover:text-cyan-300 transition whitespace-nowrap">
-                                        CUỘN ĐỂ KHÁM PHÁ ↓
-                                    </a>
-                                    <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0B121D]/90 border border-white/12 backdrop-blur-xl text-[11px] font-medium text-slate-200 whitespace-nowrap">
-                                        <svg className="w-3.5 h-3.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                                            <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                                {/* Floating Tile 2: Claude AI */}
+                                <button
+                                    type="button"
+                                    onClick={() => quickOpenByKeyword("Claude")}
+                                    className="absolute bottom-8 right-4 sm:right-10 w-24 h-24 sm:w-28 sm:h-28 rounded-[24px] glass-tile-3d p-3.5 flex flex-col justify-between text-left rotate-12 animate-float-c cursor-pointer hover:border-amber-300/50"
+                                    style={{ borderTopColor: "rgba(251, 191, 36, 0.45)" }}
+                                >
+                                    <div className="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-300">
+                                        <svg
+                                            className="w-5 h-5"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            strokeWidth="2"
+                                        >
+                                            <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07" />
                                         </svg>
-                                        <span>Hệ thống bảo mật 256-bit</span>
                                     </div>
-                                </div>
+                                    <div>
+                                        <div className="text-xs font-bold text-white">Claude AI</div>
+                                        <div className="text-[11px] text-amber-300/90">69.600đ</div>
+                                    </div>
+                                </button>
+
+                                {/* Floating Tile 3: Canva Pro */}
+                                <button
+                                    type="button"
+                                    onClick={() => quickOpenByKeyword("Canva")}
+                                    className="absolute top-8 left-10 sm:left-16 w-20 h-20 sm:w-24 sm:h-24 rounded-2xl glass-tile-3d p-3 flex flex-col justify-between text-left -rotate-6 animate-float-c cursor-pointer"
+                                >
+                                    <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center font-display font-extrabold text-sm text-white">
+                                        Ca
+                                    </div>
+                                    <div>
+                                        <div className="text-[11px] font-bold text-white">Canva Pro</div>
+                                        <div className="text-[10px] text-zinc-400">94.800đ</div>
+                                    </div>
+                                </button>
+
+                                {/* Floating Tile 4: CapCut */}
+                                <button
+                                    type="button"
+                                    onClick={() => quickOpenByKeyword("CapCut")}
+                                    className="absolute top-1/2 -translate-y-1/2 right-2 sm:right-4 w-20 h-20 sm:w-24 sm:h-24 rounded-2xl glass-tile-3d p-3 flex flex-col justify-between text-left rotate-6 animate-float-a cursor-pointer"
+                                >
+                                    <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-white">
+                                        <svg
+                                            className="w-4 h-4"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            strokeWidth="2.2"
+                                        >
+                                            <path d="M4 7l16 10M20 7L4 17" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div className="text-[11px] font-bold text-white">CapCut</div>
+                                        <div className="text-[10px] text-zinc-400">103.500đ</div>
+                                    </div>
+                                </button>
+
+                                {/* Floating Tile 5: Netflix 4K */}
+                                <button
+                                    type="button"
+                                    onClick={() => quickOpenByKeyword("Netflix")}
+                                    className="absolute top-6 right-12 sm:right-20 w-16 h-16 sm:w-20 sm:h-20 rounded-2xl glass-tile-3d p-2.5 flex flex-col justify-between text-left rotate-12 animate-float-b opacity-90 cursor-pointer"
+                                >
+                                    <span className="font-display font-extrabold text-sm text-red-500">N</span>
+                                    <span className="text-[10px] font-semibold text-zinc-300">Netflix 4K</span>
+                                </button>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                {/* Beat 4: 3D Silk Wave Video Background */}
-                <div
-                    className="absolute inset-x-0 bottom-0 h-[52%] z-0 pointer-events-none overflow-hidden [mask-image:linear-gradient(to_bottom,transparent_0%,black_30%,black_100%)] transition-all duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
-                    style={{
-                        willChange: !detailsRevealed ? "transform, opacity" : "auto",
-                        opacity: waveAndMascot ? 1 : 0,
-                        transform: waveAndMascot ? "translate3d(0, 0, 0)" : "translate3d(0, 56px, 0)",
-                    }}
-                >
-                    <video
-                        ref={silkVideoRef}
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        preload="auto"
-                        src="/silk-wave.mp4"
-                        onLoadedMetadata={(e) => {
-                            e.currentTarget.playbackRate = 0.75;
-                        }}
-                        className="h-full w-full object-cover object-bottom opacity-95 scale-[1.2] origin-top-left"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-b from-[#05070A] via-transparent to-[#05070A]/80 pointer-events-none" />
-                </div>
-            </section>
-
-            {/* ==================== 2. ĐẶC QUYỀN ==================== */}
-            <section id="dac-quyen" className="py-24 sm:py-32 relative">
-                <div className="max-w-7xl mx-auto px-5 sm:px-8">
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-12 reveal">
-                        <div className="lg:col-span-7">
-                            <h2 className="font-serif text-4xl sm:text-5xl lg:text-[54px] font-normal leading-[1.08] tracking-tight text-white">
-                                Đặc Quyền Khác Biệt<br />Chỉ Có Tại LECHSHOP.
-                            </h2>
-                        </div>
-                        <div className="lg:col-span-5 lg:pt-2">
-                            <p className="text-sm sm:text-base text-slate-400 leading-relaxed">
-                                Chúng tôi tuyển chọn và cung cấp tài khoản AI, thiết kế và giải trí bản quyền với quy trình kích hoạt tự động siêu tốc, bảo hành 1 đổi 1 minh bạch và chi phí tiết kiệm.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 reveal">
-                        {/* Emerald card */}
-                        <div className="lg:col-span-7 adv-card-emerald rounded-[28px] p-7 sm:p-9 relative overflow-hidden min-h-[380px] flex flex-col justify-between">
-                            <div className="flex items-start justify-between gap-4 relative z-10">
-                                <div>
-                                    <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-emerald-300">{adv.left.tag}</span>
-                                    <h3 className="text-xl sm:text-2xl font-bold text-white mt-1.5">{adv.left.title}</h3>
+                {/* 2. INFINITE SMOOTH MARQUEE BAR */}
+                <div className="w-full border-t border-white/[0.06] bg-white/[0.015] py-4 mt-8 overflow-hidden">
+                    <div className="marquee-track flex items-center gap-12 sm:gap-16 text-zinc-400 text-sm font-medium">
+                        {[0, 1].map((dup) => (
+                            <div key={dup} className="flex items-center gap-12 sm:gap-16">
+                                <div className="flex items-center gap-2.5">
+                                    <span className="text-white font-display font-bold">18.521+</span>
+                                    <span>Thành viên tin dùng</span>
                                 </div>
-                                <button onClick={() => openItem(findProduct(adv.left.match))} aria-label="Xem chi tiết" className="w-11 h-11 rounded-full bg-white text-void-950 flex items-center justify-center text-base font-bold hover:scale-105 transition shrink-0">↗</button>
-                            </div>
-                            <div className="relative z-10 my-auto pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-                                <div className="flex items-center gap-3">
-                                    <div className="w-24 h-28 rounded-2xl bg-void-950/90 border border-emerald-400/40 shadow-[0_0_30px_rgba(52,211,153,0.28)] flex flex-col items-center justify-center p-3">
-                                        <div className="w-12 h-2 rounded-full bg-emerald-300 shadow-[0_0_12px_#6EE7B7] mb-3" />
-                                        <span className="font-mono text-xs font-bold text-white">{adv.left.badge}</span>
-                                        <span className="text-[10px] text-emerald-300 mt-1">Chính chủ</span>
-                                    </div>
-                                    <div className="hidden sm:flex items-center">
-                                        <span className="w-4 h-4 rounded-full bg-white/25 border border-white flex items-center justify-center"><span className="w-1.5 h-1.5 rounded-full bg-white" /></span>
-                                        <div className="w-12 border-t border-dashed border-white/60" />
-                                    </div>
+                                <span className="text-zinc-700">•</span>
+                                <div className="flex items-center gap-2">
+                                    <span className="text-amber-400">★ 4.9/5</span>
+                                    <span>Đánh giá thực tế (3.2k+)</span>
                                 </div>
-                                <div className="zenin-glass rounded-2xl p-5 flex-1 max-w-sm">
-                                    <p className="text-xs text-slate-300 leading-relaxed mb-3">{adv.left.desc}</p>
-                                    <div className="font-sans text-3xl sm:text-4xl font-semibold text-white tracking-tight">{adv.left.stat}</div>
+                                <span className="text-zinc-700">•</span>
+                                <div className="flex items-center gap-2">
+                                    <svg
+                                        className="w-4 h-4 text-white"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="2"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                                    </svg>
+                                    <span>Kích hoạt tự động 30 giây</span>
                                 </div>
-                            </div>
-                        </div>
-
-                        {/* Violet card */}
-                        <div className="lg:col-span-5 adv-card-violet rounded-[28px] p-7 sm:p-9 relative overflow-hidden min-h-[380px] flex flex-col justify-between">
-                            <div className="flex items-start justify-between gap-4 relative z-10">
-                                <div>
-                                    <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-indigo-300">{adv.right.tag}</span>
-                                    <h3 className="text-xl sm:text-2xl font-bold text-white mt-1.5">{adv.right.title}</h3>
+                                <span className="text-zinc-700">•</span>
+                                <div className="flex items-center gap-2">
+                                    <svg
+                                        className="w-4 h-4 text-white"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="2"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                    </svg>
+                                    <span>Bảo hành 1 đổi 1 trọn gói</span>
                                 </div>
-                                <button onClick={() => openItem(findProduct(adv.right.match))} aria-label="Xem chi tiết" className="w-11 h-11 rounded-full bg-white text-void-950 flex items-center justify-center text-base font-bold hover:scale-105 transition shrink-0">↗</button>
-                            </div>
-                            <div className="relative z-10 my-auto pt-8">
-                                <div className="zenin-glass rounded-2xl p-5">
-                                    <div className="flex items-center justify-between gap-3 mb-2">
-                                        <span className="font-sans text-3xl sm:text-4xl font-semibold text-white tracking-tight">{adv.right.stat}</span>
-                                        <span className="px-2.5 py-1 rounded-full text-[11px] font-mono bg-indigo-400/20 text-indigo-200 border border-indigo-400/30">Auto 24/7</span>
-                                    </div>
-                                    <p className="text-xs text-slate-300 leading-relaxed">{adv.right.desc}</p>
+                                <span className="text-zinc-700">•</span>
+                                <div className="flex items-center gap-2">
+                                    <span className="text-white font-semibold">VietQR • PayPal • USDT</span>
+                                    <span>Nạp tự động 24/7</span>
                                 </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center mt-7 reveal">
-                        <div className="lg:col-span-7 flex items-center gap-3">
-                            <button onClick={() => setAdvIdx((advIdx - 1 + advantageSlides.length) % advantageSlides.length)} aria-label="Slide trước" className="w-12 h-12 rounded-full bg-white text-void-950 flex items-center justify-center hover:bg-cyan-200 transition shadow-lg">←</button>
-                            <button onClick={() => setAdvIdx((advIdx + 1) % advantageSlides.length)} aria-label="Slide tiếp theo" className="w-12 h-12 rounded-full bg-void-800 border border-white/15 text-white flex items-center justify-center hover:border-cyan-300 transition">→</button>
-                            <span className="ml-3 font-mono text-xs text-slate-400">{adv.indicator}</span>
-                        </div>
-                        <div className="lg:col-span-5">
-                            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">Bấm mũi tên để xem nhanh các nhóm sản phẩm chủ lực, hoặc cuộn xuống để xem toàn bộ danh mục.</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* ==================== 3. ĐÁNH GIÁ ==================== */}
-            <section className="py-24 sm:py-32 relative depth-grid-bg border-y border-white/[0.06]">
-                <div className="max-w-7xl mx-auto px-5 sm:px-8">
-                    <div className="text-center max-w-2xl mx-auto mb-14 reveal">
-                        <h2 className="font-serif text-4xl sm:text-5xl lg:text-[54px] font-normal tracking-tight text-white">Đánh Giá Từ Khách Hàng</h2>
-                    </div>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
-                        {reviewPages[reviewIdx].map((r, idx) => (
-                            <div
-                                key={`${reviewIdx}-${idx}`}
-                                style={{ transitionDelay: `${idx * 60}ms` }}
-                                className={`review-card stagger-card ${idx === 1 ? "active-glow" : ""} rounded-2xl p-7 flex flex-col justify-between min-h-[260px]`}
-                            >
-                                <div>
-                                    <div className="flex items-center gap-2.5 text-white font-semibold text-sm mb-5">
-                                        <span className="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center text-xs">{r.icon}</span>
-                                        <span>{r.brand}</span>
-                                    </div>
-                                    <p className="text-sm text-slate-300 leading-relaxed mb-6">{r.quote}</p>
-                                </div>
-                                <div className="pt-4 border-t border-white/[0.08]">
-                                    <div className="text-sm font-semibold text-white">{r.name}</div>
-                                    <div className="text-xs text-slate-500 mt-0.5">{r.role}</div>
-                                </div>
+                                <span className="text-zinc-700">•</span>
+                                <div>Bảo mật SSL 256-bit</div>
                             </div>
                         ))}
                     </div>
-                    <div className="flex items-center justify-center gap-3 mt-10 reveal">
-                        <button onClick={() => setReviewIdx((reviewIdx - 1 + reviewPages.length) % reviewPages.length)} aria-label="Đánh giá trước" className="w-10 h-10 rounded-xl bg-void-800 border border-white/15 text-slate-300 hover:text-white hover:border-emerald-400 transition flex items-center justify-center">‹</button>
-                        <button onClick={() => setReviewIdx((reviewIdx + 1) % reviewPages.length)} aria-label="Đánh giá tiếp" className="w-10 h-10 rounded-xl bg-void-800 border border-white/15 text-slate-300 hover:text-white hover:border-emerald-400 transition flex items-center justify-center">›</button>
+                </div>
+            </section>
+
+            {/* 3. FEATURE SPLIT SHOWCASE */}
+            <section className="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24 sm:space-y-32">
+                {/* Split 1: Live Auto-Delivery Dashboard Simulation */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                    <div className="lg:col-span-6 order-2 lg:order-1">
+                        <div className="relative rounded-3xl crypto-card p-6 sm:p-8 overflow-hidden">
+                            <div className="flex items-center justify-between pb-5 border-b border-white/[0.07]">
+                                <div className="flex items-center gap-3">
+                                    <div className="w-9 h-9 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center">
+                                        <svg
+                                            className="w-4 h-4 text-white"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            strokeWidth="2"
+                                        >
+                                            <path d="M12 2L20.5 7V17L12 22L3.5 17V7L12 2Z" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div className="text-sm font-display font-bold text-white">
+                                            Lechshop Auto-Delivery
+                                        </div>
+                                        <div className="text-xs text-zinc-500">Hệ thống cấp phát tài khoản tức thì</div>
+                                    </div>
+                                </div>
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
+                                    <span>Đã giao tài khoản</span>
+                                </span>
+                            </div>
+
+                            <div className="py-6 grid grid-cols-2 gap-4">
+                                <div className="p-4 rounded-2xl bg-white/[0.025] border border-white/[0.06]">
+                                    <div className="text-xs text-zinc-500 mb-1">Tốc độ xử lý trung bình</div>
+                                    <div className="font-display font-bold text-2xl text-white">12.4 giây</div>
+                                    <div className="text-[11px] text-emerald-400 mt-1">↑ Nhanh hơn 98% thị trường</div>
+                                </div>
+                                <div className="p-4 rounded-2xl bg-white/[0.025] border border-white/[0.06]">
+                                    <div className="text-xs text-zinc-500 mb-1">Tỷ lệ tự động thành công</div>
+                                    <div className="font-display font-bold text-2xl text-white">99.94%</div>
+                                    <div className="text-[11px] text-zinc-400 mt-1">Hoạt động 24/7 kể cả lễ Tết</div>
+                                </div>
+                            </div>
+
+                            <div className="p-4 rounded-2xl bg-[#0A0B0E] border border-white/10 flex items-center justify-between gap-3">
+                                <div className="flex items-center gap-3 min-w-0">
+                                    <div className="w-10 h-10 rounded-xl bg-white text-[#070709] font-display font-bold text-xs flex items-center justify-center shrink-0">
+                                        AI
+                                    </div>
+                                    <div className="min-w-0">
+                                        <div className="text-sm font-semibold text-white truncate">
+                                            {currentSim.title}
+                                        </div>
+                                        <div className="text-xs text-zinc-500 font-mono truncate">
+                                            {currentSim.code}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="text-right shrink-0">
+                                    <div className="text-sm font-bold text-white">{currentSim.price}</div>
+                                    <div className="text-[11px] text-emerald-400">Hoàn tất</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="lg:col-span-6 order-1 lg:order-2 space-y-5">
+                        <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[42px] leading-[1.12] tracking-tight text-white">
+                            Kích hoạt tài khoản tự động 24/7
+                        </h2>
+                        <p className="text-base sm:text-lg text-zinc-400 leading-relaxed">
+                            Không cần nhắn tin chờ Admin duyệt tay. Ngay khi thanh toán hoàn tất, hệ thống tự động xuất thông tin tài khoản và kích hoạt gói chính chủ trong chưa đầy 30 giây.
+                        </p>
+                        <div className="pt-2 flex flex-wrap items-center gap-3">
+                            <a
+                                href="#san-pham"
+                                className="px-6 py-3 rounded-xl bg-white text-[#070709] hover:bg-zinc-200 font-semibold text-sm transition-all"
+                            >
+                                Thử ngay
+                            </a>
+                            <a
+                                href="#dac-quyen"
+                                className="px-6 py-3 rounded-xl bg-[#14151A] hover:bg-[#1C1E26] text-white border border-white/12 font-semibold text-sm transition-all"
+                            >
+                                Tìm hiểu thêm
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Split 2: Multi-Gateway Touchless Payments */}
+                <div id="thanh-toan" className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                    <div className="lg:col-span-6 space-y-5">
+                        <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[42px] leading-[1.12] tracking-tight text-white">
+                            Thanh toán đa cổng không chạm
+                        </h2>
+                        <p className="text-base sm:text-lg text-zinc-400 leading-relaxed">
+                            Hỗ trợ nạp tự động qua chuyển khoản ngân hàng{" "}
+                            <span className="text-white font-medium">BIDV VietQR</span>, cổng quốc tế{" "}
+                            <span className="text-white font-medium">PayPal</span> và tiền mã hóa{" "}
+                            <span className="text-white font-medium">USDT (TRC20 / BEP20)</span>. Tự động cộng số dư và thưởng thêm lên đến 4%.
+                        </p>
+                        <div className="pt-2 flex flex-wrap items-center gap-3">
+                            <button
+                                type="button"
+                                onClick={openDeposit}
+                                className="px-6 py-3 rounded-xl bg-white text-[#070709] hover:bg-zinc-200 font-semibold text-sm transition-all cursor-pointer"
+                            >
+                                Nạp tiền ngay
+                            </button>
+                            <button
+                                type="button"
+                                onClick={openDeposit}
+                                className="px-6 py-3 rounded-xl bg-[#14151A] hover:bg-[#1C1E26] text-white border border-white/12 font-semibold text-sm transition-all cursor-pointer"
+                            >
+                                Xem tỷ giá USDT
+                            </button>
+                        </div>
+                    </div>
+
+                    <div className="lg:col-span-6">
+                        <div className="relative h-[320px] sm:h-[360px] flex items-center justify-center">
+                            <div
+                                onClick={openDeposit}
+                                className="absolute left-2 sm:left-6 top-6 w-64 sm:w-72 rounded-2xl glass-tile-3d p-5 -rotate-3 hover:rotate-0 hover:scale-[1.03] transition-all duration-300 cursor-pointer z-10"
+                            >
+                                <div className="flex items-center justify-between mb-4">
+                                    <span className="px-2.5 py-1 rounded-lg bg-white/10 text-xs font-bold text-white">
+                                        BIDV VietQR
+                                    </span>
+                                    <span className="text-xs text-emerald-400 font-medium">● Tự động 5s</span>
+                                </div>
+                                <div className="text-xs text-zinc-400">Ngân hàng nội địa</div>
+                                <div className="font-display font-bold text-lg text-white mt-0.5">
+                                    Miễn phí giao dịch 0%
+                                </div>
+                                <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-zinc-400">
+                                    <span>Thưởng mốc nạp</span>
+                                    <span className="text-white font-semibold">+1% đến +4%</span>
+                                </div>
+                            </div>
+
+                            <div
+                                onClick={openDeposit}
+                                className="absolute right-2 sm:right-6 bottom-6 w-64 sm:w-72 rounded-2xl glass-tile-3d p-5 rotate-3 hover:rotate-0 hover:scale-[1.03] transition-all duration-300 cursor-pointer z-20"
+                            >
+                                <div className="flex items-center justify-between mb-4">
+                                    <span className="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-xs font-bold text-emerald-300">
+                                        USDT TRC20 / BEP20
+                                    </span>
+                                    <span className="text-xs text-zinc-400">1$ ≈ 26.000đ</span>
+                                </div>
+                                <div className="text-xs text-zinc-400">Cổng thanh toán Crypto</div>
+                                <div className="font-display font-bold text-lg text-white mt-0.5">
+                                    Xác nhận Blockchain
+                                </div>
+                                <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-zinc-400">
+                                    <span>Hỗ trợ PayPal USD</span>
+                                    <span className="text-white font-semibold">1$ ≈ 26.075đ</span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
 
-            {/* ==================== 4. SHOWCASE + DANH MỤC ==================== */}
-            <section id="cua-hang" className="py-24 sm:py-32">
-                <div className="max-w-7xl mx-auto px-5 sm:px-8">
-                    <div className="neon-duo-stage rounded-[32px] p-7 sm:p-12 relative overflow-hidden mb-20 reveal">
-                        <div className="relative z-10 text-center">
-                            <div className="serif-giant-title text-[16vw] sm:text-[120px] lg:text-[168px] leading-[0.88] select-none pointer-events-none">Amplified</div>
-                        </div>
-                        <div className="relative z-20 -mt-8 sm:-mt-16 flex justify-center">
-                            <svg className="w-72 sm:w-96 h-52 sm:h-64 drop-shadow-[0_28px_40px_rgba(0,0,0,0.85)]" viewBox="0 0 420 260" fill="none">
-                                <defs>
-                                    <linearGradient id="vCyl" x1="0" y1="0" x2="120" y2="200" gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%" stopColor="#1E293B" />
-                                        <stop offset="45%" stopColor="#070A0F" />
-                                        <stop offset="100%" stopColor="#111827" />
-                                    </linearGradient>
-                                    <filter id="limeBloom" x="-20%" y="-20%" width="140%" height="140%">
-                                        <feGaussianBlur stdDeviation="4.5" result="blur" />
-                                        <feMerge>
-                                            <feMergeNode in="blur" />
-                                            <feMergeNode in="SourceGraphic" />
-                                        </feMerge>
-                                    </filter>
-                                </defs>
-                                <g transform="translate(132, 130) rotate(-24)">
-                                    <rect x="-52" y="-85" width="104" height="175" rx="18" fill="url(#vCyl)" />
-                                    <ellipse cx="0" cy="-82" rx="52" ry="18" fill="#05070A" stroke="#A3E635" strokeWidth="4.5" filter="url(#limeBloom)" />
-                                    <text x="0" y="-78" textAnchor="middle" fill="#BEF264" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="700">AI PRO</text>
-                                </g>
-                                <g transform="translate(288, 130) rotate(24)">
-                                    <rect x="-52" y="-85" width="104" height="175" rx="18" fill="url(#vCyl)" />
-                                    <ellipse cx="0" cy="-82" rx="52" ry="18" fill="#05070A" stroke="#A3E635" strokeWidth="4.5" filter="url(#limeBloom)" />
-                                    <text x="0" y="-78" textAnchor="middle" fill="#BEF264" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="700">SOCIAL</text>
-                                </g>
-                            </svg>
-                        </div>
-                        <div className="relative z-30 grid grid-cols-1 lg:grid-cols-12 gap-5 items-end mt-2">
-                            <div className="lg:col-span-5 zenin-glass rounded-2xl p-4 flex items-center gap-4">
-                                <div className="w-16 h-16 rounded-xl bg-void-950/90 border border-lime-400/35 flex flex-col items-center justify-center shrink-0">
-                                    <span className="font-mono text-xs font-bold text-lime-300">AUTO</span>
-                                    <span className="text-[9px] text-slate-400">VIETQR</span>
-                                </div>
-                                <div>
-                                    <div className="text-2xl sm:text-3xl font-bold text-white">24/7</div>
-                                    <div className="text-xs text-slate-300 mt-0.5">Hỗ trợ kỹ thuật &amp; cấp tài khoản tự động suốt ngày đêm.</div>
-                                </div>
-                            </div>
-                            <div className="lg:col-span-5 lg:col-start-8 zenin-glass rounded-2xl p-5 sm:p-6 border-lime-300/40">
-                                <div className="text-xs font-mono uppercase tracking-wider text-lime-300 mb-1">Hệ sinh thái toàn diện</div>
-                                <div className="text-2xl sm:text-3xl font-bold text-white mb-2">{premiumTotal > 0 ? `${premiumTotal}+` : "20+"} Dịch Vụ</div>
-                                <p className="text-xs text-slate-300 leading-relaxed">Tài khoản AI, thiết kế, giải trí cùng các dịch vụ tăng trưởng mạng xã hội TikTok, Facebook, Instagram, Twitter (X)...</p>
-                            </div>
-                        </div>
-                    </div>
+            {/* 4. PRODUCT CATALOG */}
+            <section
+                id="san-pham"
+                className="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-white/[0.06]"
+            >
+                <div className="text-center max-w-2xl mx-auto mb-10 space-y-3">
+                    <h2 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-white">
+                        Danh mục sản phẩm chính hãng
+                    </h2>
+                    <p className="text-sm sm:text-base text-zinc-400">
+                        Tài khoản nâng cấp trực tiếp, bảo hành 1 đổi 1 suốt thời gian sử dụng
+                    </p>
+                </div>
 
-                    {/* Catalog */}
-                    <div className="reveal">
-                        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
-                            <div>
-                                <span className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-300">Bảng giá chính thức</span>
-                                <h2 className="font-serif text-3xl sm:text-5xl font-normal text-white mt-2">Danh Mục Sản Phẩm LECHSHOP</h2>
-                            </div>
-                            <div className="relative">
-                                <input
-                                    value={query}
-                                    onChange={(e) => setQuery(e.target.value)}
-                                    type="text"
-                                    placeholder="Tìm ChatGPT, Canva, Netflix..."
-                                    className="w-full sm:w-64 px-4 py-2.5 pl-9 rounded-full bg-void-800 border border-white/15 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-300"
-                                />
-                                <svg className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
-                                </svg>
-                            </div>
-                        </div>
-
-                        <div className="flex flex-wrap items-center gap-2.5 mb-8">
-                            {categories.map((cat) => (
+                {/* Filter Tabs & Live Search */}
+                <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-8">
+                    <div className="flex flex-wrap items-center gap-2">
+                        {[ALL_CATEGORY, ...categories].map((cat) => {
+                            const active = activeCat === cat;
+                            return (
                                 <button
                                     key={cat}
-                                    onClick={() => setActiveCategory(cat)}
-                                    className={`px-4 py-2 rounded-full text-xs font-semibold transition ${
-                                        cat === activeCategory
-                                            ? "bg-white text-void-950 shadow-[0_0_20px_rgba(255,255,255,0.25)]"
-                                            : "bg-white/[0.04] text-slate-300 border border-white/10 hover:border-cyan-300/40 hover:text-white"
+                                    type="button"
+                                    onClick={() => setActiveCat(cat)}
+                                    className={`px-4 py-2 rounded-xl text-xs sm:text-sm transition-all cursor-pointer ${
+                                        active
+                                            ? "font-semibold bg-white text-[#070709]"
+                                            : "font-medium bg-[#111216] text-zinc-400 hover:text-white border border-white/[0.08]"
                                     }`}
                                 >
-                                    {cat}
+                                    {cat === ALL_CATEGORY ? `Tất cả (${products.length})` : cat}
                                 </button>
-                            ))}
-                        </div>
+                            );
+                        })}
+                    </div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                            {loading && products.filter((p) => p.kind === "premium").length === 0
-                                ? Array.from({ length: 8 }).map((_, i) => (
-                                      <div key={i} className="product-card rounded-2xl p-5 h-[250px] animate-pulse">
-                                          <div className="w-11 h-11 rounded-xl bg-white/10 mb-4" />
-                                          <div className="h-3 w-1/3 bg-white/10 rounded mb-2" />
-                                          <div className="h-4 w-3/4 bg-white/10 rounded mb-6" />
-                                          <div className="h-5 w-1/2 bg-white/10 rounded" />
-                                      </div>
-                                  ))
-                                : filtered.length === 0
-                                  ? <div className="col-span-full text-center py-14 text-slate-400 text-sm">Không tìm thấy sản phẩm phù hợp{query ? ` với "${query}"` : ""}.</div>
-                                  : filtered.map((p, idx) => (
-                                        <div
-                                            key={p.id}
-                                            onClick={() => openItem(p)}
-                                            style={{ transitionDelay: `${(idx % 8) * 60}ms` }}
-                                            className="product-card stagger-card rounded-2xl p-5 flex flex-col justify-between cursor-pointer"
-                                        >
-                                            <div>
-                                                <div className="flex items-start justify-between gap-2 mb-4">
-                                                    <div className="w-11 h-11 rounded-xl overflow-hidden border border-white/15 bg-void-950">
-                                                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                                                        <img src={p.image} alt={p.name} loading="lazy" className="w-full h-full object-cover" />
-                                                    </div>
-                                                    {p.discountPercent ? (
-                                                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider bg-cyan-300/20 text-cyan-200 border border-cyan-300/40">-{p.discountPercent}%</span>
-                                                    ) : null}
-                                                </div>
-                                                <div className="text-[11px] text-slate-400 mb-1 truncate">{p.category}</div>
-                                                <h3 className="text-base font-bold text-white mb-2 line-clamp-2">{p.name}</h3>
-                                                <div className="flex items-center justify-between text-[11px] text-slate-400 mb-4">
-                                                    <span className="text-emerald-300">✓ Bảo hành 1 đổi 1</span>
-                                                    <span className="font-mono">{p.soldCount.toLocaleString("vi-VN")} đã bán</span>
-                                                </div>
+                    <div className="relative w-full md:w-72">
+                        <svg
+                            className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            viewBox="0 0 24 24"
+                        >
+                            <circle cx="11" cy="11" r="8" />
+                            <path d="M21 21l-4.35-4.35" />
+                        </svg>
+                        <input
+                            type="text"
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                            placeholder="Tìm ChatGPT, Claude, Canva..."
+                            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#111216] border border-white/[0.08] focus:border-white/30 focus:outline-none text-sm text-white placeholder-zinc-500 transition-colors"
+                        />
+                    </div>
+                </div>
+
+                {/* 5-Column Responsive Grid */}
+                {loading ? (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+                        {Array.from({ length: 5 }).map((_, i) => (
+                            <div
+                                key={i}
+                                className="h-64 rounded-2xl bg-[#111216] border border-white/[0.06] animate-pulse"
+                            />
+                        ))}
+                    </div>
+                ) : (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+                        {filteredProducts.map((p: ZProduct, idx: number) => {
+                            const isHot = idx === 0;
+                            const shortCode = p.name
+                                .split(/\s+/)
+                                .slice(0, 2)
+                                .map((w) => w[0]?.toUpperCase() || "")
+                                .join("");
+                            return (
+                                <div
+                                    key={p.id}
+                                    className={`${
+                                        isHot ? "crypto-card-hot" : "crypto-card"
+                                    } relative rounded-2xl p-5 flex flex-col justify-between`}
+                                >
+                                    {isHot && (
+                                        <span className="absolute -top-2.5 right-4 px-2.5 py-0.5 rounded-full bg-amber-500 text-[#070709] font-display font-extrabold text-[10px] tracking-wider uppercase shadow">
+                                            🔥 HOT
+                                        </span>
+                                    )}
+                                    <div>
+                                        <div className="flex items-center justify-between mb-4">
+                                            <div className="w-11 h-11 rounded-xl bg-white/[0.06] border border-white/12 flex items-center justify-center font-display font-bold text-sm text-white overflow-hidden">
+                                                {shortCode || "AI"}
                                             </div>
-                                            <div className="pt-3.5 border-t border-white/[0.08]">
-                                                <div className="flex items-baseline gap-2 mb-3.5">
-                                                    <span className="font-mono text-lg font-bold text-white">
-                                                        {p.price > 0
-                                                            ? `${p.kind === "premium" ? "Từ " : ""}${formatPrice(p.price)}`
-                                                            : p.priceText}
-                                                    </span>
-                                                    {p.originalPriceText && <span className="font-mono text-xs text-slate-500 line-through">{p.originalPriceText}</span>}
-                                                </div>
-                                                <button
-                                                    onClick={(e) => {
-                                                        e.stopPropagation();
-                                                        openItem(p);
-                                                    }}
-                                                    className="w-full py-2 rounded-full text-[11px] font-bold bg-white hover:bg-cyan-200 text-void-950 transition"
-                                                >
-                                                    {p.kind === "social" ? "Xem dịch vụ" : "Chọn gói & Mua ngay"}
-                                                </button>
-                                            </div>
+                                            <span className="text-[11px] text-zinc-500">
+                                                {p.soldCount || 120} đã bán
+                                            </span>
                                         </div>
-                                    ))}
-                        </div>
+                                        <h3 className="font-display font-bold text-base text-white leading-snug line-clamp-2 min-h-[44px]">
+                                            {p.name}
+                                        </h3>
+                                        <div className="mt-2 inline-flex items-center gap-1.5 text-[11px] text-emerald-400">
+                                            <span>✓</span>
+                                            <span>Bảo hành 1 đổi 1</span>
+                                        </div>
+                                    </div>
+
+                                    <div className="pt-5 mt-4 border-t border-white/[0.06]">
+                                        <div className="text-[11px] text-zinc-500">Giá ưu đãi</div>
+                                        <div className="font-display font-extrabold text-xl text-white mt-0.5 mb-3.5">
+                                            {formatPrice(p.price)}
+                                        </div>
+                                        <button
+                                            type="button"
+                                            onClick={() => openProduct(p.slug, { name: p.name, image: p.image })}
+                                            className={`w-full py-2.5 rounded-xl text-xs transition-all cursor-pointer ${
+                                                isHot
+                                                    ? "bg-white text-[#070709] hover:bg-zinc-200 font-bold"
+                                                    : "bg-white/[0.07] hover:bg-white text-white hover:text-[#070709] font-semibold"
+                                            }`}
+                                        >
+                                            Chọn gói &amp; Mua ngay
+                                        </button>
+                                    </div>
+                                </div>
+                            );
+                        })}
                     </div>
-                </div>
+                )}
             </section>
 
-            {/* ==================== 5. CAM KẾT VÀNG ==================== */}
-            <section id="cam-ket" className="py-24 sm:py-32 border-t border-white/[0.06] relative overflow-hidden">
-                <div className="max-w-7xl mx-auto px-5 sm:px-8">
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center reveal">
-                        <div className="lg:col-span-4">
-                            <h2 className="font-serif text-4xl sm:text-5xl font-normal leading-[1.08] text-white mb-10">Cam Kết Vàng<br />Từ LECHSHOP</h2>
-                            <div className="text-[11px] font-mono uppercase tracking-[0.18em] text-slate-500 mb-4">quyền lợi cốt lõi</div>
-                            <div className="space-y-4">
-                                {pillarFeatures.map((f, i) => (
-                                    <button
-                                        key={f.label}
-                                        onClick={() => setPillarIdx(i)}
-                                        className={`block text-left text-xl sm:text-2xl font-semibold transition ${i === pillarIdx ? "text-white" : "text-slate-600 hover:text-slate-300"}`}
+            {/* 5. 4-COLUMN BENTO FEATURE GRID */}
+            <section id="dac-quyen" className="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="text-center max-w-2xl mx-auto mb-12">
+                    <h2 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-white">
+                        Đặc quyền &amp; Công cụ Lechshop
+                    </h2>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    {[
+                        {
+                            title: "Bảo hành 1 đổi 1",
+                            desc: "Cam kết ổn định xuyên suốt thời hạn đăng ký. Lỗi phát sinh được cấp mới ngay lập tức.",
+                            action: () => document.getElementById("san-pham")?.scrollIntoView({ behavior: "smooth" }),
+                            icon: (
+                                <svg
+                                    className="w-7 h-7"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="1.8"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                    <path d="M9 12l2 2 4-4" />
+                                </svg>
+                            ),
+                        },
+                        {
+                            title: "Giao hàng 30 giây",
+                            desc: "Hệ thống đối soát tự động xuất tài khoản trong vòng 30 giây bất kể ban đêm hay cuối tuần.",
+                            action: () => document.getElementById("san-pham")?.scrollIntoView({ behavior: "smooth" }),
+                            icon: (
+                                <svg
+                                    className="w-7 h-7"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="1.8"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                                </svg>
+                            ),
+                        },
+                        {
+                            title: "Nạp đa cổng 24/7",
+                            desc: "Hỗ trợ BIDV VietQR, PayPal quốc tế và Crypto USDT tự động cộng số dư kèm thưởng mốc nạp.",
+                            action: openDeposit,
+                            icon: (
+                                <svg
+                                    className="w-7 h-7"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="1.8"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <rect x="2" y="5" width="20" height="14" rx="3" />
+                                    <path d="M2 10h20" />
+                                </svg>
+                            ),
+                        },
+                        {
+                            title: "Ưu đãi sinh viên",
+                            desc: "Đăng ký bằng email sinh viên (.edu.vn) để nhận ngay mã giảm giá đặc quyền cho đơn đầu tiên.",
+                            action: () => showToast("Nhập mã LECHEDU khi thanh toán để giảm thêm 10%!"),
+                            icon: (
+                                <svg
+                                    className="w-7 h-7"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="1.8"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                                    <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                                </svg>
+                            ),
+                        },
+                    ].map((card) => (
+                        <div
+                            key={card.title}
+                            className="crypto-card rounded-3xl p-6 flex flex-col justify-between min-h-[290px] group"
+                        >
+                            <div>
+                                <div className="w-14 h-14 rounded-2xl glass-tile-3d flex items-center justify-center mb-6 text-white">
+                                    {card.icon}
+                                </div>
+                                <h3 className="font-display font-bold text-xl text-white mb-2.5">{card.title}</h3>
+                                <p className="text-sm text-zinc-400 leading-relaxed">{card.desc}</p>
+                            </div>
+                            <div className="pt-6 flex justify-end">
+                                <button
+                                    type="button"
+                                    onClick={card.action}
+                                    className="w-10 h-10 rounded-full bg-white text-[#070709] flex items-center justify-center group-hover:scale-110 transition-transform cursor-pointer"
+                                >
+                                    <svg
+                                        className="w-4 h-4"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="2.4"
+                                        viewBox="0 0 24 24"
                                     >
-                                        {f.label}
-                                    </button>
-                                ))}
+                                        <path d="M7 17L17 7M7 7h10v10" />
+                                    </svg>
+                                </button>
                             </div>
                         </div>
+                    ))}
+                </div>
+            </section>
 
-                        <div className="lg:col-span-4 flex justify-center">
-                            <div className="monolith-tower w-64 sm:w-72 h-[400px] sm:h-[440px] rounded-[28px] relative flex flex-col items-center justify-between py-6 overflow-hidden">
-                                <div className="w-24 h-6 rounded-full border border-white/10" />
-                                <div className={`monolith-led-strip w-1.5 h-64 rounded-full ${pillar.led}`} />
-                                <div className="text-[10px] font-mono tracking-[0.25em] text-slate-500 uppercase">LECHSHOP CORE</div>
-                            </div>
-                        </div>
+            {/* 6. COMMUNITY BANNER */}
+            <section className="py-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="rounded-3xl bg-[#111216] border border-white/[0.08] px-6 py-8 sm:px-12 sm:py-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+                    <div className="text-center sm:text-left">
+                        <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white tracking-tight">
+                            Tham gia cộng đồng Lechshop
+                        </h3>
+                        <p className="text-sm text-zinc-400 mt-1">
+                            Nhận thông báo khuyến mãi, mẹo dùng AI và hỗ trợ kỹ thuật 1:1
+                        </p>
+                    </div>
 
-                        <div className="lg:col-span-4">
-                            <div className="zenin-glass rounded-[26px] p-7 sm:p-8 border-cyan-300/50 shadow-[0_0_45px_rgba(34,211,238,0.18)] transition-all duration-300">
-                                <h3 className="text-2xl sm:text-3xl font-bold text-white leading-tight mb-5">
-                                    {pillar.title[0]}<br />{pillar.title[1]}
-                                </h3>
-                                <div className="font-mono text-2xl sm:text-3xl font-semibold text-white mb-4">{pillar.metric}</div>
-                                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">{pillar.desc}</p>
-                            </div>
-                        </div>
+                    <div className="flex items-center gap-3">
+                        <button
+                            type="button"
+                            onClick={() => showToast("Đang mở kênh Telegram @lechshop_official")}
+                            className="w-12 h-12 rounded-2xl bg-white text-[#070709] hover:bg-zinc-200 flex items-center justify-center transition-all cursor-pointer"
+                            title="Telegram"
+                        >
+                            <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+                            </svg>
+                        </button>
+                        <a
+                            href={zaloUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="px-4 h-12 rounded-2xl bg-white text-[#070709] hover:bg-zinc-200 font-display font-extrabold text-sm flex items-center justify-center transition-all"
+                        >
+                            Zalo
+                        </a>
+                        <button
+                            type="button"
+                            onClick={() => showToast("Đang mở Discord Lechshop AI Community")}
+                            className="w-12 h-12 rounded-2xl bg-white text-[#070709] hover:bg-zinc-200 flex items-center justify-center transition-all cursor-pointer"
+                            title="Discord"
+                        >
+                            <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z" />
+                            </svg>
+                        </button>
                     </div>
                 </div>
             </section>
+
+            <ZeninFooter />
         </div>
     );
 }

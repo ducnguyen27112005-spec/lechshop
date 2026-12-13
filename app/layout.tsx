@@ -1,6 +1,20 @@
 import type { Metadata } from "next";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/admin/Providers";
+
+const inter = Inter({
+  subsets: ["latin", "vietnamese"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin", "vietnamese"],
+  weight: ["600", "700", "800"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
 
 
 
@@ -27,9 +41,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="vi">
+    <html lang="vi" className={`dark scroll-smooth ${inter.variable} ${plusJakarta.variable}`}>
       <body
-        className={`font-sans antialiased`}
+        className="font-sans antialiased bg-[#070709] text-white selection:bg-white selection:text-[#070709]"
       >
         <Providers>{children}</Providers>
       </body>
