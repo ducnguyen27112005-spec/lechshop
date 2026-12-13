@@ -4,7 +4,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useSiteConfig } from "@/hooks/use-site-config";
 import { ALL_CATEGORY, useCatalog, ZProduct } from "./data";
 import { useZenin } from "./ui";
-import { ZeninHeader, ZeninFooter } from "./ZeninChrome";
 
 const SAMPLE_ORDERS = [
     {
@@ -89,7 +88,6 @@ export default function ZeninHome() {
 
     return (
         <div className="min-h-screen bg-[#070709] text-white">
-            <ZeninHeader />
 
             {/* 1. CRYPTOMUS-STYLE 3D HERO SECTION */}
             <section className="relative min-h-[calc(100vh-72px)] flex flex-col justify-between overflow-hidden pt-10 pb-6 sm:pt-14">
@@ -853,8 +851,6 @@ export default function ZeninHome() {
                     </div>
                 </div>
             </section>
-
-            <ZeninFooter />
         </div>
     );
 }
