@@ -8,6 +8,7 @@ import { useSiteConfig } from "@/hooks/use-site-config";
 import { AppliedCoupon, useZenin } from "./ui";
 import { formatVND, loadProductDetail, ProductDetail, ZPlan } from "./data";
 import ZeninAuthModal from "./ZeninAuthModal";
+import ZeninDepositModal from "./ZeninDepositModal";
 
 /* -------------------------------------------------------------------------- */
 /*  Helpers                                                                   */
@@ -950,11 +951,13 @@ export default function ZeninModals() {
         closeCheckout,
         closeLookup,
         closeAuth,
+        closeDeposit,
         productSlug,
         cartOpen,
         checkout,
         lookupOpen,
         authOpen,
+        depositOpen,
     } = useZenin();
 
     useEffect(() => {
@@ -965,20 +968,21 @@ export default function ZeninModals() {
                 closeCheckout();
                 closeLookup();
                 closeAuth();
+                closeDeposit();
             }
         };
         document.addEventListener("keydown", onKey);
         return () => document.removeEventListener("keydown", onKey);
-    }, [closeProduct, closeCart, closeCheckout, closeLookup, closeAuth]);
+    }, [closeProduct, closeCart, closeCheckout, closeLookup, closeAuth, closeDeposit]);
 
     // lock body scroll when any overlay is open
     useEffect(() => {
-        const anyOpen = !!productSlug || cartOpen || !!checkout || lookupOpen || authOpen;
+        const anyOpen = !!productSlug || cartOpen || !!checkout || lookupOpen || authOpen || depositOpen;
         document.body.style.overflow = anyOpen ? "hidden" : "";
         return () => {
             document.body.style.overflow = "";
         };
-    }, [productSlug, cartOpen, checkout, lookupOpen, authOpen]);
+    }, [productSlug, cartOpen, checkout, lookupOpen, authOpen, depositOpen]);
 
     return (
         <>
@@ -987,6 +991,7 @@ export default function ZeninModals() {
             <CheckoutModal />
             <LookupModal />
             <ZeninAuthModal />
+            <ZeninDepositModal />
             <div className="fixed bottom-5 right-5 z-[110] pointer-events-none">
                 {toast && (
                     <div className="px-4 py-2.5 rounded-full bg-[#070B12]/95 border border-cyan-300/35 text-xs sm:text-sm text-white shadow-2xl backdrop-blur-xl flex items-center gap-2">

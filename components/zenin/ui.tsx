@@ -64,6 +64,10 @@ interface ZeninUI {
     closeAuth: () => void;
     setAuthUser: (u: ZeninUser | null) => void;
     logout: () => void;
+    // deposit / top-up modal
+    depositOpen: boolean;
+    openDeposit: () => void;
+    closeDeposit: () => void;
 }
 
 export interface AppliedCoupon {
@@ -88,6 +92,7 @@ export function ZeninProvider({ children }: { children: ReactNode }) {
     const [language, setLanguageState] = useState<ZeninLanguage>("VI");
     const [user, setUser] = useState<ZeninUser | null>(null);
     const [authOpen, setAuthOpen] = useState(false);
+    const [depositOpen, setDepositOpen] = useState(false);
     const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     useEffect(() => {
@@ -198,6 +203,9 @@ export function ZeninProvider({ children }: { children: ReactNode }) {
         closeAuth: () => setAuthOpen(false),
         setAuthUser,
         logout,
+        depositOpen,
+        openDeposit: () => setDepositOpen(true),
+        closeDeposit: () => setDepositOpen(false),
     };
 
     return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

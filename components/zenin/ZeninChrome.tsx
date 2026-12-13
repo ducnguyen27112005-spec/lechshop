@@ -22,6 +22,7 @@ export function ZeninHeader() {
         formatPrice,
         user,
         openAuth,
+        openDeposit,
         logout,
         showToast,
     } = useZenin();
@@ -79,6 +80,11 @@ export function ZeninHeader() {
               .map((w) => w[0]?.toUpperCase())
               .join("")
         : "LS";
+
+    const shortName = user?.fullName
+        ? user.fullName.trim().split(/\s+/).slice(-1)[0] || user.fullName
+        : "";
+    const avatarInitial = shortName ? shortName[0].toUpperCase() : initials[0] || "L";
 
     return (
         <header
@@ -220,6 +226,26 @@ export function ZeninHeader() {
                         )}
                     </div>
 
+                    {/* Balance & Top-up Pill */}
+                    <div className="hidden sm:inline-flex items-center rounded-full bg-white/[0.06] border border-white/12 text-[12px] backdrop-blur-md overflow-hidden">
+                        <button
+                            type="button"
+                            onClick={openDeposit}
+                            className="pl-3.5 pr-2.5 py-1.5 font-mono font-semibold text-white hover:text-cyan-200 transition cursor-pointer"
+                            title={isEn ? "Account balance" : "Số dư tài khoản"}
+                        >
+                            {formatPrice(user?.balance ?? 0)}
+                        </button>
+                        <span className="h-3.5 w-px bg-white/15 shrink-0" aria-hidden="true" />
+                        <button
+                            type="button"
+                            onClick={openDeposit}
+                            className="pl-2.5 pr-3.5 py-1.5 font-semibold text-cyan-300 hover:text-cyan-200 hover:bg-white/[0.06] transition cursor-pointer whitespace-nowrap"
+                        >
+                            {isEn ? "+ Top up" : "+ Nạp"}
+                        </button>
+                    </div>
+
                     {/* Login Pill OR Account Avatar + Popover */}
                     {!user ? (
                         <button
@@ -239,10 +265,10 @@ export function ZeninHeader() {
                                 onClick={() => setOpenDropdown((v) => (v === "account" ? null : "account"))}
                                 className="inline-flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-white/[0.08] hover:bg-white/[0.14] border border-white/12 text-[12px] font-medium text-white whitespace-nowrap transition cursor-pointer backdrop-blur-md"
                             >
-                                <span className="w-6 h-6 rounded-full bg-cyan-300/20 border border-cyan-300/50 text-cyan-200 font-mono text-[10px] font-bold flex items-center justify-center">
-                                    {initials}
+                                <span className="w-6 h-6 rounded-full bg-cyan-400/20 border border-cyan-300/50 text-cyan-200 font-mono text-[11px] font-bold flex items-center justify-center">
+                                    {avatarInitial}
                                 </span>
-                                <span className="hidden sm:inline max-w-[110px] truncate">{user.fullName}</span>
+                                <span className="hidden sm:inline max-w-[96px] truncate">{shortName}</span>
                                 <svg className="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
                                 </svg>
@@ -302,15 +328,16 @@ export function ZeninHeader() {
                                         >
                                             {isEn ? "Settings" : "Cài đặt"}
                                         </Link>
-                                        <a
-                                            href={config.social?.zalo || "/lien-he"}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            onClick={() => setOpenDropdown(null)}
-                                            className="px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 text-slate-200 transition text-left"
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                setOpenDropdown(null);
+                                                openDeposit();
+                                            }}
+                                            className="px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 text-cyan-300 transition text-left cursor-pointer"
                                         >
                                             {isEn ? "Top up" : "Nạp tiền"}
-                                        </a>
+                                        </button>
                                         <button
                                             type="button"
                                             onClick={() => {
@@ -366,6 +393,18 @@ export function ZeninHeader() {
                         >
                             <span>{language === "VI" ? "🇻🇳" : "🇬🇧"}</span>
                             <span className="font-mono">{language}</span>
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setMenuOpen(false);
+                                openDeposit();
+                            }}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.06] border border-white/12 text-xs font-semibold text-cyan-300"
+                        >
+                            <span className="font-mono text-white">{formatPrice(user?.balance ?? 0)}</span>
+                            <span className="text-white/25">|</span>
+                            <span>{isEn ? "+ Top up" : "+ Nạp"}</span>
                         </button>
                         {!user ? (
                             <button
